@@ -1,0 +1,6 @@
+{
+  "name": "Stylish Furniture",
+  "description": "Thoughtfully designed contemporary furniture crafted for modern everyday living. Explore luxury living room, bedroom, dining, and outdoor collections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
