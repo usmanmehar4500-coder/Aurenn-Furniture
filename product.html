@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details — Auren Living</title>
+    <meta name="description" content="Detailed craftsmanship specifications, tactile material compositions, and bespoke commissioning details for Auren Living furniture." />
+    <meta property="og:title" content="Product Details — Auren Living" />
+    <meta property="og:description" content="Detailed craftsmanship specifications, tactile material compositions, and bespoke commissioning details for Auren Living furniture." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="site-header scrolled" id="site-header" data-header-theme="solid">
+      <div class="container header-container">
+        <a href="index.html" class="brand-logo" aria-label="Auren Living Home">
+          Auren Living
+        </a>
+
+        <nav aria-label="Main Navigation">
+          <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="shop.html" class="nav-link">Shop</a></li>
+            <li><a href="collections.html" class="nav-link">Collections</a></li>
+            <li><a href="rooms.html" class="nav-link">Rooms</a></li>
+            <li><a href="about.html" class="nav-link">About Us</a></li>
+            <li><a href="faq.html" class="nav-link">FAQ</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="action-btn" onclick="openSearchOverlay()" aria-label="Search Collection">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+
+          <button type="button" class="action-btn" onclick="openAccountModal()" aria-label="Client & Trade Account">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </button>
+
+          <a href="wishlist.html" class="action-btn header-action-badge-wrap" aria-label="Curated Wishlist">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <span class="action-badge hidden" id="header-wishlist-badge">0</span>
+          </a>
+
+          <a href="cart.html" class="action-btn header-action-badge-wrap" aria-label="Shopping Bag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span class="action-badge hidden" id="header-cart-badge">0</span>
+          </a>
+
+          <button type="button" class="swatches-pill-btn" onclick="openSwatchesModal()">
+            Order Swatches
+          </button>
+
+          <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav" id="mobile-nav">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+          <span class="eyebrow">Auren Living</span>
+          <button type="button" onclick="closeMobileNav()" style="font-size: 1.5rem; color: var(--charcoal);">&times;</button>
+        </div>
+        <ul class="mobile-nav-links">
+          <li><a href="index.html" class="mobile-nav-link" onclick="closeMobileNav()">Home</a></li>
+          <li><a href="shop.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop Furniture</a></li>
+          <li><a href="collections.html" class="mobile-nav-link" onclick="closeMobileNav()">Collections</a></li>
+          <li><a href="rooms.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop by Room</a></li>
+          <li><a href="about.html" class="mobile-nav-link" onclick="closeMobileNav()">About Us</a></li>
+          <li><a href="faq.html" class="mobile-nav-link" onclick="closeMobileNav()">Frequently Asked Questions</a></li>
+          <li><a href="contact.html" class="mobile-nav-link" onclick="closeMobileNav()">Contact & Swatches</a></li>
+          <li><a href="wishlist.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--bronze);">Saved Pieces (<span id="mobile-wishlist-badge">0</span>)</a></li>
+          <li><a href="cart.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--charcoal);">Shopping Bag (<span id="mobile-cart-badge">0</span>)</a></li>
+        </ul>
+      </div>
+      <div>
+        <button type="button" class="btn-dark" style="width: 100%; text-align: center; margin-bottom: 1rem;" onclick="closeMobileNav(); openSwatchesModal();">
+          Order Material Swatches
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN PRODUCT DETAIL CONTENT -->
+    <main style="padding-top: 100px;">
+      <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb" style="margin-top: 1.5rem;">
+          <a href="index.html">Home</a>
+          <span class="sep">/</span>
+          <a href="shop.html">Shop</a>
+          <span class="sep">/</span>
+          <a href="shop.html" id="pdp-crumb-category">Furniture</a>
+          <span class="sep">/</span>
+          <span class="current" id="pdp-crumb-name">Product Name</span>
+        </div>
+
+        <!-- PDP Grid -->
+        <div class="pdp-grid">
+          <!-- Left Column: Gallery Showcase -->
+          <div class="pdp-gallery-wrap">
+            <div class="pdp-main-image-box" onclick="openLightbox(document.getElementById('pdp-main-image').src)" style="cursor: zoom-in; position: relative;" title="Click to view full architectural photograph">
+              <img src="" alt="" id="pdp-main-image" referrerpolicy="no-referrer" />
+              <div style="position: absolute; bottom: 12px; right: 12px; background: rgba(21,19,18,0.78); color: #F5F2EB; padding: 4px 10px; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 2px; backdrop-filter: blur(6px); display: flex; align-items: center; gap: 6px; pointer-events: none;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                Enlarge Image
+              </div>
+            </div>
+            <div class="pdp-thumbs-row" id="pdp-thumbs-container">
+              <!-- Thumbnails populated by JS -->
+            </div>
+            <div style="margin-top: 1.5rem; padding: 1.25rem; background: #FFFFFF; border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: rgba(34,33,32,0.65);">
+              <span>Artisanal Joinery & Material Dossier Included</span>
+              <span style="color: var(--bronze); font-weight: 500;">FSC® Certified</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Product Narrative & Actions -->
+          <div class="pdp-info-col">
+            <div>
+              <span class="eyebrow" id="pdp-category-kicker">Living · Living Room</span>
+              <h1 class="pdp-title" id="pdp-product-name">Product Name</h1>
+            </div>
+
+            <div class="pdp-price-row">
+              <span class="pdp-price-val" id="pdp-product-price">PKR 1,358,000</span>
+              <span class="pdp-delivery-tag" id="pdp-lead-time">4–6 Weeks (White-Glove Included)</span>
+            </div>
+
+            <p class="pdp-desc-text" id="pdp-product-desc">
+              Detailed piece narrative goes here.
+            </p>
+
+            <!-- Finish Selection -->
+            <div class="pdp-options-box">
+              <div class="pdp-option-group">
+                <label>Select Material / Finish</label>
+                <div class="pdp-chips-row" id="pdp-finishes-chips">
+                  <!-- Chips populated by JS -->
+                </div>
+              </div>
+
+              <!-- Quantity Selector -->
+              <div class="pdp-option-group">
+                <label>Order Quantity</label>
+                <div class="pdp-quantity-wrap">
+                  <div class="qty-stepper">
+                    <button type="button" class="qty-btn" id="qty-minus" aria-label="Decrease quantity">-</button>
+                    <input type="text" id="qty-input" class="qty-input" value="1" readonly />
+                    <button type="button" class="qty-btn" id="qty-plus" aria-label="Increase quantity">+</button>
+                  </div>
+                  <span style="font-size: 0.75rem; color: rgba(34,33,32,0.6);">Custom crated shipping</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pdp-cta-block">
+              <button type="button" class="btn-pdp-cart" id="btn-add-cart-pdp">
+                Add to Shopping Bag
+              </button>
+              <button type="button" class="btn-pdp-wishlist" id="btn-add-wishlist-pdp">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span id="wishlist-btn-text">Save to Curated Wishlist</span>
+              </button>
+              <div style="text-align: center; margin-top: 0.5rem;">
+                <button type="button" onclick="openCurrentSwatches()" style="font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bronze); text-decoration: underline; text-underline-offset: 4px; font-weight: 500;">
+                  Order Complimentary Material Swatches for this Piece &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Architectural Specifications Breakdown -->
+            <div style="padding-top: 1.5rem; border-top: 1px solid var(--border-subtle);">
+              <span class="eyebrow" style="margin-bottom: 0.85rem;">Architectural Specifications</span>
+              <div class="pdp-specs-list">
+                <div class="pdp-spec-row">
+                  <span class="pdp-spec-label">Dimensions</span>
+                  <span class="pdp-spec-val" id="pdp-spec-dim">—</span>
+                </div>
+                <div class="pdp-spec-row">
+                  <span class="pdp-spec-label">Materials</span>
+                  <span class="pdp-spec-val" id="pdp-spec-mat">—</span>
+                </div>
+                <div class="pdp-spec-row">
+                  <span class="pdp-spec-label">Standard Finish</span>
+                  <span class="pdp-spec-val" id="pdp-spec-fin">—</span>
+                </div>
+                <div class="pdp-spec-row">
+                  <span class="pdp-spec-label">Provenance</span>
+                  <span class="pdp-spec-val" id="pdp-spec-prov">—</span>
+                </div>
+                <div class="pdp-spec-row">
+                  <span class="pdp-spec-label">Care</span>
+                  <span class="pdp-spec-val" id="pdp-spec-care">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Perspectives & Visual Studies Section -->
+        <section style="padding: 4.5rem 0; border-top: 1px solid var(--border-subtle);">
+          <div class="section-head-split" style="margin-bottom: 2.25rem;">
+            <div>
+              <span class="section-label">Spatial & Material Studies</span>
+              <h2 class="section-title">Architectural Perspectives</h2>
+            </div>
+            <div>
+              <p class="section-lead" style="max-width: 520px; margin-bottom: 0.5rem;">
+                Explore this piece through multi-angle views, tactile wood and textile close-ups, and genuine architectural installations.
+              </p>
+              <span style="font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bronze); font-weight: 500;">
+                Click any study plate to inspect high-resolution details
+              </span>
+            </div>
+          </div>
+          <div class="pdp-gallery-grid" id="pdp-context-gallery-grid">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Related Pieces Showcase -->
+        <section style="padding: 5rem 0; border-top: 1px solid var(--border-subtle);">
+          <div class="section-head-split">
+            <div>
+              <span class="section-label">Harmonious Pairings</span>
+              <h2 class="section-title">Related Silhouettes</h2>
+            </div>
+            <a href="shop.html" style="font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bronze); font-weight: 500; text-decoration: underline; text-underline-offset: 4px;">
+              View Complete Catalog &rarr;
+            </a>
+          </div>
+          <div class="products-grid" id="pdp-related-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top-grid">
+          <div class="footer-brand">
+            <h2>Auren Living</h2>
+            <span class="footer-sub">Premium Modern Furniture</span>
+            <p>Thoughtfully crafted furniture that brings timeless form, refined materials, and effortless comfort into modern living.</p>
+          </div>
+          <div>
+            <span class="footer-nav-title">Furniture Categories</span>
+            <ul class="footer-nav-list">
+              <li><a href="shop.html?category=sofas" class="footer-nav-link">Sofas & Sectionals</a></li>
+              <li><a href="shop.html?category=chairs" class="footer-nav-link">Lounge Chairs</a></li>
+              <li><a href="shop.html?category=tables" class="footer-nav-link">Dining & Accent Tables</a></li>
+              <li><a href="shop.html?category=storage" class="footer-nav-link">Storage & Credenzas</a></li>
+              <li><a href="shop.html?category=beds" class="footer-nav-link">Beds & Bedroom</a></li>
+              <li><a href="shop.html?category=desks" class="footer-nav-link">Executive Desks</a></li>
+            </ul>
+          </div>
+          <div>
+            <span class="footer-nav-title">Client Services</span>
+            <ul class="footer-nav-list">
+              <li><a href="about.html" class="footer-nav-link">The Philosophy & Craft</a></li>
+              <li><a href="collections.html" class="footer-nav-link">Featured Collections</a></li>
+              <li><a href="rooms.html" class="footer-nav-link">Shop by Room</a></li>
+              <li><a href="faq.html" class="footer-nav-link">Frequently Asked Questions</a></li>
+              <li><a href="contact.html" class="footer-nav-link">Contact & Inquiries</a></li>
+              <li><a href="wishlist.html" class="footer-nav-link">Curated Wishlist</a></li>
+              <li><a href="cart.html" class="footer-nav-link">Shopping Bag</a></li>
+            </ul>
+          </div>
+          <div class="footer-subscribe-wrap">
+            <span class="footer-nav-title">Private Register</span>
+            <p>Receive private invitations to preview seasonal architectural releases and material developments.</p>
+            <form class="subscribe-form" onsubmit="event.preventDefault(); this.innerHTML='<div style=\'color:#E8E2D8;font-size:0.75rem;\'>Thank you for joining our private register.</div>';">
+              <input type="email" required placeholder="Enter your email" class="subscribe-input" />
+              <button type="submit" class="subscribe-btn">Join</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom-row">
+          <p>© 2026 Auren Living. All rights reserved. Architectural Furniture Design.</p>
+          <div style="display: flex; align-items: center; gap: 2rem;">
+            <a href="faq.html" style="text-decoration: underline;">Client Services</a>
+            <a href="#site-header" class="back-to-top-btn">
+              <span>Back to top</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- INQUIRY MODAL -->
+    <div class="modal-backdrop" id="inquiry-modal" onclick="closeInquiryModal()">
+      <div class="modal-sheet" onclick="event.stopPropagation()">
+        <button type="button" class="modal-close-btn" onclick="closeInquiryModal()" aria-label="Close inquiry">&times;</button>
+        <span class="eyebrow" style="margin-bottom: 0.35rem;">Private Consultation</span>
+        <h2 class="font-serif" id="inquiry-title" style="font-size: 1.85rem; margin-bottom: 0.5rem;">Bespoke Price Inquiry</h2>
+        <p style="font-size: 0.78rem; font-weight: 300; color: rgba(34,33,32,0.7); margin-bottom: 1.5rem;">
+          Connect with our furniture specialists for material customization, pricing documentation, and commission lead times.
+        </p>
+
+        <form id="inquiry-form" onsubmit="handleInquirySubmit(event)">
+          <div class="form-group" id="inquiry-piece-group">
+            <label class="form-label" for="inquiry-piece-input">Selected Silhouette</label>
+            <input type="text" id="inquiry-piece-input" class="form-input" readonly />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="inquiry-name">Full Name *</label>
+              <input type="text" id="inquiry-name" required class="form-input" placeholder="e.g. Eleanor Vance" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inquiry-email">Email Address *</label>
+              <input type="email" id="inquiry-email" required class="form-input" placeholder="e.g. eleanor@vance.com" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inquiry-notes">Notes or Custom Sizing</label>
+            <textarea id="inquiry-notes" rows="3" class="form-textarea" placeholder="Specify fabric swatches, wood finishes, or dimensions..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-dark" style="width: 100%; text-align: center; margin-top: 0.5rem;">
+            Submit Price Inquiry
+          </button>
+        </form>
+
+        <div id="inquiry-success" style="display: none; padding: 2rem 0; text-align: center;">
+          <h3 class="font-serif" style="font-size: 1.75rem; margin-bottom: 0.5rem;">Inquiry Received</h3>
+          <p style="font-size: 0.82rem; font-weight: 300; color: rgba(34,33,32,0.75); line-height: 1.6;">
+            Thank you. An Auren Living furniture specialist will contact you within one business day.
+          </p>
+          <button type="button" class="btn-dark" style="margin-top: 1.5rem;" onclick="closeInquiryModal()">
+            Return to Product
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULLSCREEN IMAGE LIGHTBOX MODAL -->
+    <div class="modal-backdrop" id="image-lightbox-modal" onclick="closeLightbox()">
+      <div style="position: relative; max-width: 92vw; max-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center;" onclick="event.stopPropagation()">
+        <button type="button" class="modal-close-btn" onclick="closeLightbox()" aria-label="Close image" style="position: absolute; top: -45px; right: 0; color: #FFFFFF; font-size: 2.2rem; background: none; border: none; cursor: pointer; line-height: 1;">&times;</button>
+        <img id="lightbox-full-img" src="" alt="Enlarged Architectural Study" style="max-width: 90vw; max-height: 82vh; object-fit: contain; box-shadow: 0 30px 60px rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.2); background: #1C1A18;" />
+        <div id="lightbox-caption" style="margin-top: 0.85rem; color: #E8E2D8; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;"></div>
+      </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="/src/js/products.js"></script>
+    <script src="/src/js/app.js"></script>
+    <script>
+      (function() {
+        var urlParams = new URLSearchParams(window.location.search);
+        var productId = urlParams.get('id');
+
+        var currentProduct = window.getProductById(productId);
+        if (!currentProduct && window.AUREN_PRODUCTS && window.AUREN_PRODUCTS.length > 0) {
+          currentProduct = window.AUREN_PRODUCTS[0];
+        }
+
+        if (!currentProduct) return;
+
+        var currentQty = 1;
+        var selectedFinish = '';
+
+        // Populate Page Title & Meta
+        document.title = currentProduct.name + ' — Auren Living';
+
+        // Populate Breadcrumb
+        document.getElementById('pdp-crumb-category').textContent = currentProduct.category;
+        document.getElementById('pdp-crumb-category').href = 'shop.html?category=' + (currentProduct.categoryKey || 'sofas');
+        document.getElementById('pdp-crumb-name').textContent = currentProduct.name;
+
+        // Populate Information
+        document.getElementById('pdp-category-kicker').textContent = currentProduct.category + ' · ' + currentProduct.room;
+        document.getElementById('pdp-product-name').textContent = currentProduct.name;
+        document.getElementById('pdp-product-price').textContent = currentProduct.priceFormatted;
+        document.getElementById('pdp-lead-time').textContent = currentProduct.leadTime;
+        document.getElementById('pdp-product-desc').textContent = currentProduct.description;
+
+        // Specs List
+        document.getElementById('pdp-spec-dim').textContent = currentProduct.dimensions;
+        document.getElementById('pdp-spec-mat').textContent = currentProduct.material;
+        document.getElementById('pdp-spec-fin').textContent = currentProduct.finish;
+        document.getElementById('pdp-spec-prov').textContent = currentProduct.provenance;
+        document.getElementById('pdp-spec-care').textContent = currentProduct.care;
+
+        // Gallery Main & Thumbnails
+        var mainImg = document.getElementById('pdp-main-image');
+        mainImg.src = currentProduct.image;
+        mainImg.alt = currentProduct.name;
+
+        var thumbsContainer = document.getElementById('pdp-thumbs-container');
+        var images = currentProduct.secondaryImages && currentProduct.secondaryImages.length > 0
+          ? currentProduct.secondaryImages
+          : [currentProduct.image];
+
+        thumbsContainer.innerHTML = images.map(function(imgSrc, idx) {
+          return `
+            <div class="pdp-thumb-item ${idx === 0 ? 'active' : ''}" onclick="selectThumb('${imgSrc}', this)" title="View photograph ${idx + 1}">
+              <img src="${imgSrc}" alt="${currentProduct.name} View ${idx + 1}" />
+            </div>
+          `;
+        }).join('');
+
+        window.selectThumb = function(src, el) {
+          mainImg.src = src;
+          var thumbs = document.querySelectorAll('.pdp-thumb-item');
+          thumbs.forEach(function(t) { t.classList.remove('active'); });
+          if (el) el.classList.add('active');
+        };
+
+        // Lightbox Functions
+        window.openLightbox = function(src, caption) {
+          var modal = document.getElementById('image-lightbox-modal');
+          var fullImg = document.getElementById('lightbox-full-img');
+          var capEl = document.getElementById('lightbox-caption');
+          if (modal && fullImg) {
+            fullImg.src = src || mainImg.src;
+            if (capEl) capEl.textContent = caption || (currentProduct.name + ' — Architectural Study Plate');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+          }
+        };
+
+        window.closeLightbox = function() {
+          var modal = document.getElementById('image-lightbox-modal');
+          if (modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+          }
+        };
+
+        // Populate Architectural Perspectives / Visual Studies Grid
+        var contextGrid = document.getElementById('pdp-context-gallery-grid');
+        if (contextGrid) {
+          var studyLabels = [
+            "Plate 01 · Full Architectural Silhouette",
+            "Plate 02 · Dynamic Spatial Perspective",
+            "Plate 03 · Tactile Material & Joinery Study",
+            "Plate 04 · Sanctuary In-Situ Environment",
+            "Plate 05 · Edge Geometry & Proportions"
+          ];
+
+          var galleryItems = images.concat(currentProduct.roomImages || []);
+          // Deduplicate
+          var uniqueGallery = [];
+          galleryItems.forEach(function(u) {
+            if (uniqueGallery.indexOf(u) === -1) uniqueGallery.push(u);
+          });
+
+          contextGrid.innerHTML = uniqueGallery.map(function(imgSrc, idx) {
+            var label = studyLabels[idx] || ("Plate " + (idx + 1 < 10 ? '0' + (idx + 1) : (idx + 1)) + " · In-Situ Vignette");
+            return `
+              <article class="pdp-study-card">
+                <div class="pdp-study-media" onclick="openLightbox('${imgSrc}', '${label} — ${currentProduct.name}')" title="Click to view full architectural plate">
+                  <img src="${imgSrc}" alt="${currentProduct.name} - ${label}" class="pdp-study-img" loading="lazy" referrerpolicy="no-referrer" />
+                  <div class="pdp-study-zoom-pill">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    <span>Inspect</span>
+                  </div>
+                </div>
+                <div class="pdp-study-body">
+                  <span style="font-weight: 500; color: var(--charcoal); letter-spacing: 0.04em;">${label}</span>
+                  <button type="button" class="pdp-study-btn" onclick="openLightbox('${imgSrc}', '${label} — ${currentProduct.name}')" aria-label="Expand plate">
+                    Full View &rarr;
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join('');
+        }
+
+        // Finishes Chips
+        var chipsContainer = document.getElementById('pdp-finishes-chips');
+        var finishes = currentProduct.finishes || [currentProduct.finish];
+        selectedFinish = finishes[0];
+
+        chipsContainer.innerHTML = finishes.map(function(fin, idx) {
+          return `
+            <button type="button" class="pdp-chip ${idx === 0 ? 'active' : ''}" onclick="selectFinish('${fin}', this)">
+              ${fin}
+            </button>
+          `;
+        }).join('');
+
+        window.selectFinish = function(fin, el) {
+          selectedFinish = fin;
+          var chips = document.querySelectorAll('.pdp-chip');
+          chips.forEach(function(c) { c.classList.remove('active'); });
+          el.classList.add('active');
+        };
+
+        // Quantity Stepper
+        var qtyInput = document.getElementById('qty-input');
+        document.getElementById('qty-minus').addEventListener('click', function() {
+          if (currentQty > 1) {
+            currentQty--;
+            qtyInput.value = currentQty;
+          }
+        });
+        document.getElementById('qty-plus').addEventListener('click', function() {
+          currentQty++;
+          qtyInput.value = currentQty;
+        });
+
+        // Add to Cart
+        document.getElementById('btn-add-cart-pdp').addEventListener('click', function() {
+          window.addToCart(currentProduct.id, currentQty, selectedFinish);
+        });
+
+        // Wishlist
+        var wishBtn = document.getElementById('btn-add-wishlist-pdp');
+        var wishText = document.getElementById('wishlist-btn-text');
+
+        function updateWishlistState() {
+          var isSaved = window.isInWishlist(currentProduct.id);
+          if (isSaved) {
+            wishText.textContent = 'Saved to Curated Wishlist (Click to Remove)';
+            wishBtn.style.color = '#B91C1C';
+          } else {
+            wishText.textContent = 'Save to Curated Wishlist';
+            wishBtn.style.color = 'var(--charcoal)';
+          }
+        }
+
+        wishBtn.addEventListener('click', function() {
+          window.toggleWishlist(currentProduct.id);
+          updateWishlistState();
+        });
+        updateWishlistState();
+
+        // Current Swatches Modal Trigger
+        window.openCurrentSwatches = function() {
+          window.openSwatchesModal(currentProduct.name + ' ' + selectedFinish + ' ' + currentProduct.material);
+        };
+        window.openCurrentInquiry = window.openCurrentSwatches;
+
+        // Related Products Grid (Only genuine furniture)
+        var relatedGrid = document.getElementById('pdp-related-grid');
+        var related = window.AUREN_PRODUCTS.filter(function(p) { return p.id !== currentProduct.id; }).slice(0, 4);
+        relatedGrid.innerHTML = related.map(function(item) {
+          return `
+            <article class="product-card">
+              <div class="product-media">
+                <a href="product.html?id=${item.id}">
+                  <img src="${item.image}" alt="${item.name}" class="product-img" />
+                </a>
+              </div>
+              <div class="product-card-body">
+                <div>
+                  <span class="product-meta-kicker">${item.category} · ${item.room}</span>
+                  <h3 class="product-title"><a href="product.html?id=${item.id}">${item.name}</a></h3>
+                  <div class="product-price-line">
+                    <span>${item.priceFormatted}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-dual-actions">
+                <button type="button" class="btn-card-cart" onclick="addToCart('${item.id}', 1)">Add to Bag</button>
+                <a href="product.html?id=${item.id}" class="btn-card-view">View Details</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      })();
+    </script>
+  </body>
+</html>

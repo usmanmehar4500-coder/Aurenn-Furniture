@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frequently Asked Questions — Auren Living</title>
+    <meta name="description" content="Answers to common questions regarding Auren Living furniture: white-glove delivery, material preservation, custom sizing, trade accounts, and warranty." />
+    <meta property="og:title" content="Frequently Asked Questions — Auren Living" />
+    <meta property="og:description" content="Comprehensive guidance on white-glove delivery, bespoke sizing, stone care, and our 10-year structural warranty." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Pure CSS Luxury Stylesheet -->
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- HEADER / NAVIGATION -->
+    <header class="site-header scrolled" id="site-header" data-header-theme="solid">
+      <div class="container header-container">
+        <!-- Zone 1: Brand Wordmark -->
+        <a href="index.html" class="brand-logo" aria-label="Auren Living Home">
+          Auren Living
+        </a>
+
+        <!-- Zone 2: Navigation Links -->
+        <nav aria-label="Main Navigation">
+          <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="shop.html" class="nav-link">Shop</a></li>
+            <li><a href="collections.html" class="nav-link">Collections</a></li>
+            <li><a href="rooms.html" class="nav-link">Rooms</a></li>
+            <li><a href="about.html" class="nav-link">About Us</a></li>
+            <li><a href="faq.html" class="nav-link" style="opacity: 1; font-weight: 600;">FAQ</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Zone 3: Header Actions -->
+        <div class="header-actions">
+          <!-- Search Overlay Trigger -->
+          <button type="button" class="action-btn" onclick="openSearchOverlay()" aria-label="Search Furniture Collection">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+
+          <!-- Account & Trade Portal -->
+          <button type="button" class="action-btn" onclick="openAccountModal()" aria-label="Client & Trade Account">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </button>
+
+          <!-- Wishlist Badge -->
+          <a href="wishlist.html" class="action-btn header-action-badge-wrap" aria-label="Curated Wishlist">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <span class="action-badge hidden" id="header-wishlist-badge">0</span>
+          </a>
+
+          <!-- Shopping Bag Badge -->
+          <a href="cart.html" class="action-btn header-action-badge-wrap" aria-label="Shopping Bag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span class="action-badge hidden" id="header-cart-badge">0</span>
+          </a>
+
+          <!-- Swatches request action -->
+          <button type="button" class="swatches-pill-btn" onclick="openSwatchesModal()">
+            Order Swatches
+          </button>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+          <span class="eyebrow">Auren Living</span>
+          <button type="button" onclick="closeMobileNav()" style="font-size: 1.5rem; color: var(--charcoal);">&times;</button>
+        </div>
+        <ul class="mobile-nav-links">
+          <li><a href="index.html" class="mobile-nav-link" onclick="closeMobileNav()">Home</a></li>
+          <li><a href="shop.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop Furniture</a></li>
+          <li><a href="collections.html" class="mobile-nav-link" onclick="closeMobileNav()">Collections</a></li>
+          <li><a href="rooms.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop by Room</a></li>
+          <li><a href="about.html" class="mobile-nav-link" onclick="closeMobileNav()">About Us</a></li>
+          <li><a href="faq.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-weight: 600; color: var(--bronze);">Frequently Asked Questions</a></li>
+          <li><a href="contact.html" class="mobile-nav-link" onclick="closeMobileNav()">Contact & Swatches</a></li>
+          <li><a href="wishlist.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--bronze);">Saved Pieces (<span id="mobile-wishlist-badge">0</span>)</a></li>
+          <li><a href="cart.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--charcoal);">Shopping Bag (<span id="mobile-cart-badge">0</span>)</a></li>
+        </ul>
+      </div>
+      <div>
+        <button type="button" class="btn-dark" style="width: 100%; text-align: center; margin-bottom: 1rem;" onclick="closeMobileNav(); openSwatchesModal();">
+          Order Material Swatches
+        </button>
+        <p style="font-size: 0.75rem; text-align: center; color: rgba(34,33,32,0.6);">
+          Auren Living · Premium Modern Furniture
+        </p>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main style="padding-top: 100px;">
+      <!-- Hero Banner -->
+      <section style="background: var(--cream); padding: 4.5rem 0 3.5rem; border-bottom: 1px solid var(--border-subtle);">
+        <div class="container">
+          <div class="breadcrumbs" style="margin-bottom: 1.5rem;">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span class="current">Frequently Asked Questions</span>
+          </div>
+          <span class="eyebrow" style="margin-bottom: 0.5rem;">Client Advisory & Services</span>
+          <h1 class="font-serif" style="font-size: clamp(2.2rem, 4vw, 3.5rem); max-width: 800px; line-height: 1.15; margin-bottom: 1rem;">
+            Answers to Common Inquiries
+          </h1>
+          <p style="font-size: 1rem; color: rgba(34,33,32,0.72); max-width: 680px; font-weight: 300; line-height: 1.65;">
+            Explore details on our White-Glove delivery procedures, bespoke customization capabilities, architectural stone maintenance, and 10-year structural warranty.
+          </p>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section">
+        <div class="container">
+          <!-- Filter Navigation Tabs -->
+          <div class="faq-filter-nav" role="tablist">
+            <button type="button" class="faq-nav-btn active" data-target-cat="all">All Topics</button>
+            <button type="button" class="faq-nav-btn" data-target-cat="ordering">Ordering & Customization</button>
+            <button type="button" class="faq-nav-btn" data-target-cat="delivery">White-Glove Delivery</button>
+            <button type="button" class="faq-nav-btn" data-target-cat="materials">Material Care & Stone</button>
+            <button type="button" class="faq-nav-btn" data-target-cat="trade">Trade & Hospitality</button>
+            <button type="button" class="faq-nav-btn" data-target-cat="warranty">Warranty & Returns</button>
+          </div>
+
+          <!-- Group 1: Ordering & Custom Sizing -->
+          <div class="faq-group-block" data-cat="ordering">
+            <h2 class="faq-group-title">Ordering & Custom Dimensions</h2>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question-btn" aria-expanded="false">
+                <span>Can furniture dimensions or upholstery fabrics be customized?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>
+                  Yes. While our standard collection pieces are sculpted to harmonious architectural proportions, our atelier welcomes bespoke modifications. We regularly adjust lengths for sectionals, diameter and wood finishes for dining tables, and internal partition heights for credenzas. Custom textile upholstery using client-supplied materials (COM) is also accommodated upon consultation with our furniture specialists.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question-btn" aria-expanded="false">
+                <span>What are typical production lead times for made-to-order pieces?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>
+                  Standard collection furniture (such as our Solis Sectionals, Kova Chairs, and Lyra Beds) typically requires 3 to 6 weeks for benchcrafting and upholstery. Pieces requiring monumental Roman travertine carving or bespoke dimensional adjustments require approximately 6 to 9 weeks. Upon order confirmation, you will receive personalized production milestone updates from your assigned concierge.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question-btn" aria-expanded="false">
+                <span>How can I order material and textile swatch samples?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>
+                  We offer curated material sample kits containing hand-rubbed European oak and walnut blocks, honed Roman travertine swatches, and generous cuts of Italian textured bouclé and linen weaves. You can request a tailored sample box via our <a href="contact.html" style="color: var(--bronze); text-decoration: underline;">Contact Page</a> or by clicking "Inquire" in the header.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 2: White-Glove Delivery -->
+          <div class="faq-group-block" data-cat="delivery">
+            <h2 class="faq-group-title">White-Glove Delivery & Installation</h2>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question-btn" aria-expanded="false">
+                <span>What is included with White-Glove In-Home Delivery?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>
+                  Our White-Glove service is comprehensive: two trained delivery specialists inspect the crating prior to transit, schedule a dedicated 2-hour appointment window, transport the pieces into the precise room and orientation of your choosing (including navigating stairs), perform complete precision assembly, and remove all protective wood and cardboard packaging for zero-waste recycling.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question-btn" aria-expanded="false">
+                <span>How much does White-Glove shipping cost?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>
+                  We provide a standard flat rate of PKR 70,000 for residential white-glove delivery regardless of order weight or piece count. This includes scheduled delivery appointments, two-person room placement, full precision assembly, and complete packaging removal.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question-btn" aria-expanded="false">
+                <span>How should I measure my entryways and stairwells beforehand?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>
+                  Prior to delivery, verify that entry doorways, elevator interior heights, and sharp hallway turns exceed the minimum clearance specifications listed under the "Dimensions & Specifications" tab on each product's page. Our concierge team is available to review architectural floorplans if you anticipate tight access points.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 3: Material Care & Natural Stone -->
+          <div class="faq-group-block" data-cat="materials">
+            <h2 class="faq-group-title">Material Care & Stone Preservation</h2>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question-btn" aria-expanded="false">
+                <span>How do I care for honed Roman travertine tables?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>
+                  Each travertine piece is treated in Italy with a breathable penetrating sealant that preserves the tactile, open-pore matte aesthetic without leaving an artificial plastic sheen. For daily care, wipe with a damp microfiber cloth and pH-neutral stone cleaner. Avoid acidic liquids (citrus juice, vinegar, wine) and blot any spills immediately rather than wiping across the surface.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question-btn" aria-expanded="false">
+                <span>What maintenance is needed for smoked European oak and walnut?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>
+                  We finish our solid hardwoods with hand-rubbed organic plant waxes and breathable oils rather than synthetic polyurethane films. This allows the timber to breathe and develop a rich patina over decades. We recommend applying our natural beeswax conditioning balm (provided complimentary with your purchase) once every 12 to 18 months.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 4: Trade & Hospitality -->
+          <div class="faq-group-block" data-cat="trade">
+            <h2 class="faq-group-title">Trade & Interior Architecture Program</h2>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question-btn" aria-expanded="false">
+                <span>Do you offer trade discounts for interior designers and architects?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>
+                  Yes. Accredited interior designers, architects, and design specifiers receive tiered trade pricing, personalized project quotes, Net-30 payment terms, expedited sample dispatch, and high-fidelity 3D CAD/BIM models for spatial rendering. Apply directly via our <a href="contact.html?type=trade" style="color: var(--bronze); text-decoration: underline;">Trade Inquiry Form</a>.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question-btn" aria-expanded="false">
+                <span>Can pieces be specified for hospitality and commercial environments?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>
+                  Our solid joinery and robust hardwoods naturally exceed residential durability standards. For commercial hotel lobbies, restaurants, and executive offices, we can treat upholstery with certified stain repellents and fabricate cushions with CAL-133 compliant fire-rated combustion barrier interliners.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 5: Warranty & Returns -->
+          <div class="faq-group-block" data-cat="warranty">
+            <h2 class="faq-group-title">Warranty, Exchanges & Returns</h2>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question-btn" aria-expanded="false">
+                <span>What is covered under the 10-Year Structural Warranty?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>
+                  Every Auren Living creation carries a 10-Year Warranty against manufacturing defects in timber joinery, solid frame integrity, internal suspension systems, and architectural stone craftsmanship. Upholstery fabrics, leather surfaces, and mechanical components are covered under a 2-year warranty against uncharacteristic wear.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question-btn" aria-expanded="false">
+                <span>What is the return policy for collection pieces?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>
+                  Standard collection furniture may be returned within 30 days of delivery provided it is in pristine original condition. Our white-glove team will arrange collection from your residence. Returns are subject to a 10% restocking and return freight charge. Bespoke commissions with customized dimensions or client-specified fabrics are final sale once shop drawings are approved.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Still have questions card -->
+          <div style="background: var(--cream); border: 1px solid var(--border-subtle); padding: 3rem 2rem; margin-top: 4rem; text-align: center; border-radius: 2px;">
+            <span class="eyebrow" style="margin-bottom: 0.5rem;">Still Inquiring?</span>
+            <h3 class="font-serif" style="font-size: 2rem; margin-bottom: 0.75rem;">Speak with an Atelier Specialist</h3>
+            <p style="font-size: 0.95rem; color: rgba(34,33,32,0.7); max-width: 580px; margin: 0 auto 1.75rem; font-weight: 300; line-height: 1.6;">
+              Whether you need dimension verification, spatial floorplan consultation, or private showroom viewing in Copenhagen, New York, or Kyoto, our concierge is at your service.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+              <a href="contact.html" class="btn-dark">Submit a Client Inquiry</a>
+              <button type="button" class="btn-outline-dark" onclick="openInquiryModal()">Request Bespoke Dossier</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top-grid">
+          <div class="footer-brand">
+            <h2>Auren Living</h2>
+            <span class="footer-sub">Premium Modern Furniture</span>
+            <p>
+              Thoughtfully crafted furniture that brings timeless form, refined materials, and effortless comfort into modern living.
+            </p>
+          </div>
+
+          <div>
+            <span class="footer-nav-title">Furniture Catalog</span>
+            <ul class="footer-nav-list">
+              <li><a href="shop.html?category=sofas" class="footer-nav-link">Sofas & Sectionals</a></li>
+              <li><a href="shop.html?category=chairs" class="footer-nav-link">Lounge & Armchairs</a></li>
+              <li><a href="shop.html?category=tables" class="footer-nav-link">Dining & Coffee Tables</a></li>
+              <li><a href="shop.html?category=storage" class="footer-nav-link">Storage & Credenzas</a></li>
+              <li><a href="shop.html?category=beds" class="footer-nav-link">Beds & Bedroom</a></li>
+              <li><a href="shop.html?category=desks" class="footer-nav-link">Executive Desks</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <span class="footer-nav-title">Client Services</span>
+            <ul class="footer-nav-list">
+              <li><a href="about.html" class="footer-nav-link">Philosophy & Joinery</a></li>
+              <li><a href="collections.html" class="footer-nav-link">Featured Collections</a></li>
+              <li><a href="rooms.html" class="footer-nav-link">Shop by Room</a></li>
+              <li><a href="faq.html" class="footer-nav-link">Frequently Asked Questions</a></li>
+              <li><a href="contact.html" class="footer-nav-link">Contact & Ateliers</a></li>
+              <li><a href="wishlist.html" class="footer-nav-link">Curated Wishlist</a></li>
+              <li><a href="cart.html" class="footer-nav-link">Shopping Bag</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-subscribe-wrap">
+            <span class="footer-nav-title">Private Register</span>
+            <p>
+              Receive private invitations to preview seasonal architectural releases and material developments.
+            </p>
+            <form class="subscribe-form" id="newsletter-form" onsubmit="event.preventDefault(); document.getElementById('newsletter-form').style.display='none'; document.getElementById('newsletter-msg').style.display='block';">
+              <input type="email" required placeholder="Enter your email" class="subscribe-input" />
+              <button type="submit" class="subscribe-btn">Join</button>
+            </form>
+            <div id="newsletter-msg" style="display: none; margin-top: 0.75rem; font-size: 0.75rem; color: #E8E2D8;">
+              Thank you for registering your interest with Auren Living.
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom-row">
+          <p>© 2026 Auren Living. All rights reserved. Architectural Furniture Design.</p>
+          <div style="display: flex; align-items: center; gap: 2rem;">
+            <a href="faq.html" style="text-decoration: underline;">Client Care</a>
+            <a href="#site-header" class="back-to-top-btn">
+              <span>Back to top</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SHARED CATALOG & SCRIPTS -->
+    <script src="/src/js/products.js"></script>
+    <script src="/src/js/app.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        if (typeof window.initFaqAccordion === 'function') {
+          window.initFaqAccordion();
+        }
+      });
+    </script>
+  </body>
+</html>

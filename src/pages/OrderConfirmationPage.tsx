@@ -57,7 +57,7 @@ export const OrderConfirmationPage: React.FC = () => {
               Atelier Correspondence
             </h4>
             <p className="text-xs text-[#806B59] mt-0.5 leading-relaxed">
-              Direct questions or architectural floor plans may be sent to <strong className="text-[#1C1A18] font-medium">concierge@aurenliving.com</strong> or toll-free at +1 (888) 928-7360.
+              Direct questions or architectural floor plans may be sent to <strong className="text-[#1C1A18] font-medium">usmanmehar45001@gmail.com</strong> or toll-free at +1 (888) 928-7360.
             </p>
           </div>
         </div>

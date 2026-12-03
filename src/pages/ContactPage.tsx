@@ -189,7 +189,7 @@ export const ContactPage: React.FC = () => {
               <Mail className="w-5 h-5 text-[#806B59] shrink-0 mt-0.5" />
               <div>
                 <strong className="text-[#252321] block font-semibold mb-0.5">Electronic Inquiries</strong>
-                <p>concierge@aurenliving.com</p>
+                <p>usmanmehar45001@gmail.com</p>
                 <p>trade@aurenliving.com</p>
               </div>
             </div>

@@ -1,246 +1,135 @@
-import React from 'react';
-import { useShop } from '../context/ShopContext';
-import { RoomType } from '../types';
-import { Instagram, Facebook, Linkedin, ShieldCheck, Truck, RefreshCw } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUp } from 'lucide-react';
 
-export const Footer: React.FC = () => {
-  const { setCurrentPage, setSelectedRoomFilter, navigateToShopWithFilter } = useShop();
+interface FooterProps {
+  onNavClick: (href: string) => void;
+  onOpenInquiry: () => void;
+}
 
-  const handleRoomClick = (room: RoomType) => {
-    navigateToShopWithFilter(room);
+export default function Footer({ onNavClick, onOpenInquiry }: FooterProps) {
+  const [subscribed, setSubscribed] = useState(false);
+  const [email, setEmail] = useState('');
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) {
+      setSubscribed(true);
+      setEmail('');
+    }
   };
 
-  return (
-    <footer id="main-footer" className="bg-[#252321] text-[#EFEAE2] pt-16 sm:pt-20 pb-12 border-t border-[#3A3632]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Top Brand & Links Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 lg:gap-12 pb-16 border-b border-[#3E3A36]">
-          
-          {/* Brand Info (2 cols) */}
-          <div className="lg:col-span-2">
-            <button 
-              onClick={() => { setCurrentPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className="text-left focus:outline-none group mb-4"
-            >
-              <div className="flex flex-col">
-                <span className="font-serif text-2xl tracking-[0.16em] font-medium text-[#F7F4EF] group-hover:text-[#D9CDBE] transition-colors leading-none">
-                  AUREN LIVING
-                </span>
-                <span className="text-[8.5px] tracking-[0.32em] text-[#B8A99A] uppercase mt-1">
-                  PREMIUM MODERN FURNITURE
-                </span>
-              </div>
-            </button>
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-            <p className="text-xs sm:text-[13px] text-[#B8A99A] leading-relaxed max-w-sm mt-3 mb-6 font-normal">
-              Architectural luxury furniture designed for the way you live. Handcrafted solid European woods, Italian bouclé, honed stone, and bespoke residential pieces.
+  const navLinks = [
+    { label: 'Home', href: '#hero' },
+    { label: 'The Philosophy', href: '#philosophy' },
+    { label: 'Featured Collections', href: '#collections' },
+    { label: 'Shop by Room', href: '#rooms' },
+    { label: 'Craftsmanship', href: '#craftsmanship' },
+    { label: 'Selected Pieces', href: '#products' },
+  ];
+
+  return (
+    <footer id="contact" className="bg-[#151312] text-[#FAF8F5] pt-20 pb-12 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        {/* Top Footer Tier */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+          {/* Brand Column */}
+          <div className="md:col-span-5 space-y-4">
+            <h2 className="font-serif text-2xl sm:text-3xl tracking-[0.15em] uppercase font-medium">
+              Auren Living
+            </h2>
+            <p className="text-xs uppercase tracking-[0.2em] text-[#A38A6D] font-medium">
+              Premium Modern Furniture
+            </p>
+            <p className="text-xs text-white/60 font-light leading-relaxed max-w-sm pt-2">
+              Thoughtfully crafted furniture that brings timeless form, refined materials, and effortless comfort into modern living.
+            </p>
+          </div>
+
+          {/* Section Navigation Links */}
+          <div className="md:col-span-3 space-y-3">
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#A38A6D] font-medium block">
+              Directory
+            </span>
+            <ul className="space-y-2.5 text-xs text-white/70 font-light">
+              {navLinks.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavClick(item.href);
+                    }}
+                    className="hover:text-white hover:underline underline-offset-4 transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* In-Page Consultation & Journal Subscription */}
+          <div className="md:col-span-4 space-y-4">
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#A38A6D] font-medium block">
+              Inquiries & Journal
+            </span>
+            <p className="text-xs text-white/60 font-light leading-relaxed">
+              Receive private invitations to preview seasonal architectural releases and material developments.
             </p>
 
-            {/* Social Icons */}
-            <div className="flex items-center space-x-3 text-[#B8A99A]">
-              <a 
-                href="#instagram" 
-                aria-label="Instagram"
-                onClick={(e) => e.preventDefault()}
-                className="w-9 h-9 rounded-full bg-[#322E2A] hover:bg-[#806B59] hover:text-[#FFFFFF] flex items-center justify-center transition-colors"
+            {subscribed ? (
+              <div className="p-3 bg-white/5 border border-white/15 text-xs text-[#E8E2D8] font-light">
+                Thank you for joining our private register.
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="flex gap-2">
+                <input
+                  type="email"
+                  required
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="flex-1 bg-white/5 border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#A38A6D] transition-colors"
+                />
+                <button
+                  type="submit"
+                  className="px-4 py-2.5 bg-[#FAF8F5] text-[#151312] text-xs uppercase tracking-wider font-medium hover:bg-white transition-colors"
+                >
+                  Join
+                </button>
+              </form>
+            )}
+
+            <div className="pt-2">
+              <button
+                onClick={onOpenInquiry}
+                className="text-xs text-[#A38A6D] hover:text-[#FAF8F5] transition-colors uppercase tracking-wider underline underline-offset-4 decoration-[#A38A6D]/40"
               >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a 
-                href="#facebook" 
-                aria-label="Facebook"
-                onClick={(e) => e.preventDefault()}
-                className="w-9 h-9 rounded-full bg-[#322E2A] hover:bg-[#806B59] hover:text-[#FFFFFF] flex items-center justify-center transition-colors"
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a 
-                href="#linkedin" 
-                aria-label="LinkedIn"
-                onClick={(e) => e.preventDefault()}
-                className="w-9 h-9 rounded-full bg-[#322E2A] hover:bg-[#806B59] hover:text-[#FFFFFF] flex items-center justify-center transition-colors"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
+                Inquire for Bespoke Commissions &rarr;
+              </button>
             </div>
           </div>
-
-          {/* Shop Column */}
-          <div>
-            <h4 className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#F7F4EF] mb-4">
-              Shop
-            </h4>
-            <ul className="space-y-2.5 text-xs text-[#B8A99A]">
-              <li>
-                <button onClick={() => { setSelectedRoomFilter('all'); setCurrentPage('shop'); }} className="hover:text-[#F7F4EF] transition-colors">
-                  All Furniture
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleRoomClick('living-room')} className="hover:text-[#F7F4EF] transition-colors">
-                  Sofas & Sectionals
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleRoomClick('living-room')} className="hover:text-[#F7F4EF] transition-colors">
-                  Lounge Chairs
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleRoomClick('dining-room')} className="hover:text-[#F7F4EF] transition-colors">
-                  Dining Tables
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleRoomClick('bedroom')} className="hover:text-[#F7F4EF] transition-colors">
-                  Platform Beds
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleRoomClick('living-room')} className="hover:text-[#F7F4EF] transition-colors">
-                  Credenzas & Media
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleRoomClick('home-office')} className="hover:text-[#F7F4EF] transition-colors">
-                  Desks & Workspaces
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Rooms Column */}
-          <div>
-            <h4 className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#F7F4EF] mb-4">
-              Rooms
-            </h4>
-            <ul className="space-y-2.5 text-xs text-[#B8A99A]">
-              <li>
-                <button onClick={() => handleRoomClick('living-room')} className="hover:text-[#F7F4EF] transition-colors">
-                  Living Room
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleRoomClick('dining-room')} className="hover:text-[#F7F4EF] transition-colors">
-                  Dining Room
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleRoomClick('bedroom')} className="hover:text-[#F7F4EF] transition-colors">
-                  Bedroom
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleRoomClick('home-office')} className="hover:text-[#F7F4EF] transition-colors">
-                  Home Office
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleRoomClick('outdoor')} className="hover:text-[#F7F4EF] transition-colors">
-                  Outdoor Sanctuary
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Company Column */}
-          <div>
-            <h4 className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#F7F4EF] mb-4">
-              Company
-            </h4>
-            <ul className="space-y-2.5 text-xs text-[#B8A99A]">
-              <li>
-                <button onClick={() => setCurrentPage('about')} className="hover:text-[#F7F4EF] transition-colors">
-                  About Our Studio
-                </button>
-              </li>
-              <li>
-                <button onClick={() => setCurrentPage('about')} className="hover:text-[#F7F4EF] transition-colors">
-                  Craft & Materials
-                </button>
-              </li>
-              <li>
-                <button onClick={() => setCurrentPage('about')} className="hover:text-[#F7F4EF] transition-colors">
-                  Sustainability Pledge
-                </button>
-              </li>
-              <li>
-                <button onClick={() => setCurrentPage('contact')} className="hover:text-[#F7F4EF] transition-colors">
-                  Showroom Locations
-                </button>
-              </li>
-              <li>
-                <button onClick={() => setCurrentPage('contact')} className="hover:text-[#F7F4EF] transition-colors">
-                  Trade & Hospitality
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Help & Care Column */}
-          <div>
-            <h4 className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#F7F4EF] mb-4">
-              Help & Care
-            </h4>
-            <ul className="space-y-2.5 text-xs text-[#B8A99A]">
-              <li>
-                <button onClick={() => setCurrentPage('contact')} className="hover:text-[#F7F4EF] transition-colors">
-                  White Glove Shipping
-                </button>
-              </li>
-              <li>
-                <button onClick={() => setCurrentPage('contact')} className="hover:text-[#F7F4EF] transition-colors">
-                  Warranty & Craftsmanship
-                </button>
-              </li>
-              <li>
-                <button onClick={() => setCurrentPage('contact')} className="hover:text-[#F7F4EF] transition-colors">
-                  Product Care Guide
-                </button>
-              </li>
-              <li>
-                <button onClick={() => setCurrentPage('contact')} className="hover:text-[#F7F4EF] transition-colors">
-                  Frequently Asked Questions
-                </button>
-              </li>
-              <li>
-                <button onClick={() => setCurrentPage('contact')} className="hover:text-[#F7F4EF] transition-colors">
-                  Concierge Support
-                </button>
-              </li>
-            </ul>
-          </div>
-
         </div>
 
-        {/* Bottom Trust & Legal Strip */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-[11px] text-[#806B59] gap-4">
+        {/* Bottom Footer Tier */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50 font-light">
+          <p>© 2026 Auren Living. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5 text-[#B8A99A]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#B8A99A]" />
-              <span>Confidential Atelier Inquiries</span>
-            </span>
-            <span className="flex items-center gap-1.5 text-[#B8A99A]">
-              <Truck className="w-3.5 h-3.5 text-[#B8A99A]" />
-              <span>Complimentary Delivery on All Orders</span>
-            </span>
-            <span className="flex items-center gap-1.5 text-[#B8A99A] hidden sm:flex">
-              <RefreshCw className="w-3.5 h-3.5 text-[#B8A99A]" />
-              <span>10-Year Architectural Warranty</span>
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4 text-[#B8A99A]">
-            <span>© {new Date().getFullYear()} AUREN LIVING. All rights reserved.</span>
-            <span>•</span>
-            <button onClick={() => setCurrentPage('contact')} className="hover:underline">Privacy Policy</button>
-            <span>•</span>
-            <button onClick={() => setCurrentPage('contact')} className="hover:underline">Terms of Service</button>
+            <span className="text-white/40">Architectural Furniture Design</span>
+            <button
+              onClick={scrollToTop}
+              className="flex items-center gap-1.5 text-white/60 hover:text-white transition-colors group"
+            >
+              <span>Back to top</span>
+              <ArrowUp className="w-3.5 h-3.5 stroke-[1.5] group-hover:-translate-y-0.5 transition-transform" />
+            </button>
           </div>
         </div>
-
       </div>
     </footer>
   );
-};
+}

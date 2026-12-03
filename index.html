@@ -1,21 +1,1381 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Auren Living – Premium Modern Furniture</title>
-    <meta name="description" content="Auren Living creates architectural luxury furniture designed for the way you live. Explore handcrafted European solid woods, Italian bouclé, honed travertine, and bespoke collections." />
+    <meta name="description" content="Thoughtfully crafted modern furniture bringing timeless form, refined materials, and effortless comfort into contemporary living." />
     <meta property="og:title" content="Auren Living – Premium Modern Furniture" />
-    <meta property="og:description" content="Auren Living creates architectural luxury furniture designed for the way you live. Explore handcrafted European solid woods, Italian bouclé, honed travertine, and bespoke collections." />
+    <meta property="og:description" content="Thoughtfully crafted modern furniture bringing timeless form, refined materials, and effortless comfort into contemporary living." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Pure CSS Luxury Stylesheet -->
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
-  <body class="bg-[#F7F4EF] text-[#252321] antialiased selection:bg-[#D9CDBE] selection:text-[#252321]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <!-- 1. HEADER / NAVIGATION -->
+    <header class="site-header" id="site-header">
+      <div class="container header-container">
+        <!-- Zone 1: Brand Wordmark -->
+        <a href="index.html" class="brand-logo" aria-label="Auren Living Home">
+          Auren Living
+        </a>
+
+        <!-- Zone 2: Navigation Links -->
+        <nav aria-label="Main Navigation">
+          <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link" style="opacity: 1; font-weight: 600;">Home</a></li>
+            <li><a href="shop.html" class="nav-link">Shop</a></li>
+            <li><a href="collections.html" class="nav-link">Collections</a></li>
+            <li><a href="rooms.html" class="nav-link">Rooms</a></li>
+            <li><a href="about.html" class="nav-link">About Us</a></li>
+            <li><a href="faq.html" class="nav-link">FAQ</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Zone 3: Header Actions -->
+        <div class="header-actions">
+          <!-- Global Search Overlay Trigger -->
+          <button type="button" class="action-btn" onclick="openSearchOverlay()" aria-label="Search Furniture Collection">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+
+          <!-- Account & Trade Portal -->
+          <button type="button" class="action-btn" onclick="openAccountModal()" aria-label="Client & Trade Account">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </button>
+
+          <!-- Wishlist with Live Count Badge -->
+          <a href="wishlist.html" class="action-btn header-action-badge-wrap" aria-label="Curated Wishlist">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <span class="action-badge hidden" id="header-wishlist-badge">0</span>
+          </a>
+
+          <!-- Shopping Bag with Live Count Badge -->
+          <a href="cart.html" class="action-btn header-action-badge-wrap" aria-label="Shopping Bag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span class="action-badge hidden" id="header-cart-badge">0</span>
+          </a>
+
+          <!-- Swatches request action -->
+          <button type="button" class="swatches-pill-btn" onclick="openSwatchesModal()">
+            Order Swatches
+          </button>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-nav-panel">
+        <!-- Drawer Header -->
+        <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 1.25rem;">
+          <div>
+            <span class="font-serif" style="font-size: 1.35rem; font-weight: 500; letter-spacing: 0.04em; color: var(--charcoal); display: block;">Auren Living</span>
+            <span style="font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bronze); font-weight: 500;">Premium Modern Furniture</span>
+          </div>
+          <button type="button" onclick="closeMobileNav()" class="mobile-nav-close-btn" aria-label="Close navigation menu" style="width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--sand); border: 1px solid var(--border-subtle); color: var(--charcoal); cursor: pointer;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <!-- In-Drawer Quick Search -->
+        <div style="margin-bottom: 1.5rem;">
+          <button type="button" onclick="closeMobileNav(); openSearchOverlay();" style="width: 100%; min-height: 46px; border: 1px solid var(--border-subtle); background: #FFFFFF; padding: 0.65rem 1rem; border-radius: 4px; display: flex; align-items: center; gap: 0.75rem; color: rgba(34,33,32,0.6); font-size: 0.88rem; cursor: pointer; text-align: left;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Search furniture pieces, woods, rooms...</span>
+          </button>
+        </div>
+
+        <!-- Navigation Links with Outline SVG Icons -->
+        <ul class="mobile-nav-links" style="list-style: none; padding: 0; margin: 0 0 1.5rem 0;">
+          <li>
+            <a href="index.html" class="mobile-nav-link" onclick="closeMobileNav()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+              <span>Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="shop.html" class="mobile-nav-link" onclick="closeMobileNav()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18v3M20 18v3M2 13h20M4 13V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5M2 13a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2M22 13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path></svg>
+              <span>Shop All Furniture</span>
+            </a>
+          </li>
+          <li>
+            <a href="collections.html" class="mobile-nav-link" onclick="closeMobileNav()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              <span>Featured Collections</span>
+            </a>
+          </li>
+          <li>
+            <a href="rooms.html" class="mobile-nav-link" onclick="closeMobileNav()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              <span>Shop by Room</span>
+            </a>
+          </li>
+          <li>
+            <a href="about.html" class="mobile-nav-link" onclick="closeMobileNav()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <span>Philosophy & Craft</span>
+            </a>
+          </li>
+          <li>
+            <a href="faq.html" class="mobile-nav-link" onclick="closeMobileNav()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              <span>Frequently Asked Questions</span>
+            </a>
+          </li>
+          <li>
+            <a href="contact.html" class="mobile-nav-link" onclick="closeMobileNav()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Showrooms & Inquiries</span>
+            </a>
+          </li>
+          <li style="border-top: 1px dashed var(--border-subtle); margin-top: 0.5rem; padding-top: 0.5rem;">
+            <a href="wishlist.html" class="mobile-nav-link" onclick="closeMobileNav()" style="color: var(--bronze);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              <span>Saved Pieces</span>
+              <span id="mobile-wishlist-badge" style="margin-left: auto; background: rgba(163,122,85,0.15); color: var(--bronze); font-size: 0.75rem; padding: 0.15rem 0.6rem; border-radius: 12px; font-weight: 600;">0</span>
+            </a>
+          </li>
+          <li>
+            <a href="cart.html" class="mobile-nav-link" onclick="closeMobileNav()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              <span>Shopping Bag</span>
+              <span id="mobile-cart-badge" style="margin-left: auto; background: var(--charcoal); color: #FFFFFF; font-size: 0.75rem; padding: 0.15rem 0.6rem; border-radius: 12px; font-weight: 600;">0</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Mobile Quick Contact Row -->
+        <div class="mobile-contact-bar" style="background: var(--sand); border: 1px solid var(--border-subtle); padding: 1rem; border-radius: 4px; margin-bottom: 1.25rem;">
+          <span style="display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bronze); font-weight: 600; margin-bottom: 0.65rem;">Direct Atelier Concierge</span>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem;">
+            <a href="tel:+924235789100" style="display: flex; align-items: center; gap: 0.6rem; color: var(--charcoal); text-decoration: none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>+92 (0322) 4284394</span>
+            </a>
+            <a href="mailto:usmanmehar45001@gmail.com" style="display: flex; align-items: center; gap: 0.6rem; color: var(--charcoal); text-decoration: none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <span>usmanmehar45001@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Action CTAs -->
+        <button type="button" class="btn-dark" style="width: 100%; min-height: 48px; text-align: center; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 0.88rem;" onclick="closeMobileNav(); openSwatchesModal();">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+          <span>Order Material Swatches</span>
+        </button>
+        <p style="font-size: 0.78rem; text-align: center; color: rgba(34,33,32,0.65); margin-top: 0.5rem;">
+          Auren Living · Lahore & Islamabad Showrooms
+        </p>
+      </div>
+    </div>
+
+    <main>
+      <!-- 2. HERO SECTION -->
+      <section class="hero-section" id="hero">
+        <div class="hero-bg-wrapper">
+          <img
+            src="/src/assets/images/hero_luxury_interior_1791136718223.jpg"
+            alt="Auren Living contemporary luxury interior with curved bouclé sofa and honed travertine table"
+            class="hero-bg-img"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="hero-content">
+          <span class="eyebrow" style="color: #E8E2D8;">Auren Living · 2026 Architectural Release</span>
+          <h1 class="hero-title">Designed for the Way You Live</h1>
+          <p class="hero-desc">
+            Thoughtfully crafted furniture that brings timeless form, refined materials, and effortless comfort into modern living.
+          </p>
+          <div class="hero-cta-group">
+            <a href="shop.html" class="btn-primary">Explore All Furniture</a>
+            <a href="collections.html" class="btn-outline-light">View Collections</a>
+          </div>
+        </div>
+
+        <a href="#categories" class="hero-scroll-cue" aria-label="Scroll to furniture categories">
+          <span>Explore</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+        </a>
+      </section>
+
+      <!-- 3. FEATURED FURNITURE CATEGORIES -->
+      <section class="container" id="categories" style="padding-top: 4rem; padding-bottom: 2rem;">
+        <div style="text-align: center; max-width: 650px; margin: 0 auto 2rem;">
+          <span class="section-label">Architectural Disciplines</span>
+          <h2 class="font-serif" style="font-size: 2.2rem; margin-top: 0.25rem;">Curated Furniture Categories</h2>
+          <p style="font-size: 0.92rem; color: rgba(34,33,32,0.65); font-weight: 300;">
+            Precision joinery and sculptural forms categorized by spatial purpose.
+          </p>
+        </div>
+
+        <div class="category-pills-grid">
+          <a href="shop.html?category=sofas" class="category-pill-card">
+            <div class="category-pill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18v3M20 18v3M2 13h20M4 13V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5M2 13a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2M22 13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path></svg>
+            </div>
+            <h3 class="category-pill-name">Sofas & Sectionals</h3>
+            <span class="category-pill-count">Curved & Linear</span>
+          </a>
+
+          <a href="shop.html?category=chairs" class="category-pill-card">
+            <div class="category-pill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3M5 19v2M19 19v2M5 11h14M7 11v8h10v-8"></path></svg>
+            </div>
+            <h3 class="category-pill-name">Lounge Chairs</h3>
+            <span class="category-pill-count">Sculptural Accents</span>
+          </a>
+
+          <a href="shop.html?category=tables" class="category-pill-card">
+            <div class="category-pill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h16M6 10v10M18 10v10M3 7h18v3H3z"></path></svg>
+            </div>
+            <h3 class="category-pill-name">Dining Tables</h3>
+            <span class="category-pill-count">Oak & Travertine</span>
+          </a>
+
+          <a href="shop.html?category=storage" class="category-pill-card">
+            <div class="category-pill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1"></rect><line x1="3" y1="12" x2="21" y2="12"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+            </div>
+            <h3 class="category-pill-name">Storage & Credenzas</h3>
+            <span class="category-pill-count">Fluted & Monolithic</span>
+          </a>
+
+          <a href="shop.html?category=beds" class="category-pill-card">
+            <div class="category-pill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7v14M21 7v14M3 13h18M3 17h18M7 13V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4"></path></svg>
+            </div>
+            <h3 class="category-pill-name">Beds & Bedroom</h3>
+            <span class="category-pill-count">Platform Sanctuaries</span>
+          </a>
+
+          <a href="shop.html?category=desks" class="category-pill-card">
+            <div class="category-pill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="12" rx="1"></rect><line x1="6" y1="18" x2="6" y2="21"></line><line x1="18" y1="18" x2="18" y2="21"></line><line x1="10" y1="10" x2="14" y2="10"></line></svg>
+            </div>
+            <h3 class="category-pill-name">Desks & Workspace</h3>
+            <span class="category-pill-count">Executive Cantilever</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. BRAND PHILOSOPHY -->
+      <section class="brand-intro-section" id="philosophy">
+        <div class="container">
+          <div class="intro-accent-rule"></div>
+          <div class="intro-grid">
+            <div>
+              <span class="section-label">The Auren Philosophy</span>
+              <h2 class="intro-heading">Furniture with a sense of place.</h2>
+              <div style="margin-top: 1.5rem;">
+                <a href="about.html" class="btn-outline-dark" style="display: inline-block;">Read Our Full Story &rarr;</a>
+              </div>
+            </div>
+            <div class="intro-prose">
+              <p>
+                We believe a home should be an oasis of quiet presence and enduring beauty. Every piece in our collection is born from a reverence for modern living, crafted to establish visual calm and tactile satisfaction within the architecture of your everyday sanctuary.
+              </p>
+              <p>
+                By uniting hand-selected European hardwoods, honed natural stones, and bespoke woven textiles with meticulous joinery, we create furniture that rejects the disposable. Here, timeless design meets uncompromising comfort—measured down to the gentle radius of a curve and the quiet grain of hand-rubbed timber.
+              </p>
+              <div class="intro-meta-row">
+                <div class="intro-meta-item">
+                  <strong>Materials</strong>
+                  <span>FSC® Hardwoods & Natural Stone</span>
+                </div>
+                <div class="intro-meta-item">
+                  <strong>Integrity</strong>
+                  <span>Hand-Finished Tailoring</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. BEST-SELLING FURNITURE PIECES -->
+      <section class="products-section" style="background: var(--softwhite);">
+        <div class="container">
+          <div class="section-head-split">
+            <div>
+              <span class="section-label">Permanent Signatures</span>
+              <h2 class="section-title">Best-Selling Furniture</h2>
+            </div>
+            <div>
+              <p class="section-lead" style="margin-bottom: 0.75rem;">
+                Acclaimed silhouettes specified by leading interior architects worldwide.
+              </p>
+              <a href="shop.html" style="font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bronze); font-weight: 500; text-decoration: underline; text-underline-offset: 4px;">
+                View Complete Shop Catalog &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="products-grid">
+            <!-- Chiniot Mehfil Sectional -->
+            <article class="product-card">
+              <div style="position: relative;">
+                <button type="button" class="product-wishlist-toggle" onclick="toggleWishlist('solis-curved-sectional')" aria-label="Save Chiniot Mehfil Curved Sectional to Wishlist" id="wish-btn-solis-curved-sectional">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+                <div class="product-media" onclick="openProductQuickView('solis-curved-sectional')" role="button" tabindex="0" aria-label="View Chiniot Mehfil Curved Sectional details" title="Click to view on home page">
+                  <img src="/src/assets/images/curved_boucle_sofa_1793206840288.jpg" alt="Chiniot Mehfil Curved Sectional in textured Multani bouclé" class="product-img" loading="lazy" decoding="async" width="600" height="450" />
+                  <div class="product-quickview-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Quick View</span>
+                  </div>
+                </div>
+                <div class="product-card-body">
+                  <span class="product-meta-kicker">Sofas & Sectionals · Living Room</span>
+                  <h3 class="product-title" onclick="openProductQuickView('solis-curved-sectional')" style="cursor: pointer;" title="View piece details on home page">Chiniot Mehfil Curved Sectional</h3>
+                  <p class="product-material">Textured Multani Bouclé & Solid Chinioti Sheesham (Tahli) Frame</p>
+                  <div class="product-price-line">
+                    <span>PKR 1,358,000</span>
+                    <span class="inquire-hint">White-Glove Included</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-dual-actions">
+                <button type="button" class="btn-card-cart" onclick="addToCart('solis-curved-sectional', 1)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                  <span>Add to Bag</span>
+                </button>
+                <button type="button" class="btn-card-view" onclick="openProductQuickView('solis-curved-sectional')" aria-label="Quick View Chiniot Mehfil Curved Sectional on home page">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <span>Quick View</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Taxila Sculptural Chair -->
+            <article class="product-card">
+              <div style="position: relative;">
+                <button type="button" class="product-wishlist-toggle" onclick="toggleWishlist('kova-sculptural-chair')" aria-label="Save Taxila Sculptural Lounge Chair to Wishlist" id="wish-btn-kova-sculptural-chair">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+                <div class="product-media" onclick="openProductQuickView('kova-sculptural-chair')" role="button" tabindex="0" aria-label="View Taxila Sculptural Lounge Chair details" title="Click to view on home page">
+                  <img src="/src/assets/images/sculptural_armchair_1793206855896.jpg" alt="Taxila Sculptural Lounge Chair on Potohar stone base" class="product-img" loading="lazy" decoding="async" width="600" height="450" />
+                  <div class="product-quickview-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Quick View</span>
+                  </div>
+                </div>
+                <div class="product-card-body">
+                  <span class="product-meta-kicker">Lounge Chairs · Living Room</span>
+                  <h3 class="product-title" onclick="openProductQuickView('kova-sculptural-chair')" style="cursor: pointer;" title="View piece details on home page">Taxila Sculptural Lounge Chair</h3>
+                  <p class="product-material">Textured Swati Wool Melange & Honed Potohar Travertine Base</p>
+                  <div class="product-price-line">
+                    <span>PKR 686,000</span>
+                    <span class="inquire-hint">In Stock</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-dual-actions">
+                <button type="button" class="btn-card-cart" onclick="addToCart('kova-sculptural-chair', 1)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                  <span>Add to Bag</span>
+                </button>
+                <button type="button" class="btn-card-view" onclick="openProductQuickView('kova-sculptural-chair')" aria-label="Quick View Taxila Sculptural Chair on home page">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <span>Quick View</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Chiniot Royal Sheesham Dining Table -->
+            <article class="product-card">
+              <div style="position: relative;">
+                <button type="button" class="product-wishlist-toggle" onclick="toggleWishlist('maru-dining-table')" aria-label="Save Chiniot Royal Sheesham Dining Table to Wishlist" id="wish-btn-maru-dining-table">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+                <div class="product-media" onclick="openProductQuickView('maru-dining-table')" role="button" tabindex="0" aria-label="View Chiniot Royal Sheesham Dining Table details" title="Click to view on home page">
+                  <img src="/src/assets/images/dining_table_wood_1793206869380.jpg" alt="Chiniot Royal Sheesham Dining Table in solid Punjab rosewood" class="product-img" loading="lazy" decoding="async" width="600" height="450" />
+                  <div class="product-quickview-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Quick View</span>
+                  </div>
+                </div>
+                <div class="product-card-body">
+                  <span class="product-meta-kicker">Dining Tables · Dining Room</span>
+                  <h3 class="product-title" onclick="openProductQuickView('maru-dining-table')" style="cursor: pointer;" title="View piece details on home page">Chiniot Royal Sheesham Dining Table</h3>
+                  <p class="product-material">Seasoned Punjab Sheesham (Tahli) with Hand-Inlaid Polished Brass</p>
+                  <div class="product-price-line">
+                    <span>PKR 1,568,000</span>
+                    <span class="inquire-hint">Made to Order</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-dual-actions">
+                <button type="button" class="btn-card-cart" onclick="addToCart('maru-dining-table', 1)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                  <span>Add to Bag</span>
+                </button>
+                <button type="button" class="btn-card-view" onclick="openProductQuickView('maru-dining-table')" aria-label="Quick View Chiniot Royal Sheesham Table on home page">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <span>Quick View</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Taxila Monolith Stone Coffee Table -->
+            <article class="product-card">
+              <div style="position: relative;">
+                <button type="button" class="product-wishlist-toggle" onclick="toggleWishlist('monolith-travertine-table')" aria-label="Save Taxila Monolith Stone Coffee Table to Wishlist" id="wish-btn-monolith-travertine-table">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+                <div class="product-media" onclick="openProductQuickView('monolith-travertine-table')" role="button" tabindex="0" aria-label="View Taxila Monolith Stone Coffee Table details" title="Click to view on home page">
+                  <img src="/src/assets/images/product_travertine_table_1791136809845.jpg" alt="Taxila Monolith Stone Coffee Table in honed Potohar stone" class="product-img" loading="lazy" decoding="async" width="600" height="450" />
+                  <div class="product-quickview-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Quick View</span>
+                  </div>
+                </div>
+                <div class="product-card-body">
+                  <span class="product-meta-kicker">Coffee & Accent Tables · Living Room</span>
+                  <h3 class="product-title" onclick="openProductQuickView('monolith-travertine-table')" style="cursor: pointer;" title="View piece details on home page">Taxila Monolith Stone Coffee Table</h3>
+                  <p class="product-material">Honed Potohar Valley Travertine Stone</p>
+                  <div class="product-price-line">
+                    <span>PKR 812,000</span>
+                    <span class="inquire-hint">Potohar Honed</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-dual-actions">
+                <button type="button" class="btn-card-cart" onclick="addToCart('monolith-travertine-table', 1)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                  <span>Add to Bag</span>
+                </button>
+                <button type="button" class="btn-card-view" onclick="openProductQuickView('monolith-travertine-table')" aria-label="Quick View Taxila Monolith Table on home page">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <span>Quick View</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. NEW ARRIVALS SECTION -->
+      <section class="products-section">
+        <div class="container">
+          <div class="section-head-split">
+            <div>
+              <span class="section-label">Spring Atelier Additions</span>
+              <h2 class="section-title">New Arrivals</h2>
+            </div>
+            <div>
+              <p class="section-lead" style="margin-bottom: 0.75rem;">
+                Recent releases emphasizing fluted timbers, sculpted cantilevers, and architectural storage.
+              </p>
+              <a href="shop.html?sort=new" style="font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bronze); font-weight: 500; text-decoration: underline; text-underline-offset: 4px;">
+                Shop All New Pieces &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="products-grid">
+            <!-- Multan Monolithic Credenza -->
+            <article class="product-card">
+              <div style="position: relative;">
+                <button type="button" class="product-wishlist-toggle" onclick="toggleWishlist('vesper-monolithic-credenza')" aria-label="Save Multan Monolithic Fluted Credenza to Wishlist" id="wish-btn-vesper-monolithic-credenza">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+                <div class="product-media" onclick="openProductQuickView('vesper-monolithic-credenza')" role="button" tabindex="0" aria-label="View Multan Monolithic Fluted Credenza details" title="Click to view on home page">
+                  <img src="/src/assets/images/fluted_credenza_1793206883209.jpg" alt="Multan Monolithic Fluted Credenza in solid walnut" class="product-img" loading="lazy" decoding="async" width="600" height="450" />
+                  <div class="product-quickview-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Quick View</span>
+                  </div>
+                </div>
+                <div class="product-card-body">
+                  <span class="product-meta-kicker">Storage & Credenzas · Living</span>
+                  <h3 class="product-title" onclick="openProductQuickView('vesper-monolithic-credenza')" style="cursor: pointer;" title="View piece details on home page">Multan Monolithic Fluted Credenza</h3>
+                  <p class="product-material">Solid Swat Mountain Walnut & Hand-Patinated Lahore Brass Accents</p>
+                  <div class="product-price-line">
+                    <span>PKR 1,176,000</span>
+                    <span class="inquire-hint">New Release</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-dual-actions">
+                <button type="button" class="btn-card-cart" onclick="addToCart('vesper-monolithic-credenza', 1)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                  <span>Add to Bag</span>
+                </button>
+                <button type="button" class="btn-card-view" onclick="openProductQuickView('vesper-monolithic-credenza')" aria-label="Quick View Multan Monolithic Credenza on home page">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <span>Quick View</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Hunza Fluted Platform Bed -->
+            <article class="product-card">
+              <div style="position: relative;">
+                <button type="button" class="product-wishlist-toggle" onclick="toggleWishlist('lyra-platform-bed')" aria-label="Save Hunza Fluted Sheesham Platform Bed to Wishlist" id="wish-btn-lyra-platform-bed">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+                <div class="product-media" onclick="openProductQuickView('lyra-platform-bed')" role="button" tabindex="0" aria-label="View Hunza Fluted Sheesham Platform Bed details" title="Click to view on home page">
+                  <img src="/src/assets/images/fluted_platform_bed_1793206896783.jpg" alt="Hunza Fluted Sheesham Platform Bed" class="product-img" loading="lazy" decoding="async" width="600" height="450" />
+                  <div class="product-quickview-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Quick View</span>
+                  </div>
+                </div>
+                <div class="product-card-body">
+                  <span class="product-meta-kicker">Beds · Bedroom Sanctuary</span>
+                  <h3 class="product-title" onclick="openProductQuickView('lyra-platform-bed')" style="cursor: pointer;" title="View piece details on home page">Hunza Fluted Sheesham Platform Bed</h3>
+                  <p class="product-material">Solid Fluted Punjab Sheesham & Handwoven Swati Linen</p>
+                  <div class="product-price-line">
+                    <span>PKR 1,456,000</span>
+                    <span class="inquire-hint">New Release</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-dual-actions">
+                <button type="button" class="btn-card-cart" onclick="addToCart('lyra-platform-bed', 1)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                  <span>Add to Bag</span>
+                </button>
+                <button type="button" class="btn-card-view" onclick="openProductQuickView('lyra-platform-bed')" aria-label="Quick View Hunza Fluted Bed on home page">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <span>Quick View</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Khyber Cantilever Executive Desk -->
+            <article class="product-card">
+              <div style="position: relative;">
+                <button type="button" class="product-wishlist-toggle" onclick="toggleWishlist('arcus-executive-desk')" aria-label="Save Khyber Cantilever Executive Desk to Wishlist" id="wish-btn-arcus-executive-desk">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+                <div class="product-media" onclick="openProductQuickView('arcus-executive-desk')" role="button" tabindex="0" aria-label="View Khyber Cantilever Executive Desk details" title="Click to view on home page">
+                  <img src="/src/assets/images/cantilever_desk_1793206919214.jpg" alt="Khyber Cantilever Executive Desk" class="product-img" loading="lazy" decoding="async" width="600" height="450" />
+                  <div class="product-quickview-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Quick View</span>
+                  </div>
+                </div>
+                <div class="product-card-body">
+                  <span class="product-meta-kicker">Desks · Home Office</span>
+                  <h3 class="product-title" onclick="openProductQuickView('arcus-executive-desk')" style="cursor: pointer;" title="View piece details on home page">Khyber Cantilever Executive Desk</h3>
+                  <p class="product-material">Solid Swat Mountain Walnut, Kasur Saddle Leather & Brass Conduits</p>
+                  <div class="product-price-line">
+                    <span>PKR 1,386,000</span>
+                    <span class="inquire-hint">New Release</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-dual-actions">
+                <button type="button" class="btn-card-cart" onclick="addToCart('arcus-executive-desk', 1)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                  <span>Add to Bag</span>
+                </button>
+                <button type="button" class="btn-card-view" onclick="openProductQuickView('arcus-executive-desk')" aria-label="Quick View Khyber Executive Desk on home page">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <span>Quick View</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Kashmir Ribbed Walnut Tall Cabinet -->
+            <article class="product-card">
+              <div style="position: relative;">
+                <button type="button" class="product-wishlist-toggle" onclick="toggleWishlist('sylvan-accent-cabinet')" aria-label="Save Kashmir Ribbed Walnut Tall Cabinet to Wishlist" id="wish-btn-sylvan-accent-cabinet">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+                <div class="product-media" onclick="openProductQuickView('sylvan-accent-cabinet')" role="button" tabindex="0" aria-label="View Kashmir Ribbed Walnut Tall Cabinet details" title="Click to view on home page">
+                  <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=720&q=75&auto=format" alt="Kashmir Ribbed Walnut Tall Cabinet" class="product-img" loading="lazy" decoding="async" width="600" height="450" />
+                  <div class="product-quickview-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Quick View</span>
+                  </div>
+                </div>
+                <div class="product-card-body">
+                  <span class="product-meta-kicker">Storage & Credenzas · Living</span>
+                  <h3 class="product-title" onclick="openProductQuickView('sylvan-accent-cabinet')" style="cursor: pointer;" title="View piece details on home page">Kashmir Ribbed Walnut Tall Cabinet</h3>
+                  <p class="product-material">Seasoned Northern Walnut (Akhrot) & Satin Brass Hardware</p>
+                  <div class="product-price-line">
+                    <span>PKR 1,064,000</span>
+                    <span class="inquire-hint">New Release</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-dual-actions">
+                <button type="button" class="btn-card-cart" onclick="addToCart('sylvan-accent-cabinet', 1)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                  <span>Add to Bag</span>
+                </button>
+                <button type="button" class="btn-card-view" onclick="openProductQuickView('sylvan-accent-cabinet')" aria-label="Quick View Kashmir Ribbed Cabinet on home page">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <span>Quick View</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. EDITORIAL FURNITURE SHOWCASE -->
+      <section class="showcase-section">
+        <div class="container">
+          <div class="showcase-grid">
+            <div class="showcase-media">
+              <div class="showcase-frame">
+                <img
+                  src="/src/assets/images/editorial_showcase_furniture_1791136747094.jpg"
+                  alt="Auren Living Multan Monolithic Fluted Credenza in solid Swat mountain walnut with hand-patinated brass details"
+                  class="showcase-img"
+                  loading="lazy"
+                  decoding="async"
+                  width="800"
+                  height="600"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="showcase-caption">
+                <span>Plate 04 · The Multan Monolithic Credenza</span>
+                <span>Solid Swat Mountain Walnut & Hand-Patinated Brass</span>
+              </div>
+            </div>
+
+            <div class="showcase-text-wrap">
+              <span class="section-label">Form & Function</span>
+              <h2 class="showcase-title">Designed to live beautifully.</h2>
+              <p class="showcase-prose">
+                True Pakistani luxury does not clamor for attention. It reveals itself over years through honest Chinioti joinery, surfaces that grow richer with gentle natural oil patina, and silhouettes engineered to bring poise to daily living.
+              </p>
+              <p style="font-size: 0.9rem; font-weight: 300; color: rgba(34,33,32,0.7); line-height: 1.65;">
+                Every curve is calculated to support natural posture, while internal components honor acoustic dampening and seamless concealed storage. A harmonious equilibrium where sculptural ambition never compromises human comfort.
+              </p>
+              <div class="showcase-btn-row">
+                <a href="product.html?id=vesper-monolithic-credenza" class="btn-dark">Explore The Multan Credenza</a>
+                <a href="shop.html" class="btn-outline-dark">Browse All Pieces</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FEATURED COLLECTIONS -->
+      <section class="collections-section" id="collections">
+        <div class="container">
+          <div class="section-head-split">
+            <div>
+              <span class="section-label">Curated Series</span>
+              <h2 class="section-title">Featured Collections</h2>
+            </div>
+            <div>
+              <p class="section-lead" style="margin-bottom: 0.75rem;">
+                Cohesive furniture ensembles sculpted to establish visual rhythm and continuous harmony across rooms.
+              </p>
+              <a href="collections.html" style="font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bronze); font-weight: 500; text-decoration: underline; text-underline-offset: 4px;">
+                View All Collections &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="collections-grid">
+            <article class="collection-card">
+              <div>
+                <div class="collection-media">
+                  <img src="/src/assets/images/hero_luxury_interior_1791136718223.jpg" alt="Living Collection" class="collection-img" loading="lazy" decoding="async" width="500" height="375" />
+                </div>
+                <span class="collection-tag">Curved silhouettes & bouclé</span>
+                <h3 class="collection-name">Living Collection</h3>
+                <p class="collection-text">
+                  Low-slung modular seating, sculptural armchairs, and organic stone tables curated for effortless gatherings.
+                </p>
+              </div>
+              <a href="shop.html?category=sofas" class="collection-link">
+                <span>Explore Pieces</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+            </article>
+
+            <article class="collection-card">
+              <div>
+                <div class="collection-media">
+                  <img src="/src/assets/images/room_dining_architectural_1791136757816.jpg" alt="Dining Collection" class="collection-img" loading="lazy" decoding="async" width="500" height="375" />
+                </div>
+                <span class="collection-tag">Monolithic woods & hospitality</span>
+                <h3 class="collection-name">Dining Collection</h3>
+                <p class="collection-text">
+                  Substantial solid oak dining tables paired with cushioned chairs crafted for long, memorable shared meals.
+                </p>
+              </div>
+              <a href="shop.html?category=tables" class="collection-link">
+                <span>Explore Pieces</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+            </article>
+
+            <article class="collection-card">
+              <div>
+                <div class="collection-media">
+                  <img src="/src/assets/images/room_bedroom_minimalist_1791136788538.jpg" alt="Bedroom Sanctuary" class="collection-img" loading="lazy" decoding="async" width="500" height="375" />
+                </div>
+                <span class="collection-tag">Calm lines & natural linens</span>
+                <h3 class="collection-name">Bedroom Sanctuary</h3>
+                <p class="collection-text">
+                  Low-profile platform beds with fluted timber headboards and tactile linen bedding that foster restorative rest.
+                </p>
+              </div>
+              <a href="shop.html?category=beds" class="collection-link">
+                <span>Explore Pieces</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+            </article>
+
+            <article class="collection-card">
+              <div>
+                <div class="collection-media">
+                  <img src="/src/assets/images/collection_living_sculptural_1791136730628.jpg" alt="Accent & Occasional" class="collection-img" loading="lazy" decoding="async" width="500" height="375" />
+                </div>
+                <span class="collection-tag">Singular statement pieces</span>
+                <h3 class="collection-name">Accent & Occasional</h3>
+                <p class="collection-text">
+                  Architectural credenzas, honed travertine tables, and sculpted plinths designed to punctuate timeless interiors.
+                </p>
+              </div>
+              <a href="shop.html?category=storage" class="collection-link">
+                <span>Explore Pieces</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. SHOP BY ROOM -->
+      <section class="rooms-section" id="rooms">
+        <div class="container">
+          <div class="section-head-split">
+            <div>
+              <span class="section-label">Spatial Environments</span>
+              <h2 class="section-title">Shop by Room</h2>
+            </div>
+            <div>
+              <p class="section-lead" style="margin-bottom: 0.75rem;">
+                Curated interior environments envisioned as unified architectural compositions.
+              </p>
+              <a href="rooms.html" style="font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bronze); font-weight: 500; text-decoration: underline; text-underline-offset: 4px;">
+                View All Room Guides &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="rooms-grid">
+            <a href="shop.html?room=Living%20Room" class="room-card" aria-label="Explore Living Room Pieces">
+              <img src="/src/assets/images/hero_luxury_interior_1791136718223.jpg" alt="Living Room" class="room-img" loading="lazy" decoding="async" width="600" height="400" />
+              <div class="room-overlay"></div>
+              <div class="room-content">
+                <span class="room-eyebrow">Environment</span>
+                <div class="room-title-row">
+                  <h3 class="room-name">Living Room</h3>
+                  <div class="room-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </div>
+                </div>
+                <p class="room-desc">Sanctuaries of warmth and proportion where sculptural silhouettes anchor everyday life.</p>
+              </div>
+            </a>
+
+            <a href="shop.html?room=Dining%20Room" class="room-card" aria-label="Explore Dining Room Pieces">
+              <img src="/src/assets/images/room_dining_architectural_1791136757816.jpg" alt="Dining Room" class="room-img" loading="lazy" decoding="async" width="600" height="400" />
+              <div class="room-overlay"></div>
+              <div class="room-content">
+                <span class="room-eyebrow">Environment</span>
+                <div class="room-title-row">
+                  <h3 class="room-name">Dining Room</h3>
+                  <div class="room-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </div>
+                </div>
+                <p class="room-desc">Sculptural tables and upholstered seating that foster intimate evening conversations.</p>
+              </div>
+            </a>
+
+            <a href="shop.html?room=Bedroom" class="room-card" aria-label="Explore Bedroom Pieces">
+              <img src="/src/assets/images/room_bedroom_minimalist_1791136788538.jpg" alt="Bedroom" class="room-img" loading="lazy" decoding="async" width="600" height="400" />
+              <div class="room-overlay"></div>
+              <div class="room-content">
+                <span class="room-eyebrow">Environment</span>
+                <div class="room-title-row">
+                  <h3 class="room-name">Bedroom</h3>
+                  <div class="room-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </div>
+                </div>
+                <p class="room-desc">Serene sanctuaries designed around quiet tones, soft textiles, and grounding timber.</p>
+              </div>
+            </a>
+
+            <a href="shop.html?room=Home%20Office" class="room-card" aria-label="Explore Home Office Pieces">
+              <img src="/src/assets/images/room_office_architectural_1791136799998.jpg" alt="Home Office" class="room-img" loading="lazy" decoding="async" width="600" height="400" />
+              <div class="room-overlay"></div>
+              <div class="room-content">
+                <span class="room-eyebrow">Environment</span>
+                <div class="room-title-row">
+                  <h3 class="room-name">Home Office</h3>
+                  <div class="room-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </div>
+                </div>
+                <p class="room-desc">Distraction-free executive desks and tailored leather armchairs built for deep focus.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. CRAFTSMANSHIP -->
+      <section class="craft-section" id="craftsmanship">
+        <div class="container">
+          <div class="craft-grid">
+            <div class="craft-left-col">
+              <div>
+                <span class="section-label">Artisanal Discipline</span>
+                <h2 class="craft-title">Made with Intention</h2>
+                <p class="craft-lead" style="margin-top: 1rem;">
+                  We craft each furniture silhouette with patient deliberation, selecting timber and textiles that deepen in character as they accompany your life.
+                </p>
+              </div>
+
+              <div class="craft-media">
+                <img
+                  src="/src/assets/images/craftsmanship_detail_wood_1791136769050.jpg"
+                  alt="Precision dovetail joinery in solid European walnut with brushed bronze"
+                  referrerpolicy="no-referrer"
+                />
+                <span class="craft-badge-tag">Precision Hand Joinery</span>
+              </div>
+              <div>
+                <a href="about.html#craftsmanship" class="btn-outline-dark" style="display: inline-block;">
+                  Explore Our Craft Process &rarr;
+                </a>
+              </div>
+            </div>
+
+            <div class="craft-points-list">
+              <div class="craft-point-item">
+                <div class="craft-point-head">
+                  <span class="craft-num">01</span>
+                  <h3 class="craft-name">Thoughtful Design</h3>
+                </div>
+                <p class="craft-desc">Purposeful forms created for modern spaces, marrying architectural poise with unconstrained livability.</p>
+              </div>
+
+              <div class="craft-point-item">
+                <div class="craft-point-head">
+                  <span class="craft-num">02</span>
+                  <h3 class="craft-name">Refined Materials</h3>
+                </div>
+                <p class="craft-desc">Carefully selected materials and finishes, from FSC-certified European hardwoods to honed natural stone.</p>
+              </div>
+
+              <div class="craft-point-item">
+                <div class="craft-point-head">
+                  <span class="craft-num">03</span>
+                  <h3 class="craft-name">Everyday Comfort</h3>
+                </div>
+                <p class="craft-desc">Designed for beautiful everyday living, prioritizing ergonomics, tactile upholstery, and enduring ease.</p>
+              </div>
+
+              <div class="craft-point-item">
+                <div class="craft-point-head">
+                  <span class="craft-num">04</span>
+                  <h3 class="craft-name">Attention to Detail</h3>
+                </div>
+                <p class="craft-desc">Small details that make a lasting impression—flush dovetail joinery, patinated bronze pulls, and hand-rubbed wax.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. SPACES & SILHOUETTES — ARCHITECTURAL LOOKBOOK -->
+      <section class="lookbook-section" id="lookbook" style="padding: 7rem 0 8rem; background-color: #FAF8F5; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+        <div class="container">
+          <div class="section-head-split" style="margin-bottom: 2.5rem;">
+            <div>
+              <span class="section-label">Architectural Lookbook</span>
+              <h2 class="section-title">Spaces & Silhouettes</h2>
+            </div>
+            <div>
+              <p class="section-lead" style="max-width: 580px; margin-bottom: 0.75rem;">
+                Visual studies of our furniture in realized residences. Explore sofas, sculptural chairs, monolithic tables, tailored bedroom platforms, credenzas, and executive workspaces.
+              </p>
+              <div class="lookbook-tabs-nav" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button type="button" class="filter-tab-btn active" onclick="filterLookbook('all', this)">All Views</button>
+                <button type="button" class="filter-tab-btn" onclick="filterLookbook('sofas', this)">Sofas</button>
+                <button type="button" class="filter-tab-btn" onclick="filterLookbook('chairs', this)">Lounge Chairs</button>
+                <button type="button" class="filter-tab-btn" onclick="filterLookbook('tables', this)">Dining Tables</button>
+                <button type="button" class="filter-tab-btn" onclick="filterLookbook('storage', this)">Storage & Credenzas</button>
+                <button type="button" class="filter-tab-btn" onclick="filterLookbook('beds', this)">Beds & Bedroom</button>
+                <button type="button" class="filter-tab-btn" onclick="filterLookbook('desks', this)">Desks & Workspace</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lookbook-grid" id="lookbook-container">
+            <!-- 1. Sofas - Solis -->
+            <article class="lookbook-card" data-category="sofas">
+              <div class="lookbook-media">
+                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=75&auto=format" alt="Solis Curved Sectional in Living Salon" class="lookbook-img" loading="lazy" />
+                <div class="lookbook-overlay">
+                  <span class="lookbook-badge">Living Salon</span>
+                  <a href="product.html?id=solis-curved-sectional" class="lookbook-link-btn">View Solis Sectional &rarr;</a>
+                </div>
+              </div>
+              <div class="lookbook-body">
+                <span class="lookbook-meta">Sofas & Sectionals · Milan Residence</span>
+                <h3 class="lookbook-caption">Solis Curved Sectional in Warm Oat Bouclé</h3>
+              </div>
+            </article>
+
+            <!-- 2. Sofas - Elysian -->
+            <article class="lookbook-card" data-category="sofas">
+              <div class="lookbook-media">
+                <img src="https://images.unsplash.com/photo-1540518614846-7ede433c4ef3?auto=format&fit=crop&w=700&q=75&auto=format" alt="Elysian Modular Sectional" class="lookbook-img" loading="lazy" />
+                <div class="lookbook-overlay">
+                  <span class="lookbook-badge">Restful Salon</span>
+                  <a href="product.html?id=elysian-linear-sectional" class="lookbook-link-btn">View Elysian &rarr;</a>
+                </div>
+              </div>
+              <div class="lookbook-body">
+                <span class="lookbook-meta">Sofas & Sectionals · Belgian Linen</span>
+                <h3 class="lookbook-caption">Elysian Deep Modular Sectional</h3>
+              </div>
+            </article>
+
+            <!-- 3. Sofas - Valen Leather -->
+            <article class="lookbook-card" data-category="sofas">
+              <div class="lookbook-media">
+                <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=700&q=75&auto=format" alt="Valen Leather Sofa" class="lookbook-img" loading="lazy" />
+                <div class="lookbook-overlay">
+                  <span class="lookbook-badge">Mid-Century Poise</span>
+                  <a href="product.html?id=valen-leather-sofa" class="lookbook-link-btn">View Valen Sofa &rarr;</a>
+                </div>
+              </div>
+              <div class="lookbook-body">
+                <span class="lookbook-meta">Sofas · Tuscan Aniline Leather</span>
+                <h3 class="lookbook-caption">Valen Low-Slung Caramel Sofa</h3>
+              </div>
+            </article>
+
+            <!-- 4. Chairs - Kova -->
+            <article class="lookbook-card" data-category="chairs">
+              <div class="lookbook-media">
+                <img src="https://images.unsplash.com/photo-1580481077111-2e650d0a7a37?auto=format&fit=crop&w=700&q=75&auto=format" alt="Kova Sculptural Lounge Chair" class="lookbook-img" loading="lazy" />
+                <div class="lookbook-overlay">
+                  <span class="lookbook-badge">Accent Chair</span>
+                  <a href="product.html?id=kova-sculptural-chair" class="lookbook-link-btn">View Kova Chair &rarr;</a>
+                </div>
+              </div>
+              <div class="lookbook-body">
+                <span class="lookbook-meta">Lounge Chairs · Travertine Plinth</span>
+                <h3 class="lookbook-caption">Kova Sculptural Lounge Chair</h3>
+              </div>
+            </article>
+
+            <!-- 5. Chairs - Brun & Soren -->
+            <article class="lookbook-card" data-category="chairs">
+              <div class="lookbook-media">
+                <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=700&q=75&auto=format" alt="Brun Bouclé Occasional Armchair" class="lookbook-img" loading="lazy" />
+                <div class="lookbook-overlay">
+                  <span class="lookbook-badge">Reading Perch</span>
+                  <a href="product.html?id=brun-reading-chair" class="lookbook-link-btn">View Brun Chair &rarr;</a>
+                </div>
+              </div>
+              <div class="lookbook-body">
+                <span class="lookbook-meta">Lounge Chairs · Cream Heavy Bouclé</span>
+                <h3 class="lookbook-caption">Brun Sculptural Occasional Armchair</h3>
+              </div>
+            </article>
+
+            <!-- 6. Dining - Maru Table -->
+            <article class="lookbook-card" data-category="tables">
+              <div class="lookbook-media">
+                <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=75&auto=format" alt="Maru Smoked Oak Dining Table" class="lookbook-img" loading="lazy" />
+                <div class="lookbook-overlay">
+                  <span class="lookbook-badge">Dining Refectory</span>
+                  <a href="product.html?id=maru-dining-table" class="lookbook-link-btn">View Maru Table &rarr;</a>
+                </div>
+              </div>
+              <div class="lookbook-body">
+                <span class="lookbook-meta">Dining Tables · Smoked White Oak</span>
+                <h3 class="lookbook-caption">Maru 260cm Architectural Dining Table</h3>
+              </div>
+            </article>
+
+            <!-- 7. Dining - Palais Round -->
+            <article class="lookbook-card" data-category="tables">
+              <div class="lookbook-media">
+                <img src="https://images.unsplash.com/photo-1604578762246-41134e37f9cc?auto=format&fit=crop&w=700&q=75&auto=format" alt="Palais Travertine Round Table" class="lookbook-img" loading="lazy" />
+                <div class="lookbook-overlay">
+                  <span class="lookbook-badge">Tivoli Travertine</span>
+                  <a href="product.html?id=palais-pedestal-table" class="lookbook-link-btn">View Palais Table &rarr;</a>
+                </div>
+              </div>
+              <div class="lookbook-body">
+                <span class="lookbook-meta">Dining Tables · Fluted Pedestal</span>
+                <h3 class="lookbook-caption">Palais Round Travertine Table</h3>
+              </div>
+            </article>
+
+            <!-- 8. Storage - Vesper Credenza -->
+            <article class="lookbook-card" data-category="storage">
+              <div class="lookbook-media">
+                <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=700&q=75&auto=format" alt="Vesper Walnut Credenza" class="lookbook-img" loading="lazy" />
+                <div class="lookbook-overlay">
+                  <span class="lookbook-badge">Media & Storage</span>
+                  <a href="product.html?id=vesper-monolithic-credenza" class="lookbook-link-btn">View Vesper Credenza &rarr;</a>
+                </div>
+              </div>
+              <div class="lookbook-body">
+                <span class="lookbook-meta">Storage & Credenzas · European Walnut</span>
+                <h3 class="lookbook-caption">Vesper Monolithic Fluted Credenza</h3>
+              </div>
+            </article>
+
+            <!-- 9. Storage - Nocturne Armoire -->
+            <article class="lookbook-card" data-category="storage">
+              <div class="lookbook-media">
+                <img src="https://images.unsplash.com/photo-1544457070-4cd773b4d71e?auto=format&fit=crop&w=700&q=75&auto=format" alt="Nocturne Fluted Armoire" class="lookbook-img" loading="lazy" />
+                <div class="lookbook-overlay">
+                  <span class="lookbook-badge">Wardrobe Architecture</span>
+                  <a href="product.html?id=nocturne-wardrobe" class="lookbook-link-btn">View Armoire &rarr;</a>
+                </div>
+              </div>
+              <div class="lookbook-body">
+                <span class="lookbook-meta">Storage & Wardrobe · Fluted Timber</span>
+                <h3 class="lookbook-caption">Nocturne Fluted Armoire & Wardrobe</h3>
+              </div>
+            </article>
+
+            <!-- 10. Beds - Lyra Platform Bed -->
+            <article class="lookbook-card" data-category="beds">
+              <div class="lookbook-media">
+                <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=75&auto=format" alt="Lyra Fluted Platform Bed" class="lookbook-img" loading="lazy" />
+                <div class="lookbook-overlay">
+                  <span class="lookbook-badge">Bedroom Sanctuary</span>
+                  <a href="product.html?id=lyra-platform-bed" class="lookbook-link-btn">View Lyra Bed &rarr;</a>
+                </div>
+              </div>
+              <div class="lookbook-body">
+                <span class="lookbook-meta">Beds & Bedroom · Fluted White Oak</span>
+                <h3 class="lookbook-caption">Lyra Fluted Platform Bed</h3>
+              </div>
+            </article>
+
+            <!-- 11. Beds - Kanso Low Bed -->
+            <article class="lookbook-card" data-category="beds">
+              <div class="lookbook-media">
+                <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=700&q=75&auto=format" alt="Kanso Low Platform Bed" class="lookbook-img" loading="lazy" />
+                <div class="lookbook-overlay">
+                  <span class="lookbook-badge">Zen Simplicity</span>
+                  <a href="product.html?id=kanso-platform-bed" class="lookbook-link-btn">View Kanso Bed &rarr;</a>
+                </div>
+              </div>
+              <div class="lookbook-body">
+                <span class="lookbook-meta">Beds & Bedroom · Nordic White Oil</span>
+                <h3 class="lookbook-caption">Kanso Minimalist Low Platform Bed</h3>
+              </div>
+            </article>
+
+            <!-- 12. Desks - Arcus Executive -->
+            <article class="lookbook-card" data-category="desks">
+              <div class="lookbook-media">
+                <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=700&q=75&auto=format" alt="Arcus Cantilever Executive Desk" class="lookbook-img" loading="lazy" />
+                <div class="lookbook-overlay">
+                  <span class="lookbook-badge">Executive Study</span>
+                  <a href="product.html?id=arcus-executive-desk" class="lookbook-link-btn">View Arcus Desk &rarr;</a>
+                </div>
+              </div>
+              <div class="lookbook-body">
+                <span class="lookbook-meta">Desks & Workspace · Saddle Leather Inset</span>
+                <h3 class="lookbook-caption">Arcus Cantilever Executive Desk</h3>
+              </div>
+            </article>
+
+            <!-- 13. Desks - Studio Linea -->
+            <article class="lookbook-card" data-category="desks">
+              <div class="lookbook-media">
+                <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=75&auto=format" alt="Studio Linea Writing Desk" class="lookbook-img" loading="lazy" />
+                <div class="lookbook-overlay">
+                  <span class="lookbook-badge">Creative Studio</span>
+                  <a href="product.html?id=studio-linea-desk" class="lookbook-link-btn">View Linea Desk &rarr;</a>
+                </div>
+              </div>
+              <div class="lookbook-body">
+                <span class="lookbook-meta">Desks & Workspace · Smoked Oak & Brass</span>
+                <h3 class="lookbook-caption">Studio Linea Smoked Oak Writing Desk</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. WHY AUREN LIVING -->
+      <section class="why-section">
+        <div class="container">
+          <div style="max-width: 680px;">
+            <span class="section-label">The Standard</span>
+            <h2 class="section-title">Why Auren Living</h2>
+            <p class="section-lead" style="margin-top: 0.75rem;">
+              A commitment to enduring materiality, architectural poise, and uncompromised livability in every single commission.
+            </p>
+          </div>
+
+          <div class="why-grid">
+            <div class="why-pillar">
+              <span class="why-pillar-num">Pillar 01</span>
+              <h3 class="why-pillar-title">Timeless Design</h3>
+              <p class="why-pillar-desc">Silhouettes developed with architectural proportion and visual quietude, transcending passing decor cycles to remain compelling for decades.</p>
+            </div>
+
+            <div class="why-pillar">
+              <span class="why-pillar-num">Pillar 02</span>
+              <h3 class="why-pillar-title">Thoughtful Craftsmanship</h3>
+              <p class="why-pillar-desc">Built with deliberate construction methods—mortise-and-tenon and dovetail joinery, hand-applied organic waxes, and natural stone honing.</p>
+            </div>
+
+            <div class="why-pillar">
+              <span class="why-pillar-num">Pillar 03</span>
+              <h3 class="why-pillar-title">Modern Comfort</h3>
+              <p class="why-pillar-desc">Proportions sculpted around human ergonomics, using multi-density natural foams and Italian bouclés that support daily living without losing form.</p>
+            </div>
+
+            <div class="why-pillar">
+              <span class="why-pillar-num">Pillar 04</span>
+              <h3 class="why-pillar-title">White-Glove Installation</h3>
+              <p class="why-pillar-desc">Comprehensive two-person in-home placement, delicate unpacking, structural assembly, and packaging recycling.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. FINAL CALL TO ACTION -->
+      <section class="final-cta-section">
+        <div class="final-cta-bg">
+          <img
+            src="/src/assets/images/room_dining_architectural_1791136757816.jpg"
+            alt="Auren Living monolithic dining room interior"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="final-cta-scrim"></div>
+
+        <div class="final-cta-content">
+          <span class="eyebrow" style="color: #E8E2D8;">Begin Your Space</span>
+          <h2 class="final-cta-title">Create a Space That Feels Like You.</h2>
+          <p class="final-cta-desc">
+            Discover furniture designed to bring warmth, character, and contemporary elegance into your home.
+          </p>
+          <div class="hero-cta-group">
+            <a href="shop.html" class="btn-primary">Explore All Furniture</a>
+            <a href="contact.html" class="btn-outline-light">Book a Consultation</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 13. FOOTER -->
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        <div class="footer-top-grid">
+          <!-- Brand & Contact with Outline Icons -->
+          <div class="footer-brand">
+            <h2>Auren Living</h2>
+            <span class="footer-sub">Premium Modern Furniture</span>
+            <p style="margin-bottom: 1.25rem;">
+              Thoughtfully crafted furniture that brings timeless form, refined materials, and effortless comfort into modern living.
+            </p>
+
+            <!-- Showroom Locations & Direct Atelier Contact -->
+            <div style="margin-top: 1rem;">
+              <div class="footer-contact-item">
+                <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <div>
+                  <strong>Ateliers & Showrooms</strong><br />
+                  <span>14-C Gulberg III, MM Alam Road, Lahore<br />Beverly Centre, Blue Area, Islamabad</span>
+                </div>
+              </div>
+              <div class="footer-contact-item">
+                <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <a href="tel:+923224284394" class="footer-contact-link">+92 (0322) 4284394</a>
+              </div>
+              <div class="footer-contact-item">
+                <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <a href="mailto:usmanmehar45001@gmail.com" class="footer-contact-link">usmanmehar45001@gmail.com</a>
+              </div>
+            </div>
+
+            <!-- Social Media Outline Links -->
+            <div class="footer-social-row">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Auren Living on Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </a>
+              <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Auren Living on Pinterest">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line><circle cx="12" cy="12" r="10"></circle></svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Auren Living on LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Directory -->
+          <div>
+            <span class="footer-nav-title">Furniture Catalog</span>
+            <ul class="footer-nav-list">
+              <li><a href="shop.html?category=sofas" class="footer-nav-link">Sofas & Sectionals</a></li>
+              <li><a href="shop.html?category=chairs" class="footer-nav-link">Lounge Chairs</a></li>
+              <li><a href="shop.html?category=tables" class="footer-nav-link">Dining & Accent Tables</a></li>
+              <li><a href="shop.html?category=storage" class="footer-nav-link">Storage & Credenzas</a></li>
+              <li><a href="shop.html?category=beds" class="footer-nav-link">Beds & Bedroom</a></li>
+              <li><a href="shop.html?category=desks" class="footer-nav-link">Executive Desks</a></li>
+            </ul>
+          </div>
+
+          <!-- Client Services -->
+          <div>
+            <span class="footer-nav-title">Client Services</span>
+            <ul class="footer-nav-list">
+              <li><a href="about.html" class="footer-nav-link">The Philosophy & Craft</a></li>
+              <li><a href="collections.html" class="footer-nav-link">Featured Collections</a></li>
+              <li><a href="rooms.html" class="footer-nav-link">Shop by Room</a></li>
+              <li><a href="faq.html" class="footer-nav-link">Frequently Asked Questions</a></li>
+              <li><a href="contact.html" class="footer-nav-link">Contact & Inquiries</a></li>
+              <li><a href="wishlist.html" class="footer-nav-link">Curated Wishlist</a></li>
+              <li><a href="cart.html" class="footer-nav-link">Shopping Bag</a></li>
+            </ul>
+          </div>
+
+          <!-- Private Register -->
+          <div class="footer-subscribe-wrap">
+            <span class="footer-nav-title">Private Register</span>
+            <p>
+              Receive private invitations to preview seasonal architectural releases and material developments.
+            </p>
+            <form class="subscribe-form" id="newsletter-form" onsubmit="event.preventDefault(); document.getElementById('newsletter-form').style.display='none'; document.getElementById('newsletter-msg').style.display='block';">
+              <input type="email" required placeholder="Enter your email" class="subscribe-input" id="newsletter-email" />
+              <button type="submit" class="subscribe-btn">Join</button>
+            </form>
+            <div id="newsletter-msg" style="display: none; margin-top: 0.75rem; font-size: 0.82rem; color: #E8E2D8;">
+              Thank you for registering your interest with Auren Living.
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust & Security Strip with Professional Outline Icons -->
+        <div class="footer-trust-strip">
+          <div class="footer-trust-badge">
+            <div class="footer-trust-badge-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            </div>
+            <div class="footer-trust-badge-text">
+              <strong>White-Glove Delivery</strong>
+              <span>Nationwide 2-person room placement</span>
+            </div>
+          </div>
+          <div class="footer-trust-badge">
+            <div class="footer-trust-badge-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            </div>
+            <div class="footer-trust-badge-text">
+              <strong>10-Year Structural Guarantee</strong>
+              <span>Seasoned kiln-dried hardwoods</span>
+            </div>
+          </div>
+          <div class="footer-trust-badge">
+            <div class="footer-trust-badge-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </div>
+            <div class="footer-trust-badge-text">
+              <strong>Authentic Material Provenance</strong>
+              <span>Chinioti Sheesham & Potohar stone</span>
+            </div>
+          </div>
+          <div class="footer-trust-badge">
+            <div class="footer-trust-badge-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <div class="footer-trust-badge-text">
+              <strong>Secure Client Invoicing</strong>
+              <span>256-bit SSL encrypted transactions</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom-row">
+          <p>© 2026 Auren Living. All rights reserved. Architectural Furniture Design.</p>
+          <div style="display: flex; align-items: center; gap: 2rem;">
+            <a href="faq.html" style="text-decoration: underline;">Client Services</a>
+            <a href="#hero" class="back-to-top-btn" aria-label="Scroll back to top">
+              <span>Back to top</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SHARED CATALOG & APP SCRIPTS (Deferred for Mobile Performance) -->
+    <script defer src="/src/js/products.js"></script>
+    <script defer src="/src/js/app.js"></script>
+    <script>
+      function refreshWishlistButtons() {
+        var wishlist = window.getWishlist();
+        ['solis-curved-sectional', 'kova-sculptural-chair', 'maru-dining-table', 'monolith-travertine-table', 'vesper-monolithic-credenza', 'lyra-platform-bed', 'arcus-executive-desk', 'sylvan-accent-cabinet'].forEach(function(id) {
+          var btn = document.getElementById('wish-btn-' + id);
+          if (btn) {
+            if (wishlist.indexOf(id) > -1) {
+              btn.classList.add('active');
+            } else {
+              btn.classList.remove('active');
+            }
+          }
+        });
+      }
+
+      function filterLookbook(category, btnEl) {
+        var tabs = document.querySelectorAll('.lookbook-tabs-nav .filter-tab-btn');
+        tabs.forEach(function(t) { t.classList.remove('active'); });
+        if (btnEl) btnEl.classList.add('active');
+
+        var cards = document.querySelectorAll('.lookbook-card');
+        cards.forEach(function(card) {
+          if (category === 'all' || card.getAttribute('data-category') === category) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+
+      window.addEventListener('auren:wishlistUpdated', refreshWishlistButtons);
+      document.addEventListener('DOMContentLoaded', refreshWishlistButtons);
+    </script>
   </body>
 </html>
-

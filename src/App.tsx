@@ -1,101 +1,170 @@
-import React, { useState, useEffect } from 'react';
-import { ShopProvider, useShop } from './context/ShopContext';
-import { Header } from './components/Header';
-import { Footer } from './components/Footer';
-import { SearchModal } from './components/SearchModal';
-import { QuickViewModal } from './components/QuickViewModal';
-import { QuoteModal } from './components/QuoteModal';
-import { AmbientBackground } from './components/AmbientBackground';
-import { ToastContainer } from './components/Toast';
+import { useState } from 'react';
+import Header from './components/Header';
+import Hero from './components/Hero';
+import BrandIntro from './components/BrandIntro';
+import FeaturedCollections from './components/FeaturedCollections';
+import EditorialShowcase from './components/EditorialShowcase';
+import ShopByRoom from './components/ShopByRoom';
+import Craftsmanship from './components/Craftsmanship';
+import SelectedProducts from './components/SelectedProducts';
+import InteriorInspiration from './components/InteriorInspiration';
+import WhyAuren from './components/WhyAuren';
+import FinalCta from './components/FinalCta';
+import Footer from './components/Footer';
 
-// Pages
-import { HomePage } from './pages/HomePage';
-import { ShopPage } from './pages/ShopPage';
-import { ProductDetailPage } from './pages/ProductDetailPage';
-import { CartPage } from './pages/CartPage';
-import { CheckoutPage } from './pages/CheckoutPage';
-import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { WishlistPage } from './pages/WishlistPage';
+import ProductDetailModal from './components/ProductDetailModal';
+import InquiryModal from './components/InquiryModal';
+import WishlistDrawer from './components/WishlistDrawer';
+import SearchOverlay from './components/SearchOverlay';
 
-import { ArrowUp } from 'lucide-react';
+import { Product, RoomItem, CollectionItem } from './data/furnitureData';
 
-const MainContent: React.FC = () => {
-  const { currentPage } = useShop();
-  const [showBackToTop, setShowBackToTop] = useState(false);
+export default function App() {
+  // In-page modal states
+  const [selectedProductForDetail, setSelectedProductForDetail] = useState<Product | null>(null);
+  const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
+  const [inquiryPieceName, setInquiryPieceName] = useState<string | undefined>(undefined);
+  const [isWishlistOpen, setIsWishlistOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 500);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  // Saved pieces list
+  const [savedProductIds, setSavedProductIds] = useState<string[]>(['solis-sofa']);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  // Active filter for Selected Pieces
+  const [productFilter, setProductFilter] = useState<string>('All');
 
-  const renderCurrentPage = () => {
-    switch (currentPage) {
-      case 'home':
-        return <HomePage />;
-      case 'shop':
-        return <ShopPage />;
-      case 'product-detail':
-        return <ProductDetailPage />;
-      case 'cart':
-        return <CartPage />;
-      case 'checkout':
-        return <CheckoutPage />;
-      case 'order-confirmation':
-        return <OrderConfirmationPage />;
-      case 'about':
-        return <AboutPage />;
-      case 'contact':
-        return <ContactPage />;
-      case 'wishlist':
-        return <WishlistPage />;
-      default:
-        return <HomePage />;
+  const scrollToSection = (selector: string) => {
+    const el = document.querySelector(selector);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
+  const handleToggleSave = (productId: string) => {
+    setSavedProductIds((prev) =>
+      prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]
+    );
+  };
+
+  const handleOpenInquiry = (initialPiece?: string) => {
+    setInquiryPieceName(initialPiece);
+    setInquiryModalOpen(true);
+  };
+
+  const handleSelectCollection = (category: CollectionItem['category']) => {
+    setProductFilter(category);
+    scrollToSection('#products');
+  };
+
+  const handleSelectRoom = (roomName: RoomItem['name']) => {
+    // Map room to appropriate category or filter
+    if (roomName === 'Living Room') setProductFilter('Living');
+    else if (roomName === 'Dining Room') setProductFilter('Dining');
+    else if (roomName === 'Bedroom') setProductFilter('All');
+    else setProductFilter('Accent');
+    
+    scrollToSection('#products');
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F4EF] text-[#252321] selection:bg-[#D9CDBE] selection:text-[#252321]">
-      <Header />
-      <main className="flex-grow">
-        {renderCurrentPage()}
+    <div className="min-h-screen bg-[#FAF8F5] text-[#222120] font-sans selection:bg-[#A38A6D]/20 selection:text-[#151312]">
+      {/* 1. Header / Navigation */}
+      <Header
+        onOpenSearch={() => setIsSearchOpen(true)}
+        onOpenWishlist={() => setIsWishlistOpen(true)}
+        onOpenInquiry={() => handleOpenInquiry()}
+        savedCount={savedProductIds.length}
+      />
+
+      <main>
+        {/* 2. Hero Section */}
+        <Hero
+          onExploreClick={() => scrollToSection('#collections')}
+          onStoryClick={() => scrollToSection('#philosophy')}
+        />
+
+        {/* 3. Brand Introduction */}
+        <BrandIntro />
+
+        {/* 4. Featured Collections */}
+        <FeaturedCollections onSelectCategory={handleSelectCollection} />
+
+        {/* 5. Editorial Furniture Showcase */}
+        <EditorialShowcase
+          onCtaClick={() => scrollToSection('#products')}
+          onInquireClick={() => handleOpenInquiry('Custom Scale Credenza')}
+        />
+
+        {/* 6. Shop by Room */}
+        <ShopByRoom onSelectRoom={handleSelectRoom} />
+
+        {/* 7. Craftsmanship */}
+        <Craftsmanship />
+
+        {/* 8. Selected Products (Strictly NO prices - Inquire for Price only) */}
+        <SelectedProducts
+          onViewDetails={(product) => setSelectedProductForDetail(product)}
+          onInquire={(name) => handleOpenInquiry(name)}
+          onToggleSave={handleToggleSave}
+          savedProductIds={savedProductIds}
+          activeFilter={productFilter}
+          onFilterChange={(f) => setProductFilter(f)}
+        />
+
+        {/* 9. Interior Inspiration */}
+        <InteriorInspiration />
+
+        {/* 10. Why Auren Living */}
+        <WhyAuren />
+
+        {/* 11. Final Call to Action */}
+        <FinalCta
+          onExplore={() => scrollToSection('#collections')}
+          onContact={() => handleOpenInquiry()}
+        />
       </main>
-      <Footer />
 
-      {/* Global Modals & Overlays */}
-      <AmbientBackground />
-      <SearchModal />
-      <QuickViewModal />
-      <QuoteModal />
-      <ToastContainer />
+      {/* 12. Footer */}
+      <Footer
+        onNavClick={scrollToSection}
+        onOpenInquiry={() => handleOpenInquiry()}
+      />
 
-      {/* Back to top button */}
-      {showBackToTop && (
-        <button
-          id="back-to-top-btn"
-          onClick={scrollToTop}
-          aria-label="Back to top"
-          className="fixed bottom-6 left-6 z-40 p-3 rounded-full bg-[#252321] text-[#F7F4EF] hover:bg-[#3E3834] shadow-md transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0"
-        >
-          <ArrowUp className="w-4 h-4" />
-        </button>
-      )}
+      {/* In-Page Quick View Details Modal */}
+      <ProductDetailModal
+        product={selectedProductForDetail}
+        onClose={() => setSelectedProductForDetail(null)}
+        onInquire={(name) => handleOpenInquiry(name)}
+        onToggleSave={handleToggleSave}
+        isSaved={selectedProductForDetail ? savedProductIds.includes(selectedProductForDetail.id) : false}
+      />
+
+      {/* In-Page Bespoke Inquiry Modal */}
+      <InquiryModal
+        isOpen={inquiryModalOpen}
+        onClose={() => {
+          setInquiryModalOpen(false);
+          setInquiryPieceName(undefined);
+        }}
+        initialPiece={inquiryPieceName}
+      />
+
+      {/* In-Page Saved Pieces Dossier Drawer */}
+      <WishlistDrawer
+        isOpen={isWishlistOpen}
+        onClose={() => setIsWishlistOpen(false)}
+        savedProductIds={savedProductIds}
+        onRemove={handleToggleSave}
+        onInquirePiece={(name) => handleOpenInquiry(name)}
+        onViewDetails={(prod) => setSelectedProductForDetail(prod)}
+      />
+
+      {/* In-Page Search Overlay */}
+      <SearchOverlay
+        isOpen={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
+        onSelectProduct={(prod) => setSelectedProductForDetail(prod)}
+      />
     </div>
-  );
-};
-
-export default function App() {
-  return (
-    <ShopProvider>
-      <MainContent />
-    </ShopProvider>
   );
 }

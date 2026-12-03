@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop by Room — Auren Living</title>
+    <meta name="description" content="Curated interior environments envisioned as unified architectural compositions: Living Room, Dining Room, Bedroom, and Home Office." />
+    <meta property="og:title" content="Shop by Room — Auren Living" />
+    <meta property="og:description" content="Curated interior environments envisioned as unified architectural compositions: Living Room, Dining Room, Bedroom, and Home Office." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="site-header scrolled" id="site-header" data-header-theme="solid">
+      <div class="container header-container">
+        <a href="index.html" class="brand-logo" aria-label="Auren Living Home">
+          Auren Living
+        </a>
+
+        <nav aria-label="Main Navigation">
+          <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="shop.html" class="nav-link">Shop</a></li>
+            <li><a href="collections.html" class="nav-link">Collections</a></li>
+            <li><a href="rooms.html" class="nav-link" style="opacity: 1; font-weight: 600;">Rooms</a></li>
+            <li><a href="about.html" class="nav-link">About Us</a></li>
+            <li><a href="faq.html" class="nav-link">FAQ</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="action-btn" onclick="openSearchOverlay()" aria-label="Search Collection">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+
+          <button type="button" class="action-btn" onclick="openAccountModal()" aria-label="Client & Trade Account">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </button>
+
+          <a href="wishlist.html" class="action-btn header-action-badge-wrap" aria-label="Curated Wishlist">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <span class="action-badge hidden" id="header-wishlist-badge">0</span>
+          </a>
+
+          <a href="cart.html" class="action-btn header-action-badge-wrap" aria-label="Shopping Bag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span class="action-badge hidden" id="header-cart-badge">0</span>
+          </a>
+
+          <button type="button" class="swatches-pill-btn" onclick="openSwatchesModal()">
+            Order Swatches
+          </button>
+
+          <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav" id="mobile-nav">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+          <span class="eyebrow">Auren Living</span>
+          <button type="button" onclick="closeMobileNav()" style="font-size: 1.5rem; color: var(--charcoal);">&times;</button>
+        </div>
+        <ul class="mobile-nav-links">
+          <li><a href="index.html" class="mobile-nav-link" onclick="closeMobileNav()">Home</a></li>
+          <li><a href="shop.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop Furniture</a></li>
+          <li><a href="collections.html" class="mobile-nav-link" onclick="closeMobileNav()">Collections</a></li>
+          <li><a href="rooms.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-weight: 600; color: var(--bronze);">Shop by Room</a></li>
+          <li><a href="about.html" class="mobile-nav-link" onclick="closeMobileNav()">About Us</a></li>
+          <li><a href="faq.html" class="mobile-nav-link" onclick="closeMobileNav()">Frequently Asked Questions</a></li>
+          <li><a href="contact.html" class="mobile-nav-link" onclick="closeMobileNav()">Contact & Swatches</a></li>
+          <li><a href="wishlist.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--bronze);">Saved Pieces (<span id="mobile-wishlist-badge">0</span>)</a></li>
+          <li><a href="cart.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--charcoal);">Shopping Bag (<span id="mobile-cart-badge">0</span>)</a></li>
+        </ul>
+      </div>
+      <div>
+        <button type="button" class="btn-dark" style="width: 100%; text-align: center; margin-bottom: 1rem;" onclick="closeMobileNav(); openSwatchesModal();">
+          Order Material Swatches
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN ROOMS CONTENT -->
+    <main style="padding-top: 100px;">
+      <!-- Page Banner -->
+      <section class="page-banner">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="sep">/</span>
+            <span class="current">Shop by Room</span>
+          </div>
+          <div class="page-banner-content">
+            <span class="eyebrow">Spatial Environments</span>
+            <h1 class="page-banner-title">Architectural Spaces</h1>
+            <p class="page-banner-sub">
+              Explore intentional furniture compositions tailored to the psychological and functional rhythms of the modern sanctuary.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rooms Feature Sections -->
+      <section style="padding: 4rem 0 6rem;">
+        <div class="container" style="display: flex; flex-direction: column; gap: 5.5rem;">
+          <!-- 1. Living Room -->
+          <article class="showcase-grid" style="align-items: center;">
+            <div class="showcase-media">
+              <div class="showcase-frame">
+                <img
+                  src="/src/assets/images/hero_luxury_interior_1791136718223.jpg"
+                  alt="Living Room Architectural Environment"
+                  class="showcase-img"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="showcase-caption">
+                <span>Environment 01 · Living Salon</span>
+                <span>Featuring Solis Sectional & Travertine Table</span>
+              </div>
+            </div>
+
+            <div class="showcase-text-wrap">
+              <span class="section-label">Living Room</span>
+              <h2 class="showcase-title">The Conversational Salon</h2>
+              <p class="showcase-prose">
+                The modern living room is a canvas for gentle gathers and solitary repose. By pairing soft organic bouclé sectionals with monumental honed travertine coffee tables, you establish an anchor that draws light and natural warmth into open-concept plans.
+              </p>
+              <div class="intro-meta-row" style="margin: 1.5rem 0;">
+                <div class="intro-meta-item">
+                  <strong>Recommended Pieces</strong>
+                  <span>Solis Sectional, Kova Chair, Monolith Table</span>
+                </div>
+                <div class="intro-meta-item">
+                  <strong>Atmosphere</strong>
+                  <span>Warm Ivory, Charcoal Oak & Stone</span>
+                </div>
+              </div>
+              <div class="showcase-btn-row">
+                <a href="shop.html?room=Living%20Room" class="btn-dark">Shop Living Room Pieces</a>
+                <button type="button" class="btn-outline-dark" onclick="openInquiryModal('Living Room Spatial Consultation')">Consult on Floorplan</button>
+              </div>
+
+              <!-- Living Room Vignettes -->
+              <div class="room-vignettes-grid" style="margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                <div class="room-vignette-card">
+                  <div class="room-vignette-media">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80" alt="Solis Curved Bouclé Sectional" class="room-vignette-img" loading="lazy" />
+                  </div>
+                  <span class="room-vignette-label">Solis Bouclé Sectional</span>
+                </div>
+                <div class="room-vignette-card">
+                  <div class="room-vignette-media">
+                    <img src="https://images.unsplash.com/photo-1580481077111-2e650d0a7a37?auto=format&fit=crop&w=800&q=80" alt="Kova Travertine Accent Chair" class="room-vignette-img" loading="lazy" />
+                  </div>
+                  <span class="room-vignette-label">Kova Travertine Chair</span>
+                </div>
+                <div class="room-vignette-card">
+                  <div class="room-vignette-media">
+                    <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=800&q=80" alt="Monolith Travertine Table" class="room-vignette-img" loading="lazy" />
+                  </div>
+                  <span class="room-vignette-label">Monolith Stone Anchor</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Dining Room -->
+          <article class="showcase-grid" style="align-items: center; direction: rtl;">
+            <div class="showcase-media" style="direction: ltr;">
+              <div class="showcase-frame">
+                <img
+                  src="/src/assets/images/room_dining_architectural_1791136757816.jpg"
+                  alt="Dining Room Architectural Environment"
+                  class="showcase-img"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="showcase-caption">
+                <span>Environment 02 · Dining Chamber</span>
+                <span>Featuring Maru Smoked Oak Dining Table</span>
+              </div>
+            </div>
+
+            <div class="showcase-text-wrap" style="direction: ltr;">
+              <span class="section-label">Dining Room</span>
+              <h2 class="showcase-title">The Intimate Refectory</h2>
+              <p class="showcase-prose">
+                A setting designed for memorable shared meals and architectural serenity. The 260cm Maru table brings rich smoked oak texture to dinner parties, while the chamfered edges and brushed bronze inlays provide tactile satisfaction under candlelight.
+              </p>
+              <div class="intro-meta-row" style="margin: 1.5rem 0;">
+                <div class="intro-meta-item">
+                  <strong>Recommended Pieces</strong>
+                  <span>Maru Oak Table, Aethel Leather Chairs</span>
+                </div>
+                <div class="intro-meta-item">
+                  <strong>Seating Capacity</strong>
+                  <span>8 to 10 Comfortably</span>
+                </div>
+              </div>
+              <div class="showcase-btn-row">
+                <a href="shop.html?room=Dining%20Room" class="btn-dark">Shop Dining Room Pieces</a>
+                <a href="product.html?id=maru-dining-table" class="btn-outline-dark">View Maru Table</a>
+              </div>
+
+              <!-- Dining Room Vignettes -->
+              <div class="room-vignettes-grid" style="margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                <div class="room-vignette-card">
+                  <div class="room-vignette-media">
+                    <img src="https://images.unsplash.com/photo-1604578762246-41134e37f9cc?auto=format&fit=crop&w=800&q=80" alt="Palais Travertine Round Dining Table" class="room-vignette-img" loading="lazy" />
+                  </div>
+                  <span class="room-vignette-label">Palais Travertine Round</span>
+                </div>
+                <div class="room-vignette-card">
+                  <div class="room-vignette-media">
+                    <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=80" alt="Aethel Leather Dining Chairs" class="room-vignette-img" loading="lazy" />
+                  </div>
+                  <span class="room-vignette-label">Aethel Saddle Leather</span>
+                </div>
+                <div class="room-vignette-card">
+                  <div class="room-vignette-media">
+                    <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=800&q=80" alt="Smoked European Oak Grain" class="room-vignette-img" loading="lazy" />
+                  </div>
+                  <span class="room-vignette-label">European Smoked Grain</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Bedroom -->
+          <article class="showcase-grid" style="align-items: center;">
+            <div class="showcase-media">
+              <div class="showcase-frame">
+                <img
+                  src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=80"
+                  alt="Bedroom Sanctuary"
+                  class="showcase-img"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="showcase-caption">
+                <span>Environment 03 · Rest Sanctuary</span>
+                <span>Featuring Lyra Platform Bed & Nocturne Armoire</span>
+              </div>
+            </div>
+
+            <div class="showcase-text-wrap">
+              <span class="section-label">Bedroom</span>
+              <h2 class="showcase-title">The Sensory Sanctuary</h2>
+              <p class="showcase-prose">
+                Sleep requires visual stillness. Our bedroom curation removes excess ornament in favor of honest fluted timber headboards, tactile unbleached linens, and low-profile floating platform lines that create space for effortless decompression.
+              </p>
+              <div class="intro-meta-row" style="margin: 1.5rem 0;">
+                <div class="intro-meta-item">
+                  <strong>Recommended Pieces</strong>
+                  <span>Lyra Platform Bed, Nocturne Armoire</span>
+                </div>
+                <div class="intro-meta-item">
+                  <strong>Joinery</strong>
+                  <span>Mortise & Tenon Solid Timber</span>
+                </div>
+              </div>
+              <div class="showcase-btn-row">
+                <a href="shop.html?room=Bedroom" class="btn-dark">Shop Bedroom Pieces</a>
+                <a href="product.html?id=lyra-platform-bed" class="btn-outline-dark">View Platform Bed</a>
+              </div>
+
+              <!-- Bedroom Vignettes -->
+              <div class="room-vignettes-grid" style="margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                <div class="room-vignette-card">
+                  <div class="room-vignette-media">
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80" alt="Lyra Fluted Platform Bed" class="room-vignette-img" loading="lazy" />
+                  </div>
+                  <span class="room-vignette-label">Lyra Fluted Platform</span>
+                </div>
+                <div class="room-vignette-card">
+                  <div class="room-vignette-media">
+                    <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80" alt="Kanso Low Oak Bed" class="room-vignette-img" loading="lazy" />
+                  </div>
+                  <span class="room-vignette-label">Kanso Minimalist Plinth</span>
+                </div>
+                <div class="room-vignette-card">
+                  <div class="room-vignette-media">
+                    <img src="https://images.unsplash.com/photo-1544457070-4cd773b4d71e?auto=format&fit=crop&w=800&q=80" alt="Nocturne Fluted Armoire" class="room-vignette-img" loading="lazy" />
+                  </div>
+                  <span class="room-vignette-label">Nocturne Fluted Armoire</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Home Office -->
+          <article class="showcase-grid" style="align-items: center; direction: rtl;">
+            <div class="showcase-media" style="direction: ltr;">
+              <div class="showcase-frame">
+                <img
+                  src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1600&q=80"
+                  alt="Home Office Executive Environment"
+                  class="showcase-img"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="showcase-caption">
+                <span>Environment 04 · Workspace</span>
+                <span>Featuring Arcus Executive Desk</span>
+              </div>
+            </div>
+
+            <div class="showcase-text-wrap" style="direction: ltr;">
+              <span class="section-label">Home Office</span>
+              <h2 class="showcase-title">The Executive Study</h2>
+              <p class="showcase-prose">
+                Engineered for creative clarity. The Arcus cantilever desk pairs solid European walnut with hand-burnished saddle leather and hidden conduits, eliminating cable clutter while preserving tactile warmth during hours of focused labor.
+              </p>
+              <div class="intro-meta-row" style="margin: 1.5rem 0;">
+                <div class="intro-meta-item">
+                  <strong>Recommended Pieces</strong>
+                  <span>Arcus Executive Desk, Brun Chair</span>
+                </div>
+                <div class="intro-meta-item">
+                  <strong>Cable Integration</strong>
+                  <span>Concealed Flush Solid Wood Ports</span>
+                </div>
+              </div>
+              <div class="showcase-btn-row">
+                <a href="shop.html?room=Home%20Office" class="btn-dark">Shop Home Office Pieces</a>
+                <a href="product.html?id=arcus-executive-desk" class="btn-outline-dark">View Arcus Desk</a>
+              </div>
+
+              <!-- Home Office Vignettes -->
+              <div class="room-vignettes-grid" style="margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                <div class="room-vignette-card">
+                  <div class="room-vignette-media">
+                    <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=80" alt="Arcus Cantilever Walnut Desk" class="room-vignette-img" loading="lazy" />
+                  </div>
+                  <span class="room-vignette-label">Arcus Walnut Cantilever</span>
+                </div>
+                <div class="room-vignette-card">
+                  <div class="room-vignette-media">
+                    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" alt="Studio Linea Writing Desk" class="room-vignette-img" loading="lazy" />
+                  </div>
+                  <span class="room-vignette-label">Studio Linea Desk</span>
+                </div>
+                <div class="room-vignette-card">
+                  <div class="room-vignette-media">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Italian Saddle Leather Blotter" class="room-vignette-img" loading="lazy" />
+                  </div>
+                  <span class="room-vignette-label">Saddle Leather Inset</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top-grid">
+          <div class="footer-brand">
+            <h2>Auren Living</h2>
+            <span class="footer-sub">Premium Modern Furniture</span>
+            <p>Thoughtfully crafted furniture that brings timeless form, refined materials, and effortless comfort into modern living.</p>
+          </div>
+          <div>
+            <span class="footer-nav-title">Furniture Categories</span>
+            <ul class="footer-nav-list">
+              <li><a href="shop.html?category=sofas" class="footer-nav-link">Sofas & Sectionals</a></li>
+              <li><a href="shop.html?category=chairs" class="footer-nav-link">Lounge Chairs</a></li>
+              <li><a href="shop.html?category=tables" class="footer-nav-link">Dining & Accent Tables</a></li>
+              <li><a href="shop.html?category=storage" class="footer-nav-link">Storage & Credenzas</a></li>
+              <li><a href="shop.html?category=beds" class="footer-nav-link">Beds & Bedroom</a></li>
+              <li><a href="shop.html?category=desks" class="footer-nav-link">Executive Desks</a></li>
+            </ul>
+          </div>
+          <div>
+            <span class="footer-nav-title">Client Services</span>
+            <ul class="footer-nav-list">
+              <li><a href="about.html" class="footer-nav-link">Philosophy & Joinery</a></li>
+              <li><a href="collections.html" class="footer-nav-link">Featured Collections</a></li>
+              <li><a href="rooms.html" class="footer-nav-link">Shop by Room</a></li>
+              <li><a href="faq.html" class="footer-nav-link">Frequently Asked Questions</a></li>
+              <li><a href="contact.html" class="footer-nav-link">Contact & Inquiries</a></li>
+              <li><a href="wishlist.html" class="footer-nav-link">Curated Wishlist</a></li>
+              <li><a href="cart.html" class="footer-nav-link">Shopping Bag</a></li>
+            </ul>
+          </div>
+          <div class="footer-subscribe-wrap">
+            <span class="footer-nav-title">Private Register</span>
+            <p>Receive private invitations to preview seasonal architectural releases and material developments.</p>
+            <form class="subscribe-form" onsubmit="event.preventDefault(); this.innerHTML='<div style=\'color:#E8E2D8;font-size:0.75rem;\'>Thank you for joining our private register.</div>';">
+              <input type="email" required placeholder="Enter your email" class="subscribe-input" />
+              <button type="submit" class="subscribe-btn">Join</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom-row">
+          <p>© 2026 Auren Living. All rights reserved. Architectural Furniture Design.</p>
+          <div style="display: flex; align-items: center; gap: 2rem;">
+            <a href="faq.html" style="text-decoration: underline;">Client Services</a>
+            <a href="#site-header" class="back-to-top-btn">
+              <span>Back to top</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="/src/js/products.js"></script>
+    <script src="/src/js/app.js"></script>
+  </body>
+</html>

@@ -1,69 +1,74 @@
-import React from 'react';
-import { useShop } from '../context/ShopContext';
-import { FEATURED_COLLECTIONS } from '../data/categories';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { COLLECTIONS, CollectionItem } from '../data/furnitureData';
 
-export const FeaturedCollections: React.FC = () => {
-  const { navigateToShopWithFilter } = useShop();
+interface FeaturedCollectionsProps {
+  onSelectCategory: (category: CollectionItem['category']) => void;
+}
 
+export default function FeaturedCollections({ onSelectCategory }: FeaturedCollectionsProps) {
   return (
-    <section id="featured-collections-section" className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-        <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#806B59] block mb-2">
-          CURATED EDITIONS
-        </span>
-        <h2 className="font-serif text-3xl sm:text-4xl text-[#252321] tracking-tight font-normal">
-          Featured Collections
-        </h2>
-        <p className="text-sm sm:text-base text-[#806B59] mt-2 font-normal">
-          Distinctive aesthetic narratives united by honest materiality and enduring proportions.
-        </p>
-      </div>
+    <section id="collections" className="py-20 sm:py-28 bg-[#F3EFEA]/60 border-t border-[#222120]/5">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-4">
+          <div>
+            <span className="text-xs uppercase tracking-[0.2em] font-medium text-[#A38A6D] block mb-2">
+              Curated Series
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#222120] font-normal tracking-tight">
+              Featured Collections
+            </h2>
+          </div>
+          <p className="text-sm text-[#222120]/70 max-w-md font-light leading-relaxed">
+            Cohesive furniture ensembles sculpted to establish visual rhythm and continuous harmony across rooms.
+          </p>
+        </div>
 
-      {/* 3 Large Collection Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-        {FEATURED_COLLECTIONS.map((col) => (
-          <div
-            key={col.id}
-            id={`collection-card-${col.id}`}
-            onClick={() => navigateToShopWithFilter(col.room)}
-            className="group relative cursor-pointer overflow-hidden rounded-lg sm:rounded-xl shadow-[0_4px_20px_rgba(37,35,33,0.06)] bg-[#EFEAE2] flex flex-col justify-end aspect-[4/5] p-6 sm:p-8 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl"
-          >
-            {/* Background Image */}
-            <div className="absolute inset-0 w-full h-full overflow-hidden">
-              <img
-                src={col.image}
-                alt={col.title}
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-            </div>
+        {/* 4 Large Visual Blocks Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          {COLLECTIONS.map((col) => (
+            <div
+              key={col.id}
+              className="group flex flex-col justify-between bg-[#FAF8F5] p-4 sm:p-5 border border-[#222120]/5 transition-all duration-300 hover:shadow-md hover:border-[#222120]/15"
+            >
+              {/* Image Container with Subtle Zoom */}
+              <div className="aspect-[4/3] w-full overflow-hidden bg-[#E8E2D8] mb-5 relative">
+                <img
+                  src={col.image}
+                  alt={col.name}
+                  className="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#151312]/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
 
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#252321]/90 via-[#252321]/45 to-transparent transition-opacity duration-300 group-hover:opacity-95" />
+              {/* Information */}
+              <div className="flex-1 flex flex-col justify-between">
+                <div>
+                  <span className="text-[11px] uppercase tracking-wider text-[#A38A6D] font-medium block mb-1">
+                    {col.tagline}
+                  </span>
+                  <h3 className="font-serif text-xl sm:text-2xl text-[#222120] font-medium mb-2 group-hover:text-[#A38A6D] transition-colors">
+                    {col.name}
+                  </h3>
+                  <p className="text-xs text-[#222120]/70 leading-relaxed font-light mb-6">
+                    {col.description}
+                  </p>
+                </div>
 
-            {/* Card Content */}
-            <div className="relative z-10 text-left transition-transform duration-300 transform group-hover:-translate-y-1">
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#D9CDBE] font-medium block mb-1.5">
-                {col.subtitle}
-              </span>
-              <h3 className="font-serif text-2xl text-[#F7F4EF] font-normal tracking-wide mb-2">
-                {col.title}
-              </h3>
-              <p className="text-xs sm:text-[13px] text-[#EFEAE2]/90 leading-relaxed font-normal mb-4 line-clamp-2">
-                {col.description}
-              </p>
-              
-              <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-[#F7F4EF] group-hover:text-[#D9CDBE] transition-colors">
-                <span>Explore Collection</span>
-                <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1.5 transition-transform" />
+                {/* Explore Link (stays on homepage, scrolls to selected pieces with filter) */}
+                <button
+                  onClick={() => onSelectCategory(col.category)}
+                  className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-medium text-[#222120] hover:text-[#A38A6D] pt-3 border-t border-[#222120]/10 transition-colors w-full justify-between"
+                >
+                  <span>Explore Pieces</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.5] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </button>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );
-};
+}
