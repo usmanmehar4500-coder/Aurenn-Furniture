@@ -4,15 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Shop by Room — Auren Living</title>
-    <meta name="description" content="Curated interior environments envisioned as unified architectural compositions: Living Room, Dining Room, Bedroom, and Home Office." />
+    <meta name="description" content="Find furniture for your living room, dining room, bedroom and home office at Auren Living." />
     <meta property="og:title" content="Shop by Room — Auren Living" />
-    <meta property="og:description" content="Curated interior environments envisioned as unified architectural compositions: Living Room, Dining Room, Bedroom, and Home Office." />
+    <meta property="og:description" content="Browse furniture for rooms throughout your home." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="/src/style.css" />
   </head>
@@ -56,7 +53,7 @@
           </a>
 
           <button type="button" class="swatches-pill-btn" onclick="openSwatchesModal()">
-            Order Swatches
+            Ask about finishes
           </button>
 
           <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
@@ -80,14 +77,14 @@
           <li><a href="rooms.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-weight: 600; color: var(--bronze);">Shop by Room</a></li>
           <li><a href="about.html" class="mobile-nav-link" onclick="closeMobileNav()">About Us</a></li>
           <li><a href="faq.html" class="mobile-nav-link" onclick="closeMobileNav()">Frequently Asked Questions</a></li>
-          <li><a href="contact.html" class="mobile-nav-link" onclick="closeMobileNav()">Contact & Swatches</a></li>
+          <li><a href="contact.html" class="mobile-nav-link" onclick="closeMobileNav()">Contact</a></li>
           <li><a href="wishlist.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--bronze);">Saved Pieces (<span id="mobile-wishlist-badge">0</span>)</a></li>
           <li><a href="cart.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--charcoal);">Shopping Bag (<span id="mobile-cart-badge">0</span>)</a></li>
         </ul>
       </div>
       <div>
         <button type="button" class="btn-dark" style="width: 100%; text-align: center; margin-bottom: 1rem;" onclick="closeMobileNav(); openSwatchesModal();">
-          Order Material Swatches
+          Ask about finishes
         </button>
       </div>
     </div>
@@ -103,10 +100,10 @@
             <span class="current">Shop by Room</span>
           </div>
           <div class="page-banner-content">
-            <span class="eyebrow">Spatial Environments</span>
-            <h1 class="page-banner-title">Architectural Spaces</h1>
+            <span class="eyebrow">Find furniture by room</span>
+            <h1 class="page-banner-title">Shop by room</h1>
             <p class="page-banner-sub">
-              Explore intentional furniture compositions tailored to the psychological and functional rhythms of the modern sanctuary.
+              Browse furniture for your living room, dining room, bedroom and home office.
             </p>
           </div>
         </div>
@@ -114,64 +111,54 @@
 
       <!-- Rooms Feature Sections -->
       <section style="padding: 4rem 0 6rem;">
-        <div class="container" style="display: flex; flex-direction: column; gap: 5.5rem;">
+        <div class="container" style="display: flex; flex-direction: column; gap: 5rem;">
           <!-- 1. Living Room -->
           <article class="showcase-grid" style="align-items: center;">
             <div class="showcase-media">
               <div class="showcase-frame">
                 <img
-                  src="/src/assets/images/hero_luxury_interior_1791136718223.jpg"
-                  alt="Living Room Architectural Environment"
+                  src="/src/assets/images/auren_hero_interior_1789960755272.jpg"
+                  alt="Comfortable living room furniture"
                   class="showcase-img"
                   referrerpolicy="no-referrer"
                 />
               </div>
               <div class="showcase-caption">
-                <span>Environment 01 · Living Salon</span>
-                <span>Featuring Solis Sectional & Travertine Table</span>
+                <span>Living room</span>
+                <span>Sofas, chairs and tables</span>
               </div>
             </div>
 
             <div class="showcase-text-wrap">
               <span class="section-label">Living Room</span>
-              <h2 class="showcase-title">The Conversational Salon</h2>
+              <h2 class="showcase-title">Comfortable living room furniture</h2>
               <p class="showcase-prose">
-                The modern living room is a canvas for gentle gathers and solitary repose. By pairing soft organic bouclé sectionals with monumental honed travertine coffee tables, you establish an anchor that draws light and natural warmth into open-concept plans.
+                Find comfortable sofas, chairs and tables for relaxing and spending time together.
               </p>
-              <div class="intro-meta-row" style="margin: 1.5rem 0;">
-                <div class="intro-meta-item">
-                  <strong>Recommended Pieces</strong>
-                  <span>Solis Sectional, Kova Chair, Monolith Table</span>
-                </div>
-                <div class="intro-meta-item">
-                  <strong>Atmosphere</strong>
-                  <span>Warm Ivory, Charcoal Oak & Stone</span>
-                </div>
-              </div>
               <div class="showcase-btn-row">
-                <a href="shop.html?room=Living%20Room" class="btn-dark">Shop Living Room Pieces</a>
-                <button type="button" class="btn-outline-dark" onclick="openInquiryModal('Living Room Spatial Consultation')">Consult on Floorplan</button>
+                <a href="shop.html?room=Living%20Room" class="btn-dark">Shop living room</a>
+                <a href="contact.html" class="btn-outline-dark">Ask us a question</a>
               </div>
 
               <!-- Living Room Vignettes -->
               <div class="room-vignettes-grid" style="margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80" alt="Solis Curved Bouclé Sectional" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/curved_boucle_sofa_1793206840288.jpg" alt="Comfortable living room sofa" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Solis Bouclé Sectional</span>
+                  <span class="room-vignette-label">Living room sofa</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1580481077111-2e650d0a7a37?auto=format&fit=crop&w=800&q=80" alt="Kova Travertine Accent Chair" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/sculptural_armchair_1793206855896.jpg" alt="Comfortable lounge chair" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Kova Travertine Chair</span>
+                  <span class="room-vignette-label">Lounge chair</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=800&q=80" alt="Monolith Travertine Table" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/auren_console_table_1790839527325.jpg" alt="Wooden center table" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Monolith Stone Anchor</span>
+                  <span class="room-vignette-label">Center table</span>
                 </div>
               </div>
             </div>
@@ -182,58 +169,48 @@
             <div class="showcase-media" style="direction: ltr;">
               <div class="showcase-frame">
                 <img
-                  src="/src/assets/images/room_dining_architectural_1791136757816.jpg"
-                  alt="Dining Room Architectural Environment"
+                  src="/src/assets/images/auren_dining_room_1789960783997.jpg"
+                  alt="Wooden dining furniture"
                   class="showcase-img"
                   referrerpolicy="no-referrer"
                 />
               </div>
               <div class="showcase-caption">
-                <span>Environment 02 · Dining Chamber</span>
-                <span>Featuring Maru Smoked Oak Dining Table</span>
+                <span>Dining room</span>
+                <span>Tables and chairs</span>
               </div>
             </div>
 
             <div class="showcase-text-wrap" style="direction: ltr;">
               <span class="section-label">Dining Room</span>
-              <h2 class="showcase-title">The Intimate Refectory</h2>
+              <h2 class="showcase-title">A table for family meals</h2>
               <p class="showcase-prose">
-                A setting designed for memorable shared meals and architectural serenity. The 260cm Maru table brings rich smoked oak texture to dinner parties, while the chamfered edges and brushed bronze inlays provide tactile satisfaction under candlelight.
+                Find dining tables and chairs for everyday meals and family gatherings.
               </p>
-              <div class="intro-meta-row" style="margin: 1.5rem 0;">
-                <div class="intro-meta-item">
-                  <strong>Recommended Pieces</strong>
-                  <span>Maru Oak Table, Aethel Leather Chairs</span>
-                </div>
-                <div class="intro-meta-item">
-                  <strong>Seating Capacity</strong>
-                  <span>8 to 10 Comfortably</span>
-                </div>
-              </div>
               <div class="showcase-btn-row">
-                <a href="shop.html?room=Dining%20Room" class="btn-dark">Shop Dining Room Pieces</a>
-                <a href="product.html?id=maru-dining-table" class="btn-outline-dark">View Maru Table</a>
+                <a href="shop.html?room=Dining%20Room" class="btn-dark">Shop dining room</a>
+                <a href="product.html?id=maru-dining-table" class="btn-outline-dark">View dining table</a>
               </div>
 
               <!-- Dining Room Vignettes -->
               <div class="room-vignettes-grid" style="margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1604578762246-41134e37f9cc?auto=format&fit=crop&w=800&q=80" alt="Palais Travertine Round Dining Table" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/dining_table_wood_1793206869380.jpg" alt="Wooden dining table" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Palais Travertine Round</span>
+                  <span class="room-vignette-label">Dining table</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=80" alt="Aethel Leather Dining Chairs" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/sculptural_armchair_1793206855896.jpg" alt="Wooden dining chair" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Aethel Saddle Leather</span>
+                  <span class="room-vignette-label">Dining chair</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=800&q=80" alt="Smoked European Oak Grain" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/room_dining_architectural_1791136757816.jpg" alt="Dining room furniture" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">European Smoked Grain</span>
+                  <span class="room-vignette-label">Dining room</span>
                 </div>
               </div>
             </div>
@@ -244,58 +221,48 @@
             <div class="showcase-media">
               <div class="showcase-frame">
                 <img
-                  src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=80"
-                  alt="Bedroom Sanctuary"
+                  src="/src/assets/images/auren_bedroom_space_1789960796074.jpg"
+                  alt="Bedroom furniture"
                   class="showcase-img"
                   referrerpolicy="no-referrer"
                 />
               </div>
               <div class="showcase-caption">
-                <span>Environment 03 · Rest Sanctuary</span>
-                <span>Featuring Lyra Platform Bed & Nocturne Armoire</span>
+                <span>Bedroom</span>
+                <span>Beds and storage</span>
               </div>
             </div>
 
             <div class="showcase-text-wrap">
               <span class="section-label">Bedroom</span>
-              <h2 class="showcase-title">The Sensory Sanctuary</h2>
+              <h2 class="showcase-title">Furniture for a comfortable bedroom</h2>
               <p class="showcase-prose">
-                Sleep requires visual stillness. Our bedroom curation removes excess ornament in favor of honest fluted timber headboards, tactile unbleached linens, and low-profile floating platform lines that create space for effortless decompression.
+                Find wooden beds and storage for a comfortable, organised bedroom.
               </p>
-              <div class="intro-meta-row" style="margin: 1.5rem 0;">
-                <div class="intro-meta-item">
-                  <strong>Recommended Pieces</strong>
-                  <span>Lyra Platform Bed, Nocturne Armoire</span>
-                </div>
-                <div class="intro-meta-item">
-                  <strong>Joinery</strong>
-                  <span>Mortise & Tenon Solid Timber</span>
-                </div>
-              </div>
               <div class="showcase-btn-row">
-                <a href="shop.html?room=Bedroom" class="btn-dark">Shop Bedroom Pieces</a>
-                <a href="product.html?id=lyra-platform-bed" class="btn-outline-dark">View Platform Bed</a>
+                <a href="shop.html?room=Bedroom" class="btn-dark">Shop bedroom</a>
+                <a href="product.html?id=lyra-platform-bed" class="btn-outline-dark">View wooden bed</a>
               </div>
 
               <!-- Bedroom Vignettes -->
               <div class="room-vignettes-grid" style="margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80" alt="Lyra Fluted Platform Bed" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/fluted_platform_bed_1793206896783.jpg" alt="Classic wooden bed" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Lyra Fluted Platform</span>
+                  <span class="room-vignette-label">Wooden bed</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80" alt="Kanso Low Oak Bed" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/auren_bedroom_space_1789960796074.jpg" alt="Bedroom furniture" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Kanso Minimalist Plinth</span>
+                  <span class="room-vignette-label">Bedroom</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1544457070-4cd773b4d71e?auto=format&fit=crop&w=800&q=80" alt="Nocturne Fluted Armoire" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/room_bedroom_minimalist_1791136788538.jpg" alt="Bedroom storage furniture" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Nocturne Fluted Armoire</span>
+                  <span class="room-vignette-label">Bedroom storage</span>
                 </div>
               </div>
             </div>
@@ -306,58 +273,48 @@
             <div class="showcase-media" style="direction: ltr;">
               <div class="showcase-frame">
                 <img
-                  src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1600&q=80"
+                  src="/src/assets/images/room_office_architectural_1791136799998.jpg"
                   alt="Home Office Executive Environment"
                   class="showcase-img"
                   referrerpolicy="no-referrer"
                 />
               </div>
               <div class="showcase-caption">
-                <span>Environment 04 · Workspace</span>
-                <span>Featuring Arcus Executive Desk</span>
+                <span>Home office</span>
+                <span>Desks and chairs</span>
               </div>
             </div>
 
             <div class="showcase-text-wrap" style="direction: ltr;">
               <span class="section-label">Home Office</span>
-              <h2 class="showcase-title">The Executive Study</h2>
+              <h2 class="showcase-title">A practical home office</h2>
               <p class="showcase-prose">
-                Engineered for creative clarity. The Arcus cantilever desk pairs solid European walnut with hand-burnished saddle leather and hidden conduits, eliminating cable clutter while preserving tactile warmth during hours of focused labor.
+                Find a desk and chair for working or studying at home.
               </p>
-              <div class="intro-meta-row" style="margin: 1.5rem 0;">
-                <div class="intro-meta-item">
-                  <strong>Recommended Pieces</strong>
-                  <span>Arcus Executive Desk, Brun Chair</span>
-                </div>
-                <div class="intro-meta-item">
-                  <strong>Cable Integration</strong>
-                  <span>Concealed Flush Solid Wood Ports</span>
-                </div>
-              </div>
               <div class="showcase-btn-row">
-                <a href="shop.html?room=Home%20Office" class="btn-dark">Shop Home Office Pieces</a>
-                <a href="product.html?id=arcus-executive-desk" class="btn-outline-dark">View Arcus Desk</a>
+                <a href="shop.html?room=Home%20Office" class="btn-dark">Shop home office</a>
+                <a href="product.html?id=arcus-executive-desk" class="btn-outline-dark">View wooden desk</a>
               </div>
 
               <!-- Home Office Vignettes -->
               <div class="room-vignettes-grid" style="margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=80" alt="Arcus Cantilever Walnut Desk" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/cantilever_desk_1793206919214.jpg" alt="Wooden office desk" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Arcus Walnut Cantilever</span>
+                  <span class="room-vignette-label">Wooden desk</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" alt="Studio Linea Writing Desk" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/room_office_architectural_1791136799998.jpg" alt="Home office furniture" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Studio Linea Desk</span>
+                  <span class="room-vignette-label">Home office</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Italian Saddle Leather Blotter" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/auren_office_chair_1790839541313.jpg" alt="Comfortable office chair" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Saddle Leather Inset</span>
+                  <span class="room-vignette-label">Office chair</span>
                 </div>
               </div>
             </div>
@@ -372,8 +329,8 @@
         <div class="footer-top-grid">
           <div class="footer-brand">
             <h2>Auren Living</h2>
-            <span class="footer-sub">Premium Modern Furniture</span>
-            <p>Thoughtfully crafted furniture that brings timeless form, refined materials, and effortless comfort into modern living.</p>
+            <span class="footer-sub">Furniture for comfortable, happy living</span>
+            <p>Explore furniture for your living room, bedroom and dining area.</p>
           </div>
           <div>
             <span class="footer-nav-title">Furniture Categories</span>

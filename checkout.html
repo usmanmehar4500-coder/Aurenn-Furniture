@@ -3,16 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>White-Glove Checkout — Auren Living</title>
-    <meta name="description" content="Complete your white-glove delivery scheduling and architectural furniture commissioning with Auren Living." />
-    <meta property="og:title" content="White-Glove Checkout — Auren Living" />
-    <meta property="og:description" content="Complete your white-glove delivery scheduling and architectural furniture commissioning with Auren Living." />
+    <title>Order Inquiry — Auren Living</title>
+    <meta name="description" content="Ask Auren Living about the furniture in your shopping bag and confirm delivery details." />
+    <meta property="og:title" content="Order Inquiry — Auren Living" />
+    <meta property="og:description" content="Ask about your selected furniture and confirm delivery options with Auren Living." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="/src/style.css" />
   </head>
@@ -76,14 +73,14 @@
           <li><a href="rooms.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop by Room</a></li>
           <li><a href="about.html" class="mobile-nav-link" onclick="closeMobileNav()">About Us</a></li>
           <li><a href="faq.html" class="mobile-nav-link" onclick="closeMobileNav()">Frequently Asked Questions</a></li>
-          <li><a href="contact.html" class="mobile-nav-link" onclick="closeMobileNav()">Contact & Swatches</a></li>
+          <li><a href="contact.html" class="mobile-nav-link" onclick="closeMobileNav()">Contact</a></li>
           <li><a href="wishlist.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--bronze);">Saved Pieces (<span id="mobile-wishlist-badge">0</span>)</a></li>
           <li><a href="cart.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--charcoal);">Shopping Bag (<span id="mobile-cart-badge">0</span>)</a></li>
         </ul>
       </div>
       <div>
         <button type="button" class="btn-dark" style="width: 100%; text-align: center; margin-bottom: 1rem;" onclick="closeMobileNav(); openSwatchesModal();">
-          Order Material Swatches
+          Ask about finishes
         </button>
       </div>
     </div>
@@ -100,10 +97,10 @@
             <span class="current">Checkout</span>
           </div>
           <div class="page-banner-content">
-            <span class="eyebrow">Commissioning Finalization</span>
-            <h1 class="page-banner-title">White-Glove Checkout</h1>
+            <span class="eyebrow">Furniture inquiry</span>
+            <h1 class="page-banner-title">Ask about your order</h1>
             <p class="page-banner-sub">
-              Specify your residential delivery coordinates and finalize your bespoke furniture commission.
+              Share your details and confirm availability, delivery and payment with our team.
             </p>
           </div>
         </div>
@@ -111,9 +108,8 @@
 
       <section style="padding: 2.5rem 0 7rem;">
         <div class="container">
-          <!-- Mandatory Transparent Demo Notice -->
           <div class="demo-badge-banner">
-            <strong>Frontend Demonstration:</strong> This checkout interface models the Auren Living ordering experience. No real payment is processed, and card numbers are not transmitted to any banking institution. Production deployment would integrate with a certified gateway (e.g. Stripe Payment Intents) and a persistent database.
+            <strong>Order inquiry only:</strong> This page does not place orders or take payments. We will confirm the details with you on WhatsApp.
           </div>
 
           <form id="checkout-main-form" onsubmit="handlePlaceOrder(event)">
@@ -131,139 +127,67 @@
                   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
                     <div class="form-group">
                       <label class="form-label" for="ship-first-name">First Name *</label>
-                      <input type="text" id="ship-first-name" required class="form-input" placeholder="Eleanor" />
+                      <input type="text" id="ship-first-name" required class="form-input" placeholder="First name" />
                     </div>
                     <div class="form-group">
                       <label class="form-label" for="ship-last-name">Last Name *</label>
-                      <input type="text" id="ship-last-name" required class="form-input" placeholder="Vance" />
+                      <input type="text" id="ship-last-name" required class="form-input" placeholder="Last name" />
                     </div>
                   </div>
 
                   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
                     <div class="form-group">
-                      <label class="form-label" for="ship-email">Email Address (for Specifications Dossier) *</label>
-                      <input type="email" id="ship-email" required class="form-input" placeholder="eleanor@vance.com" />
+                      <label class="form-label" for="ship-email">Email address *</label>
+                      <input type="email" id="ship-email" required class="form-input" placeholder="you@example.com" />
                     </div>
                     <div class="form-group">
-                      <label class="form-label" for="ship-phone">Contact Phone (for Freight Concierge) *</label>
-                      <input type="tel" id="ship-phone" required class="form-input" placeholder="+1 (555) 234-5678" />
+                      <label class="form-label" for="ship-phone">Phone number *</label>
+                      <input type="tel" id="ship-phone" required class="form-input" placeholder="+92 300 1234567" />
                     </div>
                   </div>
 
                   <div class="form-group">
                     <label class="form-label" for="ship-address">Street Address *</label>
-                    <input type="text" id="ship-address" required class="form-input" placeholder="742 Kensington Park Road" />
+                    <input type="text" id="ship-address" required class="form-input" placeholder="Street address" />
                   </div>
 
                   <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1.25rem;">
                     <div class="form-group">
                       <label class="form-label" for="ship-city">City *</label>
-                      <input type="text" id="ship-city" required class="form-input" placeholder="London" />
+                      <input type="text" id="ship-city" required class="form-input" placeholder="Lahore" />
                     </div>
                     <div class="form-group">
                       <label class="form-label" for="ship-state">State / Region</label>
-                      <input type="text" id="ship-state" class="form-input" placeholder="Greater London" />
+                      <input type="text" id="ship-state" class="form-input" placeholder="Punjab" />
                     </div>
                     <div class="form-group">
                       <label class="form-label" for="ship-postal">Postal Code *</label>
-                      <input type="text" id="ship-postal" required class="form-input" placeholder="W11 2BX" />
+                      <input type="text" id="ship-postal" required class="form-input" placeholder="Postal code" />
                     </div>
                   </div>
 
                   <div class="form-group">
-                    <label class="form-label" for="ship-notes">Residence Access Details (Elevator, Freight Clearance, Gate Codes)</label>
-                    <textarea id="ship-notes" rows="2" class="form-textarea" placeholder="e.g. Service elevator available; door clearance width 120cm; 3rd floor."></textarea>
+                    <label class="form-label" for="ship-notes">Delivery notes (optional)</label>
+                    <textarea id="ship-notes" rows="2" class="form-textarea" placeholder="Anything we should know about delivery?"></textarea>
                   </div>
                 </div>
 
-                <!-- Step 2: Delivery Method -->
+                <!-- Step 2: Confirm details -->
                 <div class="checkout-step-card">
                   <h3>
                     <span class="checkout-step-num">02.</span>
-                    <span>White-Glove Delivery Service</span>
+                    <span>Delivery & payment</span>
                   </h3>
-
-                  <label class="radio-option-card selected">
-                    <input type="radio" name="shippingMethod" value="0" checked onchange="updateDeliveryOption(0)" />
-                    <div>
-                      <div style="font-weight: 500; font-size: 0.85rem;">Standard White-Glove In-Home Installation (PKR 70,000)</div>
-                      <p style="font-size: 0.75rem; color: rgba(34,33,32,0.65); margin-top: 0.2rem;">
-                        Scheduled appointment, 2-person placement in your room of choice, light assembly, and packaging removal.
-                      </p>
-                    </div>
-                  </label>
-
-                  <label class="radio-option-card">
-                    <input type="radio" name="shippingMethod" value="42000" onchange="updateDeliveryOption(42000)" />
-                    <div>
-                      <div style="font-weight: 500; font-size: 0.85rem;">Priority Weekend White-Glove Delivery (+ PKR 42,000)</div>
-                      <p style="font-size: 0.75rem; color: rgba(34,33,32,0.65); margin-top: 0.2rem;">
-                        Dedicated weekend delivery appointment window with senior installation supervisor.
-                      </p>
-                    </div>
-                  </label>
-                </div>
-
-                <!-- Step 3: Payment Method (Demo) -->
-                <div class="checkout-step-card">
-                  <h3>
-                    <span class="checkout-step-num">03.</span>
-                    <span>Payment & Authorization (Demo Simulation)</span>
-                  </h3>
-
-                  <label class="radio-option-card selected">
-                    <input type="radio" name="paymentMethod" value="card" checked onchange="togglePaymentFields('card')" />
-                    <div>
-                      <div style="font-weight: 500; font-size: 0.85rem;">Credit / Debit Card (Simulated Sandbox)</div>
-                      <p style="font-size: 0.75rem; color: rgba(34,33,32,0.65); margin-top: 0.2rem;">
-                        Visa, Mastercard, American Express. No live charge will occur.
-                      </p>
-                    </div>
-                  </label>
-
-                  <div id="card-fields" style="background: var(--ivory); border: 1px solid var(--border-subtle); padding: 1.25rem; margin-bottom: 1rem;">
-                    <div class="form-group">
-                      <label class="form-label" for="card-num">Card Number *</label>
-                      <input type="text" id="card-num" required class="form-input" placeholder="4111 2222 3333 4444" maxlength="19" value="4111 2222 3333 4444" />
-                    </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                      <div class="form-group">
-                        <label class="form-label" for="card-exp">Expiry (MM/YY) *</label>
-                        <input type="text" id="card-exp" required class="form-input" placeholder="12/28" maxlength="5" value="12/28" />
-                      </div>
-                      <div class="form-group">
-                        <label class="form-label" for="card-cvc">CVC *</label>
-                        <input type="text" id="card-cvc" required class="form-input" placeholder="842" maxlength="4" value="842" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <label class="radio-option-card">
-                    <input type="radio" name="paymentMethod" value="wire" onchange="togglePaymentFields('wire')" />
-                    <div>
-                      <div style="font-weight: 500; font-size: 0.85rem;">Private Wire Transfer / Bank Remittance</div>
-                      <p style="font-size: 0.75rem; color: rgba(34,33,32,0.65); margin-top: 0.2rem;">
-                        Our client relations team will issue a formal pro-forma VAT invoice with IBAN details.
-                      </p>
-                    </div>
-                  </label>
-
-                  <label class="radio-option-card">
-                    <input type="radio" name="paymentMethod" value="trade" onchange="togglePaymentFields('trade')" />
-                    <div>
-                      <div style="font-weight: 500; font-size: 0.85rem;">Trade Account PO / Net-30 Invoiced</div>
-                      <p style="font-size: 0.75rem; color: rgba(34,33,32,0.65); margin-top: 0.2rem;">
-                        For registered architecture and interior design studios.
-                      </p>
-                    </div>
-                  </label>
+                  <p style="font-size: 0.85rem; color: rgba(34,33,32,0.72); line-height: 1.6;">
+                    Delivery options, charges and payment methods will be confirmed by our team before you place an order.
+                  </p>
                 </div>
               </div>
 
               <!-- Right: Order Summary Sidebar -->
               <div>
                 <div class="order-summary-card">
-                  <span class="eyebrow" style="margin-bottom: 0.5rem;">Review Commission</span>
+                  <span class="eyebrow" style="margin-bottom: 0.5rem;">Review your items</span>
                   <h3 class="font-serif">Order Summary</h3>
 
                   <div id="checkout-items-preview" style="display: flex; flex-direction: column; gap: 1rem; max-height: 280px; overflow-y: auto; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 1.25rem;">
@@ -271,31 +195,16 @@
                   </div>
 
                   <div class="summary-line-item">
-                    <span>Pieces Subtotal</span>
+                    <span>Furniture subtotal</span>
                     <span id="chk-subtotal">PKR 0</span>
                   </div>
 
-                  <div class="summary-line-item">
-                    <span>White-Glove Delivery</span>
-                    <span id="chk-delivery">Complimentary</span>
-                  </div>
-
-                  <div class="summary-line-item">
-                    <span>Estimated Taxes (8%)</span>
-                    <span id="chk-tax">PKR 0</span>
-                  </div>
-
-                  <div class="summary-total-line">
-                    <span>Total Authorized</span>
-                    <span id="chk-total">PKR 0</span>
-                  </div>
-
                   <button type="submit" class="btn-checkout-primary">
-                    Confirm & Place Commission &rarr;
+                    Prepare WhatsApp message &rarr;
                   </button>
 
                   <p style="font-size: 0.72rem; color: rgba(34,33,32,0.6); text-align: center; margin-top: 1rem; line-height: 1.5;">
-                    By placing this order, you authorize Auren Living to coordinate freight scheduling with our white-glove partners.
+                    No order or payment is placed until you confirm directly with us.
                   </p>
                 </div>
               </div>
@@ -311,30 +220,30 @@
         <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(163, 138, 109, 0.15); color: var(--bronze); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
         </div>
-        <span class="eyebrow" style="color: var(--bronze); margin-bottom: 0.5rem;">Commission Confirmed</span>
-        <h2 class="font-serif" style="font-size: 2.2rem; margin-bottom: 0.75rem;">Thank You, <span id="conf-client-name">Valued Client</span></h2>
+        <span class="eyebrow" style="color: var(--bronze); margin-bottom: 0.5rem;">WhatsApp inquiry</span>
+        <h2 class="font-serif" style="font-size: 2.2rem; margin-bottom: 0.75rem;">Ready to send, <span id="conf-client-name">there</span></h2>
         <p style="font-size: 0.95rem; color: rgba(34,33,32,0.7); line-height: 1.65; margin-bottom: 1.5rem;">
-          Your order has been recorded into our workshop schedule. A comprehensive specification schedule and white-glove tracking reference have been transmitted.
+          Your message is ready. Send it in WhatsApp to ask about availability and delivery. This does not place an order or process payment.
         </p>
 
         <div style="background: var(--ivory); border: 1px solid var(--border-subtle); padding: 1.25rem; text-align: left; font-size: 0.85rem; margin-bottom: 2rem;">
           <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-            <span style="color: rgba(34,33,32,0.6);">Tracking Reference:</span>
-            <strong id="conf-order-num" style="font-family: var(--font-serif); font-size: 1.05rem;">AL-84920</strong>
+            <span style="color: rgba(34,33,32,0.6);">Furniture subtotal:</span>
+            <strong id="conf-order-num" style="font-family: var(--font-serif); font-size: 1.05rem;">PKR 0</strong>
           </div>
           <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-            <span style="color: rgba(34,33,32,0.6);">Delivery Address:</span>
-            <span id="conf-address" style="text-align: right; max-width: 65%;">742 Kensington Park Road</span>
+            <span style="color: rgba(34,33,32,0.6);">Delivery address:</span>
+            <span id="conf-address" style="text-align: right; max-width: 65%;">Not sent yet</span>
           </div>
           <div style="display: flex; justify-content: space-between;">
             <span style="color: rgba(34,33,32,0.6);">Status:</span>
-            <span style="color: var(--bronze); font-weight: 500;">Benchcrafting & Allocation</span>
+            <span style="color: var(--bronze); font-weight: 500;">Order not yet placed</span>
           </div>
         </div>
 
         <div style="display: flex; gap: 1rem; justify-content: center;">
-          <a href="index.html" class="btn-dark" onclick="window.clearCart()">Return to Homepage</a>
-          <a href="shop.html" class="btn-outline-dark" onclick="window.clearCart()">Browse More Pieces</a>
+          <a id="send-whatsapp-order" href="#" class="btn-dark" target="_blank" rel="noopener noreferrer">Send message on WhatsApp</a>
+          <a href="shop.html" class="btn-outline-dark">Browse More Furniture</a>
         </div>
       </div>
     </div>
@@ -345,8 +254,8 @@
         <div class="footer-top-grid">
           <div class="footer-brand">
             <h2>Auren Living</h2>
-            <span class="footer-sub">Premium Modern Furniture</span>
-            <p>Thoughtfully crafted furniture that brings timeless form, refined materials, and effortless comfort into modern living.</p>
+            <span class="footer-sub">Furniture for comfortable, happy living</span>
+            <p>Explore furniture for your living room, bedroom and dining area.</p>
           </div>
           <div>
             <span class="footer-nav-title">Client Services</span>
@@ -360,9 +269,9 @@
             </ul>
           </div>
           <div>
-            <span class="footer-nav-title">White-Glove Protocol</span>
+            <span class="footer-nav-title">Need help?</span>
             <p style="font-size: 0.82rem; color: rgba(255,255,255,0.7); line-height: 1.6;">
-              Two-person inside delivery, full assembly, packaging removal and recycling included on all residential architectural commissions.
+              Contact our team to confirm availability, delivery and payment details.
             </p>
           </div>
         </div>
@@ -379,8 +288,6 @@
     <script src="/src/js/app.js"></script>
     <script>
       (function() {
-        var extraDeliveryFee = 0;
-
         function formatMoney(n) {
           return 'PKR ' + Math.round(n).toLocaleString('en-US');
         }
@@ -411,50 +318,43 @@
             `;
           }).join('');
 
-          var baseShipping = 70000;
-          var totalShipping = baseShipping + extraDeliveryFee;
-          var tax = Math.round(subtotal * 0.08);
-          var total = subtotal + tax + totalShipping;
-
           document.getElementById('chk-subtotal').textContent = formatMoney(subtotal);
-          document.getElementById('chk-delivery').textContent = formatMoney(totalShipping);
-          document.getElementById('chk-tax').textContent = formatMoney(tax);
-          document.getElementById('chk-total').textContent = formatMoney(total);
         }
-
-        window.updateDeliveryOption = function(fee) {
-          extraDeliveryFee = parseInt(fee, 10) || 0;
-          updateCheckoutSummary();
-        };
-
-        window.togglePaymentFields = function(method) {
-          var cardFields = document.getElementById('card-fields');
-          if (method === 'card') {
-            cardFields.style.display = 'block';
-            document.getElementById('card-num').required = true;
-          } else {
-            cardFields.style.display = 'none';
-            document.getElementById('card-num').required = false;
-          }
-        };
 
         window.handlePlaceOrder = function(e) {
           e.preventDefault();
           var firstName = document.getElementById('ship-first-name').value;
           var lastName = document.getElementById('ship-last-name').value;
+          var email = document.getElementById('ship-email').value;
+          var phone = document.getElementById('ship-phone').value;
           var address = document.getElementById('ship-address').value;
           var city = document.getElementById('ship-city').value;
-
-          var randomOrderNum = 'AL-' + Math.floor(10000 + Math.random() * 90000);
+          var notes = document.getElementById('ship-notes').value;
+          var cart = window.getCart();
+          var subtotal = cart.reduce(function(total, item) {
+            return total + item.price * (item.quantity || 1);
+          }, 0);
+          var itemLines = cart.map(function(item) {
+            return '- ' + item.name + ' x' + (item.quantity || 1) + ' (' + formatMoney(item.price * (item.quantity || 1)) + ')';
+          });
+          var message = [
+            'Hi Auren Living, I would like to ask about these furniture items:',
+            itemLines.join('\n'),
+            '',
+            'Name: ' + firstName + ' ' + lastName,
+            'Email: ' + email,
+            'Phone: ' + phone,
+            'Delivery address: ' + address + ', ' + city,
+            notes ? 'Delivery notes: ' + notes : '',
+            'Furniture subtotal: ' + formatMoney(subtotal),
+            'Please confirm availability, delivery charges and payment options.'
+          ].filter(Boolean).join('\n');
 
           document.getElementById('conf-client-name').textContent = firstName + ' ' + lastName;
-          document.getElementById('conf-order-num').textContent = randomOrderNum;
+          document.getElementById('conf-order-num').textContent = formatMoney(subtotal);
           document.getElementById('conf-address').textContent = address + ', ' + city;
+          document.getElementById('send-whatsapp-order').href = 'https://wa.me/923224284394?text=' + encodeURIComponent(message);
 
-          // Clear the shopping cart
-          window.clearCart();
-
-          // Open Order Success Modal
           var modal = document.getElementById('order-success-modal');
           modal.classList.add('active');
           document.body.style.overflow = 'hidden';

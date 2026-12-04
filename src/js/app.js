@@ -243,7 +243,10 @@
     if (mobileToggle && mobileNav) {
       mobileToggle.addEventListener('click', function() {
         mobileNav.classList.toggle('active');
-        document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+        var isOpen = mobileNav.classList.contains('active');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        document.body.style.overflow = isOpen ? 'hidden' : '';
       });
     }
 
@@ -260,6 +263,10 @@
       if (mobileNav) {
         mobileNav.classList.remove('active');
         document.body.style.overflow = '';
+      }
+      if (mobileToggle) {
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileToggle.setAttribute('aria-label', 'Open navigation menu');
       }
     };
 
@@ -398,7 +405,7 @@
       document.body.appendChild(accountModal);
     }
 
-    // 3. Global Complimentary Material Swatches Modal (Replaces legacy inquiry)
+    // 3. Global finish inquiry modal
     if (!document.getElementById('global-swatches-modal')) {
       var swatchesModal = document.createElement('div');
       swatchesModal.id = 'global-swatches-modal';
@@ -408,61 +415,23 @@
       swatchesModal.innerHTML = [
         '<div class="modal-sheet" onclick="event.stopPropagation()" style="max-width: 600px;">',
         '  <button type="button" class="modal-close-btn" onclick="closeSwatchesModal()" aria-label="Close swatches modal">&times;</button>',
-        '  <span class="eyebrow" style="margin-bottom: 0.35rem;">Complimentary Service</span>',
-        '  <h2 class="font-serif" style="font-size: 1.85rem; margin-bottom: 0.4rem; color: var(--charcoal);">Order Material Swatches</h2>',
+        '  <span class="eyebrow" style="margin-bottom: 0.35rem;">Furniture finishes</span>',
+        '  <h2 class="font-serif" style="font-size: 1.85rem; margin-bottom: 0.4rem; color: var(--charcoal);">Ask about finishes</h2>',
         '  <p style="font-size: 0.8rem; font-weight: 300; color: rgba(34,33,32,0.72); margin-bottom: 1.35rem; line-height: 1.55;">',
-        '    Experience our tactile Italian bouclé, Belgian unbleached linen, full-grain aniline leather, and solid timber samples in your own home light. Complimentary 2-day priority delivery.',
+        '    Choose the colours you like and ask us which options are available for your furniture.',
         '  </p>',
         '  <div style="margin-bottom: 1.35rem;">',
         '    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.65rem;">',
-        '      <span class="form-label" style="margin-bottom: 0;">Select Sample Swatches</span>',
+        '      <span class="form-label" style="margin-bottom: 0;">Choose colours to ask about</span>',
         '      <span id="swatch-counter-badge" style="font-size: 0.72rem; color: var(--bronze); font-weight: 500;">Select up to 5</span>',
         '    </div>',
         '    <div class="swatches-selection-grid" id="global-swatches-grid">',
         '      <!-- Swatches chips rendered by JS -->',
         '    </div>',
         '  </div>',
-        '  <form id="global-swatches-form" onsubmit="handleSwatchesSubmit(event)">',
-        '    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">',
-        '      <div class="form-group">',
-        '        <label class="form-label" for="swatch-recipient-name">Full Name *</label>',
-        '        <input type="text" id="swatch-recipient-name" required class="form-input" placeholder="e.g. Eleanor Vance" />',
-        '      </div>',
-        '      <div class="form-group">',
-        '        <label class="form-label" for="swatch-recipient-email">Email Address *</label>',
-        '        <input type="email" id="swatch-recipient-email" required class="form-input" placeholder="e.g. eleanor@vance.com" />',
-        '      </div>',
-        '    </div>',
-        '    <div class="form-group">',
-        '      <label class="form-label" for="swatch-recipient-address">Shipping Street Address *</label>',
-        '      <input type="text" id="swatch-recipient-address" required class="form-input" placeholder="e.g. 142 Kensington Church Street" />',
-        '    </div>',
-        '    <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 0.85rem;">',
-        '      <div class="form-group">',
-        '        <label class="form-label" for="swatch-recipient-city">City / Region *</label>',
-        '        <input type="text" id="swatch-recipient-city" required class="form-input" placeholder="e.g. London / Milan / New York" />',
-        '      </div>',
-        '      <div class="form-group">',
-        '        <label class="form-label" for="swatch-recipient-postal">Postal Code *</label>',
-        '        <input type="text" id="swatch-recipient-postal" required class="form-input" placeholder="e.g. W8 4BH" />',
-        '      </div>',
-        '    </div>',
-        '    <button type="submit" class="btn-dark" style="width: 100%; text-align: center; margin-top: 0.4rem; padding: 0.85rem;">',
-        '      Request Complimentary Swatch Kit',
-        '    </button>',
-        '  </form>',
-        '  <div id="global-swatches-success" style="display: none; padding: 2rem 0; text-align: center;">',
-        '    <div style="width: 52px; height: 52px; border-radius: 50%; background: #FAF8F5; border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; color: var(--bronze);">',
-        '      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>',
-        '    </div>',
-        '    <h3 class="font-serif" style="font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--charcoal);">Swatch Kit Confirmed</h3>',
-        '    <p style="font-size: 0.82rem; font-weight: 300; color: rgba(34,33,32,0.75); line-height: 1.6; max-width: 440px; margin: 0 auto;">',
-        '      Your curated material samples are being prepared by our atelier. Your complimentary kit will be dispatched via priority courier within 24 hours with tactile cards and finish care dossiers.',
-        '    </p>',
-        '    <button type="button" class="btn-dark" style="margin-top: 1.5rem;" onclick="closeSwatchesModal()">',
-        '      Return to Collection',
-        '    </button>',
-        '  </div>',
+        '  <a id="swatches-inquiry-link" class="btn-dark" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; text-align: center; margin-top: 0.4rem; padding: 0.85rem;">',
+        '    Ask about selected colours on WhatsApp',
+        '  </a>',
         '</div>'
       ].join('\n');
 
@@ -552,8 +521,8 @@
       '    </div>',
       '    <div class="quickview-thumbnails-row">' + thumbsHtml + '</div>',
       '    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; letter-spacing: 0.08em; color: rgba(34,33,32,0.6); padding-top: 0.4rem; border-top: 1px solid var(--border-subtle);">',
-      '      <span>Single-Origin Artisan Joinery</span>',
-      '      <span>Complimentary White-Glove Installation</span>',
+      '      <span>Furniture details</span>',
+      '      <span>Ask about delivery</span>',
       '    </div>',
       '  </div>',
       '  <div class="quickview-content-col">',
@@ -562,7 +531,7 @@
       '      <h2 class="quickview-title">' + product.name + '</h2>',
       '      <div class="quickview-price-badge">',
       '        <span class="quickview-price-val">' + (product.priceFormatted || window.formatMoney(product.price)) + '</span>',
-      '        <span class="quickview-price-tag">' + (product.isNew ? 'New Release' : 'In Stock · Atelier Crafted') + '</span>',
+      '        <span class="quickview-price-tag">Price in PKR</span>',
       '      </div>',
       '      <p class="quickview-prose">' + product.description + '</p>',
       '      <div class="quickview-specs-box">',
@@ -825,16 +794,16 @@
     }
   };
 
-  // --- Complimentary Material Swatches Modal (Replaces Inquire Option) ---
+  // --- Finish inquiry modal ---
   var AVAILABLE_SWATCHES = [
-    { id: 'swatch-oat-boucle', name: 'Warm Oat Bouclé', category: 'Fabric', swatchColor: '#E6DFC8', desc: 'Italian heavy textured bouclé' },
-    { id: 'swatch-natural-linen', name: 'Belgian Oatmeal Linen', category: 'Fabric', swatchColor: '#D8CFBE', desc: 'Pure unbleached flax weave' },
-    { id: 'swatch-saddle-leather', name: 'Saddle Tan Aniline', category: 'Leather', swatchColor: '#9C582B', desc: 'Tuscan vegetable-tanned leather' },
-    { id: 'swatch-smoked-oak', name: 'Smoked European Oak', category: 'Wood', swatchColor: '#3E322A', desc: 'Deep fumed Bavarian white oak' },
-    { id: 'swatch-dark-walnut', name: 'Dark European Walnut', category: 'Wood', swatchColor: '#302621', desc: 'Hand-rubbed architectural timber' },
-    { id: 'swatch-travertine', name: 'Honed Roman Travertine', category: 'Stone', swatchColor: '#E1D9CA', desc: 'Tivoli natural porous stone' },
-    { id: 'swatch-white-oak', name: 'Nordic White Oak', category: 'Wood', swatchColor: '#CFC2B0', desc: 'Scandinavian blonde organic oak' },
-    { id: 'swatch-charcoal-wool', name: 'Charcoal Wool Melange', category: 'Fabric', swatchColor: '#333230', desc: 'Dense architectural wool blend' }
+    { id: 'swatch-oat-boucle', name: 'Natural cream', category: 'Fabric', swatchColor: '#E6DFC8', desc: 'Light neutral tone' },
+    { id: 'swatch-natural-linen', name: 'Soft beige', category: 'Fabric', swatchColor: '#D8CFBE', desc: 'Warm neutral tone' },
+    { id: 'swatch-saddle-leather', name: 'Tan', category: 'Leather', swatchColor: '#9C582B', desc: 'Warm brown tone' },
+    { id: 'swatch-smoked-oak', name: 'Dark wood', category: 'Wood', swatchColor: '#3E322A', desc: 'Deep brown tone' },
+    { id: 'swatch-dark-walnut', name: 'Walnut brown', category: 'Wood', swatchColor: '#302621', desc: 'Natural wood tone' },
+    { id: 'swatch-travertine', name: 'Light stone', category: 'Stone', swatchColor: '#E1D9CA', desc: 'Soft neutral tone' },
+    { id: 'swatch-white-oak', name: 'Light wood', category: 'Wood', swatchColor: '#CFC2B0', desc: 'Pale natural tone' },
+    { id: 'swatch-charcoal-wool', name: 'Charcoal', category: 'Fabric', swatchColor: '#333230', desc: 'Deep grey tone' }
   ];
 
   var selectedSwatchIds = ['swatch-oat-boucle', 'swatch-smoked-oak'];
@@ -847,6 +816,17 @@
     if (badge) {
       badge.textContent = selectedSwatchIds.length + ' of 5 selected';
       badge.style.color = selectedSwatchIds.length >= 5 ? 'var(--charcoal)' : 'var(--bronze)';
+    }
+
+    var inquiryLink = document.getElementById('swatches-inquiry-link');
+    if (inquiryLink) {
+      var selectedNames = AVAILABLE_SWATCHES.filter(function(swatch) {
+        return selectedSwatchIds.indexOf(swatch.id) > -1;
+      }).map(function(swatch) {
+        return swatch.name;
+      });
+      var message = 'Hi Auren Living, I would like to ask about these furniture colour options: ' + selectedNames.join(', ') + '.';
+      inquiryLink.href = 'https://wa.me/923224284394?text=' + encodeURIComponent(message);
     }
 
     container.innerHTML = AVAILABLE_SWATCHES.map(function(swatch) {
@@ -897,11 +877,6 @@
       });
     }
 
-    var form = document.getElementById('global-swatches-form');
-    var success = document.getElementById('global-swatches-success');
-    if (form) form.style.display = 'block';
-    if (success) success.style.display = 'none';
-
     updateSwatchGridUI();
 
     if (modal) {
@@ -924,11 +899,10 @@
       window.showToast('Please select at least one material swatch sample.');
       return;
     }
-    var form = document.getElementById('global-swatches-form');
-    var success = document.getElementById('global-swatches-success');
-    if (form) form.style.display = 'none';
-    if (success) success.style.display = 'block';
-    window.showToast('Complimentary swatch kit order confirmed.');
+    var inquiryLink = document.getElementById('swatches-inquiry-link');
+    if (inquiryLink) {
+      inquiryLink.click();
+    }
   };
 
   // Backwards compatibility aliases for existing buttons

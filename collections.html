@@ -10,9 +10,6 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="/src/style.css" />
   </head>
@@ -56,7 +53,7 @@
           </a>
 
           <button type="button" class="swatches-pill-btn" onclick="openSwatchesModal()">
-            Order Swatches
+            Ask about finishes
           </button>
 
           <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
@@ -80,14 +77,14 @@
           <li><a href="rooms.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop by Room</a></li>
           <li><a href="about.html" class="mobile-nav-link" onclick="closeMobileNav()">About Us</a></li>
           <li><a href="faq.html" class="mobile-nav-link" onclick="closeMobileNav()">Frequently Asked Questions</a></li>
-          <li><a href="contact.html" class="mobile-nav-link" onclick="closeMobileNav()">Contact & Swatches</a></li>
+          <li><a href="contact.html" class="mobile-nav-link" onclick="closeMobileNav()">Contact</a></li>
           <li><a href="wishlist.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--bronze);">Saved Pieces (<span id="mobile-wishlist-badge">0</span>)</a></li>
           <li><a href="cart.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--charcoal);">Shopping Bag (<span id="mobile-cart-badge">0</span>)</a></li>
         </ul>
       </div>
       <div>
         <button type="button" class="btn-dark" style="width: 100%; text-align: center; margin-bottom: 1rem;" onclick="closeMobileNav(); openSwatchesModal();">
-          Order Material Swatches
+          Ask about finishes
         </button>
       </div>
     </div>
@@ -103,10 +100,10 @@
             <span class="current">Collections</span>
           </div>
           <div class="page-banner-content">
-            <span class="eyebrow">Curated Series</span>
+            <span class="eyebrow">Find furniture by room</span>
             <h1 class="page-banner-title">Furniture Collections</h1>
             <p class="page-banner-sub">
-              Ensembles of furniture sculpted around cohesive material dialogues, organic radii, and architectural symmetry.
+              Browse furniture for your living room, dining room and bedroom.
             </p>
           </div>
         </div>
@@ -120,58 +117,48 @@
             <div class="showcase-media">
               <div class="showcase-frame">
                 <img
-                  src="/src/assets/images/hero_luxury_interior_1791136718223.jpg"
-                  alt="The Chiniot Mehfil Living Collection"
+                  src="/src/assets/images/collection_living_sculptural_1791136730628.jpg"
+                  alt="Comfortable living room furniture"
                   class="showcase-img"
                   referrerpolicy="no-referrer"
                 />
               </div>
               <div class="showcase-caption">
-                <span>Series 01 · The Chiniot Mehfil Suite</span>
-                <span>Multani Bouclé & Solid Sheesham Framing</span>
+                <span>Living room</span>
+                <span>Sofas and chairs</span>
               </div>
             </div>
 
             <div class="showcase-text-wrap">
-              <span class="section-label">Living Room Sanctuary</span>
-              <h2 class="showcase-title">The Chiniot Mehfil Living Suite</h2>
+              <span class="section-label">Living room furniture</span>
+              <h2 class="showcase-title">Comfortable sofas and chairs</h2>
               <p class="showcase-prose">
-                The Chiniot Mehfil Collection re-envisions the modern Pakistani salon. Anchored by the Chiniot Mehfil Curved Sectional and accented by the Taxila Sculptural Lounge Chair, this ensemble prioritizes fluid spatial flow and gracious hospitality.
+                Find comfortable pieces for relaxing and spending time together.
               </p>
-              <div class="intro-meta-row" style="margin: 1.5rem 0;">
-                <div class="intro-meta-item">
-                  <strong>Signature Textures</strong>
-                  <span>Hand-Loomed Multani Bouclé & Linen</span>
-                </div>
-                <div class="intro-meta-item">
-                  <strong>Frame System</strong>
-                  <span>Seasoned Punjab Sheesham (Tahli)</span>
-                </div>
-              </div>
               <div class="showcase-btn-row">
-                <a href="shop.html?category=sofas" class="btn-dark">Explore Mehfil Pieces</a>
-                <a href="product.html?id=solis-curved-sectional" class="btn-outline-dark">View Sectional</a>
+                <a href="shop.html?category=sofas" class="btn-dark">Shop living room</a>
+                <a href="product.html?id=solis-curved-sectional" class="btn-outline-dark">View sofa</a>
               </div>
 
               <!-- Chiniot Suite Vignettes -->
               <div class="room-vignettes-grid" style="margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=800&q=80" alt="Chiniot Mehfil Living Room Layout" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/collection_living_sculptural_1791136730628.jpg" alt="Comfortable living room furniture" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Salon Mehfil Composition</span>
+                  <span class="room-vignette-label">Living room</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1580481077111-2e650d0a7a37?auto=format&fit=crop&w=800&q=80" alt="Taxila Stone Chair Silhouette" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/sculptural_armchair_1793206855896.jpg" alt="Comfortable living room chair" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Taxila Stone Perch</span>
+                  <span class="room-vignette-label">Lounge chair</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80" alt="Multani Bouclé Fabric Texture" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/auren_editorial_lounge_1789960768862.jpg" alt="Living room furniture" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Multani Bouclé</span>
+                  <span class="room-vignette-label">Comfortable seating</span>
                 </div>
               </div>
             </div>
@@ -182,58 +169,48 @@
             <div class="showcase-media" style="direction: ltr;">
               <div class="showcase-frame">
                 <img
-                  src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=1600&q=80"
-                  alt="The Chiniot Royal Dining Collection"
+                  src="/src/assets/images/auren_dining_room_1789960783997.jpg"
+                  alt="Wooden dining furniture"
                   class="showcase-img"
                   referrerpolicy="no-referrer"
                 />
               </div>
               <div class="showcase-caption">
-                <span>Series 02 · The Chiniot Royal Dining Suite</span>
-                <span>Seasoned Punjab Sheesham & Hand-Inlaid Brass</span>
+                <span>Dining room</span>
+                <span>Tables and chairs</span>
               </div>
             </div>
 
             <div class="showcase-text-wrap" style="direction: ltr;">
-              <span class="section-label">Culinary Architecture</span>
-              <h2 class="showcase-title">The Chiniot Royal Dining Suite</h2>
+              <span class="section-label">Dining room furniture</span>
+              <h2 class="showcase-title">A table for family meals</h2>
               <p class="showcase-prose">
-                Designed for long evenings of shared dining, dawat gatherings, and conversational warmth. The Chiniot Royal table features continuous deep timber grain across a substantial 260cm surface with hand-inlaid brass detailing, paired with the Lahore leather chairs.
+                Find tables and chairs for everyday meals and family gatherings.
               </p>
-              <div class="intro-meta-row" style="margin: 1.5rem 0;">
-                <div class="intro-meta-item">
-                  <strong>Timber Source</strong>
-                  <span>Chiniot Heritage Seasoned Sheesham</span>
-                </div>
-                <div class="intro-meta-item">
-                  <strong>Detailing</strong>
-                  <span>Hand-Beaten Brass (Pital Naqashi)</span>
-                </div>
-              </div>
               <div class="showcase-btn-row">
-                <a href="shop.html?category=tables" class="btn-dark">Explore Dining Pieces</a>
-                <a href="product.html?id=maru-dining-table" class="btn-outline-dark">View Dining Table</a>
+                <a href="shop.html?category=tables" class="btn-dark">Shop dining furniture</a>
+                <a href="product.html?id=maru-dining-table" class="btn-outline-dark">View dining table</a>
               </div>
 
               <!-- Royal Suite Vignettes -->
               <div class="room-vignettes-grid" style="margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1604578762246-41134e37f9cc?auto=format&fit=crop&w=800&q=80" alt="Ziarat Onyx & Marble Dining Table" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/dining_table_wood_1793206869380.jpg" alt="Wooden dining table" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Ziarat Marble Table</span>
+                  <span class="room-vignette-label">Dining table</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=80" alt="Lahore Kasur Leather Chair" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/sculptural_armchair_1793206855896.jpg" alt="Dining room chair" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Lahore Chair Pair</span>
+                  <span class="room-vignette-label">Dining chair</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=800&q=80" alt="Curated Dawat Setting" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/auren_dining_room_1789960783997.jpg" alt="Dining room furniture" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Dawat Setting</span>
+                  <span class="room-vignette-label">Dining room</span>
                 </div>
               </div>
             </div>
@@ -244,58 +221,48 @@
             <div class="showcase-media">
               <div class="showcase-frame">
                 <img
-                  src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=80"
-                  alt="The Hunza & Swat Bedroom Sanctuary"
+                  src="/src/assets/images/auren_bedroom_space_1789960796074.jpg"
+                  alt="Wooden bedroom furniture"
                   class="showcase-img"
                   referrerpolicy="no-referrer"
                 />
               </div>
               <div class="showcase-caption">
-                <span>Series 03 · Hunza & Swat Sanctuary</span>
-                <span>Swati Linen & Fluted Solid Sheesham</span>
+                <span>Bedroom</span>
+                <span>Beds and storage</span>
               </div>
             </div>
 
             <div class="showcase-text-wrap">
-              <span class="section-label">Restorative Sleep</span>
-              <h2 class="showcase-title">The Hunza & Swat Sanctuary</h2>
+              <span class="section-label">Bedroom furniture</span>
+              <h2 class="showcase-title">A comfortable bedroom</h2>
               <p class="showcase-prose">
-                A bedroom suite created to quiet the mind. The Hunza Platform Bed rests upon a concealed plinth, creating the serene illusion of floating lightly within the chamber. Fluted Punjab Sheesham wraps around the headboard, complemented by the Haveli fluted armoire with Swati cedar aroma.
+                Find beds and storage furniture to make your bedroom feel comfortable and organised.
               </p>
-              <div class="intro-meta-row" style="margin: 1.5rem 0;">
-                <div class="intro-meta-item">
-                  <strong>Upholstery</strong>
-                  <span>Handspun Swati Flax Linen</span>
-                </div>
-                <div class="intro-meta-item">
-                  <strong>Acoustic Design</strong>
-                  <span>Zero-Creak Chool-Chabi Joinery</span>
-                </div>
-              </div>
               <div class="showcase-btn-row">
-                <a href="shop.html?category=beds" class="btn-dark">Explore Bedroom Pieces</a>
-                <a href="product.html?id=lyra-platform-bed" class="btn-outline-dark">View Platform Bed</a>
+                <a href="shop.html?category=beds" class="btn-dark">Shop bedroom</a>
+                <a href="product.html?id=lyra-platform-bed" class="btn-outline-dark">View wooden bed</a>
               </div>
 
               <!-- Hunza Suite Vignettes -->
               <div class="room-vignettes-grid" style="margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80" alt="Hunza Fluted Sheesham Bed" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/fluted_platform_bed_1793206896783.jpg" alt="Wooden bed" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Hunza Platform Bed</span>
+                  <span class="room-vignette-label">Wooden bed</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80" alt="Indus Low Floating Bed" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/auren_bedroom_space_1789960796074.jpg" alt="Bed in a bedroom" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Indus Low Plinth</span>
+                  <span class="room-vignette-label">Bedroom</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1544457070-4cd773b4d71e?auto=format&fit=crop&w=800&q=80" alt="Haveli Fluted Armoire" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/room_bedroom_minimalist_1791136788538.jpg" alt="Bedroom furniture" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Haveli Armoire</span>
+                  <span class="room-vignette-label">Bedroom storage</span>
                 </div>
               </div>
             </div>
@@ -306,37 +273,27 @@
             <div class="showcase-media" style="direction: ltr;">
               <div class="showcase-frame">
                 <img
-                  src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1600&q=80"
-                  alt="Potohar & Taxila Architectural Series"
+                  src="/src/assets/images/room_dining_architectural_1791136757816.jpg"
+                  alt="Furniture for your home"
                   class="showcase-img"
                   referrerpolicy="no-referrer"
                 />
               </div>
               <div class="showcase-caption">
-                <span>Series 04 · Potohar & Taxila Series</span>
-                <span>Honed Potohar Stone & Swat Walnut</span>
+                <span>Home furniture</span>
+                <span>Useful pieces for everyday living</span>
               </div>
             </div>
 
             <div class="showcase-text-wrap" style="direction: ltr;">
-              <span class="section-label">Mineral & Mass</span>
-              <h2 class="showcase-title">The Potohar & Taxila Series</h2>
+              <span class="section-label">Tables and storage</span>
+              <h2 class="showcase-title">Simple pieces for your home</h2>
               <p class="showcase-prose">
-                Furniture as enduring architectural sculpture. Centered on hand-honed Potohar valley stone dressed near Taxila, each piece celebrates the natural striations, fossils, and tactile open pores of geologic Pakistani stone, paired with the Multan walnut credenza and Khyber executive desk.
+                Browse tables, cabinets and desks that add useful storage and space to your home.
               </p>
-              <div class="intro-meta-row" style="margin: 1.5rem 0;">
-                <div class="intro-meta-item">
-                  <strong>Stone Provenance</strong>
-                  <span>Taxila & Potohar Stone Beds, Punjab</span>
-                </div>
-                <div class="intro-meta-item">
-                  <strong>Finish Treatment</strong>
-                  <span>Breathable Matte Natural Stone Seal</span>
-                </div>
-              </div>
               <div class="showcase-btn-row">
-                <a href="shop.html?category=tables" class="btn-dark">Explore Stone Pieces</a>
-                <a href="product.html?id=monolith-travertine-table" class="btn-outline-dark">View Monolith Table</a>
+                <a href="shop.html?category=storage" class="btn-dark">Shop tables and cabinets</a>
+                <a href="product.html?id=vesper-monolithic-credenza" class="btn-outline-dark">View TV cabinet</a>
               </div>
 
               <!-- Monumental Series Vignettes -->
@@ -345,19 +302,19 @@
                   <div class="room-vignette-media">
                     <img src="/src/assets/images/product_travertine_table_1791136809845.jpg" alt="Taxila Monolith Stone Table" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Taxila Stone Plinth</span>
+                  <span class="room-vignette-label">Living room furniture</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=80" alt="Khyber Executive Desk" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/cantilever_desk_1793206919214.jpg" alt="Wooden office desk" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Khyber Executive Desk</span>
+                  <span class="room-vignette-label">Wooden desk</span>
                 </div>
                 <div class="room-vignette-card">
                   <div class="room-vignette-media">
-                    <img src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=800&q=80" alt="Swat Walnut Fluted Joinery" class="room-vignette-img" loading="lazy" />
+                    <img src="/src/assets/images/room_office_architectural_1791136799998.jpg" alt="Home office furniture" class="room-vignette-img" loading="lazy" />
                   </div>
-                  <span class="room-vignette-label">Swat Walnut Joinery</span>
+                  <span class="room-vignette-label">Home furniture</span>
                 </div>
               </div>
             </div>
@@ -372,8 +329,8 @@
         <div class="footer-top-grid">
           <div class="footer-brand">
             <h2>Auren Living</h2>
-            <span class="footer-sub">Premium Modern Furniture</span>
-            <p>Thoughtfully crafted furniture that brings timeless form, refined materials, and effortless comfort into modern living.</p>
+            <span class="footer-sub">Furniture for comfortable, happy living</span>
+            <p>Explore furniture for your living room, bedroom and dining area.</p>
           </div>
           <div>
             <span class="footer-nav-title">Furniture Categories</span>
