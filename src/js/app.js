@@ -1007,3 +1007,5 @@ window.AUREN_WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_BUSINESS_NUMBER ||
     initHeaderAndNav();
   }
 })();
+
+window.dispatchEvent(new CustomEvent('auren:catalogReady'));

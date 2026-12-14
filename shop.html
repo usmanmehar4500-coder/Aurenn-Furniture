@@ -145,9 +145,9 @@
 
               <select class="sort-select-box" id="shop-price-select" aria-label="Filter by Price Range">
                 <option value="all">All Prices (PKR)</option>
-                <option value="under-800k">Under PKR 80,000</option>
-                <option value="800k-1400k">PKR 800,000 – PKR 1,40,000</option>
-                <option value="above-1400k">Above PKR 1,40,000</option>
+                <option value="under-800k">Under PKR 800,000</option>
+                <option value="800k-1400k">PKR 800,000 – PKR 1,400,000</option>
+                <option value="above-1400k">Above PKR 1,400,000</option>
               </select>
 
               <select class="sort-select-box" id="shop-sort-select" aria-label="Sort pieces">
@@ -163,6 +163,12 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; font-size: 0.78rem; color: rgba(34,33,32,0.6); flex-wrap: wrap; gap: 0.5rem;">
             <span id="shop-product-count">Loading furniture catalog...</span>
             <span style="font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;">Dedicated White-Glove Installation on All Orders</span>
+          </div>
+
+          <div id="shop-catalog-error" class="empty-state-box" style="display: none; margin-top: 2rem;">
+            <h3>We couldn't load the furniture catalog</h3>
+            <p>Please check your connection and try loading the page again.</p>
+            <button type="button" class="btn-dark" onclick="window.location.reload()">Try Again</button>
           </div>
 
           <!-- Dynamic Products Grid -->
@@ -292,6 +298,25 @@
         var currentPriceRange = 'all';
         var searchQuery = '';
         var sortOption = 'featured';
+      var catalogInitialized = false;
+      var catalogLoadTimer = window.setTimeout(function() {
+        if (!catalogInitialized) showCatalogError();
+      }, 10000);
+
+      function showCatalogError() {
+        var countLabel = document.getElementById('shop-product-count');
+        var grid = document.getElementById('shop-products-grid');
+        var emptyState = document.getElementById('shop-empty-state');
+        var errorState = document.getElementById('shop-catalog-error');
+        if (countLabel) countLabel.textContent = 'Furniture catalog unavailable';
+        if (grid) grid.innerHTML = '';
+        if (emptyState) emptyState.style.display = 'none';
+        if (errorState) errorState.style.display = 'block';
+      }
+
+      window.addEventListener('error', function(event) {
+        if (!catalogInitialized && event.message) showCatalogError();
+      });
 
         // Parse URL params for pre-filtering (e.g., ?category=sofas or ?room=Living%20Room)
         var urlParams = new URLSearchParams(window.location.search);
@@ -386,11 +411,22 @@
         };
 
         function renderProducts() {
+          if (!Array.isArray(window.AUREN_PRODUCTS) || window.AUREN_PRODUCTS.length === 0 ||
+              typeof window.getWishlist !== 'function') {
+            showCatalogError();
+            return;
+          }
+
+          catalogInitialized = true;
+          window.clearTimeout(catalogLoadTimer);
+
           var products = window.AUREN_PRODUCTS ? window.AUREN_PRODUCTS.slice() : [];
           var grid = document.getElementById('shop-products-grid');
           var emptyState = document.getElementById('shop-empty-state');
+          var errorState = document.getElementById('shop-catalog-error');
           var countLabel = document.getElementById('shop-product-count');
           var wishlist = window.getWishlist();
+          errorState.style.display = 'none';
 
           // Filter by Category
           if (currentCategory !== 'All') {
@@ -433,6 +469,8 @@
             products.sort(function(a, b) { return b.price - a.price; });
           } else if (sortOption === 'name-asc') {
             products.sort(function(a, b) { return a.name.localeCompare(b.name); });
+          } else if (sortOption === 'featured') {
+            products.sort(function(a, b) { return Number(Boolean(b.featured)) - Number(Boolean(a.featured)); });
           }
 
           // Update count
@@ -508,7 +546,10 @@
         }
 
         window.addEventListener('auren:wishlistUpdated', renderProducts);
-        document.addEventListener('DOMContentLoaded', renderProducts);
+        window.addEventListener('auren:catalogReady', renderProducts);
+        if (Array.isArray(window.AUREN_PRODUCTS) && typeof window.getWishlist === 'function') {
+          renderProducts();
+        }
       })();
     </script>
   </body>
