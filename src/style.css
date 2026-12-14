@@ -170,9 +170,19 @@ section[id] {
 }
 
 .header-container {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: clamp(1.25rem, 3vw, 3rem);
+}
+
+.header-container > nav {
+  position: absolute;
+  left: 50%;
+  width: max-content;
+  flex: none;
+  transform: translateX(-50%);
 }
 
 /* Brand Wordmark */
@@ -188,19 +198,30 @@ section[id] {
   gap: 0.5rem;
 }
 
+.header-container > .brand-logo {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  text-transform: none;
+  color: var(--charcoal);
+}
+
 /* Navigation Links */
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  justify-content: center;
+  gap: clamp(1rem, 2.2vw, 2rem);
   list-style: none;
 }
 
 .nav-link {
-  font-size: 0.9375rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  text-transform: none;
   font-weight: 500;
+  color: var(--charcoal);
   position: relative;
   padding: 0.35rem 0;
   opacity: 0.92;
@@ -208,6 +229,7 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  white-space: nowrap;
 }
 
 .nav-link::after {
@@ -217,7 +239,7 @@ section[id] {
   left: 0;
   width: 0;
   height: 1.5px;
-  background-color: currentColor;
+  background-color: var(--bronze);
   transition: width 0.3s ease;
 }
 
@@ -229,11 +251,23 @@ section[id] {
   width: 100%;
 }
 
+.nav-link[aria-current="page"],
+.nav-link[aria-current="location"] {
+  color: var(--bronze);
+  font-weight: 600;
+  opacity: 1;
+}
+
+.nav-link[aria-current="page"]::after,
+.nav-link[aria-current="location"]::after {
+  width: 100%;
+}
+
 /* Header Action Icons - Minimum 44x44px Tap Targets */
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.2rem;
 }
 
 .action-btn {
@@ -520,6 +554,11 @@ section[id] {
 .mobile-nav-link:active {
   background: rgba(140, 109, 70, 0.08);
   color: var(--bronze-dark);
+}
+
+.mobile-nav-link[aria-current="page"] {
+  color: var(--bronze);
+  font-weight: 600;
 }
 
 .mobile-nav-badge {
@@ -1898,6 +1937,48 @@ section[id] {
    RESPONSIVE DESIGN BREAKPOINTS
    1440px / 1280px / 1024px / 768px / 480px / 375px
    ========================================================================== */
+@media (max-width: 1350px) and (min-width: 1101px) {
+  .header-container {
+    gap: 1rem;
+  }
+
+  .nav-menu {
+    gap: clamp(1rem, 2.2vw, 2rem);
+  }
+
+  .header-actions {
+    gap: 0.2rem;
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 1101px) {
+  .header-actions .swatches-pill-btn,
+  .header-actions .inquire-pill-btn,
+  .header-actions .home-header-cta {
+    display: none;
+  }
+
+  .header-actions .mobile-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 769px) {
+  .header-container > nav {
+    display: none;
+  }
+
+  .header-actions .swatches-pill-btn,
+  .header-actions .inquire-pill-btn,
+  .header-actions .home-header-cta {
+    display: none;
+  }
+
+  .header-actions .mobile-toggle {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 1024px) {
   .collections-grid,
   .rooms-grid,
@@ -1934,6 +2015,7 @@ section[id] {
 }
 
 @media (max-width: 768px) {
+  .header-container > nav,
   .nav-menu,
   .header-actions .inquire-pill-btn {
     display: none;
@@ -3326,40 +3408,17 @@ section[id] {
 }
 
 .home-page .site-header {
-  padding: 0.7rem 0;
-  background: rgba(250, 249, 246, 0.97);
+  padding: 0.9rem 0;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--charcoal);
   border-bottom: 1px solid var(--border-subtle);
-  box-shadow: 0 3px 16px rgba(61, 43, 32, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 }
 
 .home-page .site-header.scrolled {
-  padding: 0.7rem 0;
-}
-
-.home-page .brand-logo {
-  font-family: var(--font-sans);
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  text-transform: none;
-  color: var(--charcoal);
-}
-
-.home-page .nav-menu {
-  gap: clamp(1rem, 2.2vw, 2rem);
-}
-
-.home-page .nav-link {
-  font-size: 0.82rem;
-  letter-spacing: 0;
-  text-transform: none;
-  font-weight: 500;
-  color: var(--charcoal);
-}
-
-.home-page .nav-link::after {
-  background: var(--bronze);
+  padding: 0.9rem 0;
 }
 
 .home-page .header-actions {
@@ -3378,29 +3437,6 @@ section[id] {
 .home-page .action-badge {
   background: var(--olive);
   box-shadow: none;
-}
-
-.home-shop-button {
-  min-height: 42px;
-  padding: 0.72rem 1.15rem;
-  margin-right: 0.25rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--bronze);
-  border-radius: 3px;
-  background: var(--bronze);
-  color: #FFFFFF;
-  font-size: 0.8rem;
-  font-weight: 600;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.home-shop-button:hover {
-  background: var(--bronze-dark);
-  border-color: var(--bronze-dark);
-  color: #FFFFFF;
-  transform: translateY(-1px);
 }
 
 .home-header-cta,
@@ -3484,6 +3520,12 @@ section[id] {
 .home-mobile-links .mobile-nav-link:hover {
   background: transparent;
   color: var(--bronze);
+}
+
+.home-mobile-links .mobile-nav-link[aria-current="page"],
+.home-mobile-links .mobile-nav-link[aria-current="location"] {
+  color: var(--bronze);
+  font-weight: 600;
 }
 
 .home-mobile-cta {

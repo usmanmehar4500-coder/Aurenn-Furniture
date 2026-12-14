@@ -573,6 +573,35 @@ window.AUREN_PRODUCTS = [
   }
 ];
 
+const localImageUrls = import.meta.glob('../assets/images/*.jpg', {
+  eager: true,
+  query: '?url',
+  import: 'default'
+});
+
+function resolveLocalImages(value) {
+  if (Array.isArray(value)) {
+    return value.map(resolveLocalImages);
+  }
+  if (value && typeof value === 'object') {
+    Object.keys(value).forEach(function(key) {
+      value[key] = resolveLocalImages(value[key]);
+    });
+    return value;
+  }
+  if (typeof value === 'string' && value.indexOf('/src/assets/images/') === 0) {
+    var fileName = value.slice('/src/assets/images/'.length);
+    var bundledUrl = localImageUrls['../assets/images/' + fileName];
+    if (!bundledUrl) {
+      throw new Error('Missing local product image: ' + value);
+    }
+    return bundledUrl;
+  }
+  return value;
+}
+
+window.AUREN_PRODUCTS = resolveLocalImages(window.AUREN_PRODUCTS);
+
 var localProductGalleries = {
   sofas: [
     "/src/assets/images/curved_boucle_sofa_1793206840288.jpg",
@@ -608,6 +637,8 @@ var localProductGalleries = {
     "/src/assets/images/auren_office_chair_1790839541313.jpg"
   ]
 };
+
+localProductGalleries = resolveLocalImages(localProductGalleries);
 
 window.AUREN_PRODUCTS.forEach(function(product) {
   var gallery = localProductGalleries[product.categoryKey] || [product.image];

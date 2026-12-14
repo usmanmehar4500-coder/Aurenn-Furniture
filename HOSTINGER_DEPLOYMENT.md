@@ -10,6 +10,7 @@ This project is fully configured and optimized for direct deployment on Hostinge
    ```bash
    npm run build
    ```
+   Before building, set `VITE_WHATSAPP_BUSINESS_NUMBER` in `.env` to your WhatsApp Business number in international format using digits only (for example, `923224284394`). If unset, the current Auren Living contact number is used.
 2. Open Hostinger **hPanel** and navigate to **File Manager** (or connect via FTP/SFTP).
 3. Go to the `public_html` directory of your domain.
 4. Upload all files and folders inside the `dist/` directory into `public_html`:

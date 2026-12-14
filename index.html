@@ -16,8 +16,8 @@
         <a href="index.html" class="brand-logo" aria-label="Auren Living Home">Auren Living</a>
         <nav aria-label="Main navigation">
           <ul class="nav-menu">
-            <li><a href="#hero" class="nav-link">Home</a></li>
-            <li><a href="#furniture" class="nav-link">Furniture</a></li>
+            <li><a href="#hero" class="nav-link" aria-current="page">Home</a></li>
+            <li><a href="shop.html" class="nav-link">Shop</a></li>
             <li><a href="collections.html" class="nav-link">Collections</a></li>
             <li><a href="#about" class="nav-link">About Us</a></li>
             <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -38,7 +38,6 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 7h12l1 14H5L6 7Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
             <span class="action-badge hidden" id="header-cart-badge">0</span>
           </a>
-          <a class="home-shop-button" href="shop.html">Shop</a>
           <a class="home-header-cta" href="https://wa.me/923224284394?text=Hi%20Auren%20Living%2C%20I%20would%20like%20to%20ask%20about%20your%20furniture." target="_blank" rel="noopener noreferrer">Shopping inquiry</a>
           <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Open navigation menu" aria-expanded="false">
             <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
@@ -57,12 +56,11 @@
         </div>
         <nav aria-label="Mobile navigation">
           <ul class="home-mobile-links">
-            <li><a href="#hero" class="mobile-nav-link" onclick="closeMobileNav()">Home</a></li>
-            <li><a href="#furniture" class="mobile-nav-link" onclick="closeMobileNav()">Furniture</a></li>
+            <li><a href="#hero" class="mobile-nav-link" onclick="closeMobileNav()" aria-current="page">Home</a></li>
+            <li><a href="shop.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop</a></li>
             <li><a href="collections.html" class="mobile-nav-link" onclick="closeMobileNav()">Collections</a></li>
             <li><a href="#about" class="mobile-nav-link" onclick="closeMobileNav()">About Us</a></li>
             <li><a href="#contact" class="mobile-nav-link" onclick="closeMobileNav()">Contact</a></li>
-            <li><a href="shop.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop Furniture</a></li>
             <li><button type="button" class="mobile-nav-link" onclick="closeMobileNav(); openSearchOverlay()">Search furniture</button></li>
             <li><button type="button" class="mobile-nav-link" onclick="closeMobileNav(); openAccountModal()">Your account</button></li>
             <li><a href="wishlist.html" class="mobile-nav-link" onclick="closeMobileNav()">Saved Furniture (<span id="mobile-wishlist-badge">0</span>)</a></li>
@@ -149,6 +147,7 @@
                   <a class="home-product-details" href="product.html?id=solis-curved-sectional">View details</a>
                 </div>
               </div>
+              <button type="button" class="btn-card-cart" style="width: calc(100% - 2rem); margin: 0 1rem 0.5rem;" onclick="addToCart('solis-curved-sectional', 1)">Add to Cart</button>
               <a class="home-product-inquiry" href="https://wa.me/923224284394?text=Hi%20Auren%20Living%2C%20I%20am%20interested%20in%20the%20Comfortable%20Living%20Room%20Sofa." target="_blank" rel="noopener noreferrer">Ask about this sofa</a>
             </article>
             <article class="home-product-card">
@@ -163,6 +162,7 @@
                   <a class="home-product-details" href="product.html?id=lyra-platform-bed">View details</a>
                 </div>
               </div>
+              <button type="button" class="btn-card-cart" style="width: calc(100% - 2rem); margin: 0 1rem 0.5rem;" onclick="addToCart('lyra-platform-bed', 1)">Add to Cart</button>
               <a class="home-product-inquiry" href="https://wa.me/923224284394?text=Hi%20Auren%20Living%2C%20I%20am%20interested%20in%20the%20Classic%20Wooden%20Bed." target="_blank" rel="noopener noreferrer">Ask about this bed</a>
             </article>
             <article class="home-product-card">
@@ -177,6 +177,7 @@
                   <a class="home-product-details" href="product.html?id=maru-dining-table">View details</a>
                 </div>
               </div>
+              <button type="button" class="btn-card-cart" style="width: calc(100% - 2rem); margin: 0 1rem 0.5rem;" onclick="addToCart('maru-dining-table', 1)">Add to Cart</button>
               <a class="home-product-inquiry" href="https://wa.me/923224284394?text=Hi%20Auren%20Living%2C%20I%20am%20interested%20in%20the%20Wooden%20Dining%20Table." target="_blank" rel="noopener noreferrer">Ask about this table</a>
             </article>
             <article class="home-product-card">
@@ -191,6 +192,7 @@
                   <a class="home-product-details" href="product.html?id=vesper-monolithic-credenza">View details</a>
                 </div>
               </div>
+              <button type="button" class="btn-card-cart" style="width: calc(100% - 2rem); margin: 0 1rem 0.5rem;" onclick="addToCart('vesper-monolithic-credenza', 1)">Add to Cart</button>
               <a class="home-product-inquiry" href="https://wa.me/923224284394?text=Hi%20Auren%20Living%2C%20I%20am%20interested%20in%20the%20Wooden%20TV%20Cabinet." target="_blank" rel="noopener noreferrer">Ask about this cabinet</a>
             </article>
           </div>
@@ -242,7 +244,7 @@
             </a>
             <a class="home-contact-card" href="tel:+923224284394">
               <span class="home-contact-icon" aria-hidden="true">☎</span>
-              <span><strong>Call us</strong><small>+92 (0322) 4284394</small></span>
+              <span><strong>Call us</strong><small>+92 (322) 4284394</small></span>
             </a>
             <a class="home-contact-card" href="mailto:usmanmehar45001@gmail.com">
               <span class="home-contact-icon" aria-hidden="true">✉</span>
@@ -274,8 +276,7 @@
       </div>
     </footer>
 
-    <script defer src="/src/js/products.js"></script>
-    <script defer src="/src/js/app.js"></script>
+    <script type="module" src="/src/js/app.js"></script>
     <script>
       function refreshWishlistButtons() {
         if (!window.getWishlist) return;

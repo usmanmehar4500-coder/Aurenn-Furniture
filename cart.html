@@ -26,9 +26,7 @@
             <li><a href="index.html" class="nav-link">Home</a></li>
             <li><a href="shop.html" class="nav-link">Shop</a></li>
             <li><a href="collections.html" class="nav-link">Collections</a></li>
-            <li><a href="rooms.html" class="nav-link">Rooms</a></li>
             <li><a href="about.html" class="nav-link">About Us</a></li>
-            <li><a href="faq.html" class="nav-link">FAQ</a></li>
             <li><a href="contact.html" class="nav-link">Contact</a></li>
           </ul>
         </nav>
@@ -72,11 +70,9 @@
         </div>
         <ul class="mobile-nav-links">
           <li><a href="index.html" class="mobile-nav-link" onclick="closeMobileNav()">Home</a></li>
-          <li><a href="shop.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop Furniture</a></li>
+          <li><a href="shop.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop</a></li>
           <li><a href="collections.html" class="mobile-nav-link" onclick="closeMobileNav()">Collections</a></li>
-          <li><a href="rooms.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop by Room</a></li>
           <li><a href="about.html" class="mobile-nav-link" onclick="closeMobileNav()">About Us</a></li>
-          <li><a href="faq.html" class="mobile-nav-link" onclick="closeMobileNav()">Frequently Asked Questions</a></li>
           <li><a href="contact.html" class="mobile-nav-link" onclick="closeMobileNav()">Contact</a></li>
           <li><a href="wishlist.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--bronze);">Saved Pieces (<span id="mobile-wishlist-badge">0</span>)</a></li>
           <li><a href="cart.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--charcoal); font-weight: 600;">Shopping Bag (<span id="mobile-cart-badge">0</span>)</a></li>
@@ -142,42 +138,17 @@
               <h3 class="font-serif" style="font-size: 1.6rem; margin-bottom: 1.5rem;">Summary</h3>
 
               <div class="summary-line-item">
-                <span>Subtotal</span>
+                <span>Furniture total</span>
                 <span id="cart-subtotal-val">PKR 0</span>
               </div>
 
-              <div class="summary-line-item">
-                <span>White-Glove Delivery</span>
-                <span id="cart-shipping-val" style="color: var(--charcoal); font-weight: 500;">PKR 70,000</span>
-              </div>
-
-              <div class="summary-line-item">
-                <span>Insurance & Transit Assembly</span>
-                <span style="color: var(--bronze); font-weight: 500;">Included</span>
-              </div>
-
-              <div class="summary-line-item">
-                <span>Estimated Taxes (8%)</span>
-                <span id="cart-tax-val">PKR 0</span>
-              </div>
-
               <div class="summary-total-line">
-                <span>Total Due</span>
+                <span>Total amount</span>
                 <span id="cart-total-val">PKR 0</span>
               </div>
 
-              <div style="margin: 1.25rem 0;">
-                <div style="display: flex; gap: 0.5rem;">
-                  <input type="text" id="voucher-input" placeholder="Trade Code (e.g. TRADE10)" class="form-input" style="font-size: 0.78rem; text-transform: uppercase;" />
-                  <button type="button" class="btn-dark" style="padding: 0 1rem; font-size: 0.75rem;" onclick="applyVoucher()">Apply</button>
-                </div>
-                <div id="voucher-msg" style="display: none; font-size: 0.72rem; color: #15803d; margin-top: 0.35rem;">
-                  Trade Partner 10% schedule applied.
-                </div>
-              </div>
-
               <a href="checkout.html" class="btn-checkout-primary">
-                Proceed to Checkout &rarr;
+                Proceed to Order &rarr;
               </a>
 
               <div style="margin-top: 1.5rem; text-align: center;">
@@ -285,12 +256,9 @@
       </div>
     </div>
 
-    <script src="/src/js/products.js"></script>
-    <script src="/src/js/app.js"></script>
+    <script type="module" src="/src/js/app.js"></script>
     <script>
       (function() {
-        var discountMultiplier = 1.0;
-
         function formatMoney(amount) {
           return 'PKR ' + Math.round(amount).toLocaleString('en-US');
         }
@@ -337,15 +305,8 @@
             `;
           }).join('');
 
-          var subtotal = rawSubtotal * discountMultiplier;
-          var shipping = 70000;
-          var tax = Math.round(subtotal * 0.08);
-          var total = subtotal + shipping + tax;
-
-          document.getElementById('cart-subtotal-val').textContent = formatMoney(subtotal);
-          document.getElementById('cart-shipping-val').textContent = formatMoney(shipping);
-          document.getElementById('cart-tax-val').textContent = formatMoney(tax);
-          document.getElementById('cart-total-val').textContent = formatMoney(total);
+          document.getElementById('cart-subtotal-val').textContent = formatMoney(rawSubtotal);
+          document.getElementById('cart-total-val').textContent = formatMoney(rawSubtotal);
           document.getElementById('cart-items-heading').textContent = 'Selected Silhouettes (' + window.getCartCount() + ')';
         }
 
@@ -363,19 +324,6 @@
           if (confirm('Are you sure you wish to remove all pieces from your bag?')) {
             window.clearCart();
             renderCartPage();
-          }
-        };
-
-        window.applyVoucher = function() {
-          var input = document.getElementById('voucher-input');
-          var msg = document.getElementById('voucher-msg');
-          if (input && input.value.trim().toUpperCase() === 'TRADE10' || input.value.trim().toUpperCase() === 'ARCHITECT10') {
-            discountMultiplier = 0.90;
-            if (msg) msg.style.display = 'block';
-            renderCartPage();
-            window.showToast('Trade partner discount (10%) applied.');
-          } else {
-            alert('Please enter a valid trade or partner authorization code (e.g., TRADE10).');
           }
         };
 

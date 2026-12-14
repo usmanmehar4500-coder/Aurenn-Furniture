@@ -25,10 +25,8 @@
           <ul class="nav-menu">
             <li><a href="index.html" class="nav-link">Home</a></li>
             <li><a href="shop.html" class="nav-link">Shop</a></li>
-            <li><a href="collections.html" class="nav-link" style="opacity: 1; font-weight: 600;">Collections</a></li>
-            <li><a href="rooms.html" class="nav-link">Rooms</a></li>
+            <li><a href="collections.html" class="nav-link" aria-current="page">Collections</a></li>
             <li><a href="about.html" class="nav-link">About Us</a></li>
-            <li><a href="faq.html" class="nav-link">FAQ</a></li>
             <li><a href="contact.html" class="nav-link">Contact</a></li>
           </ul>
         </nav>
@@ -72,11 +70,9 @@
         </div>
         <ul class="mobile-nav-links">
           <li><a href="index.html" class="mobile-nav-link" onclick="closeMobileNav()">Home</a></li>
-          <li><a href="shop.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop Furniture</a></li>
-          <li><a href="collections.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-weight: 600; color: var(--bronze);">Collections</a></li>
-          <li><a href="rooms.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop by Room</a></li>
+          <li><a href="shop.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop</a></li>
+          <li><a href="collections.html" class="mobile-nav-link" onclick="closeMobileNav()" aria-current="page">Collections</a></li>
           <li><a href="about.html" class="mobile-nav-link" onclick="closeMobileNav()">About Us</a></li>
-          <li><a href="faq.html" class="mobile-nav-link" onclick="closeMobileNav()">Frequently Asked Questions</a></li>
           <li><a href="contact.html" class="mobile-nav-link" onclick="closeMobileNav()">Contact</a></li>
           <li><a href="wishlist.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--bronze);">Saved Pieces (<span id="mobile-wishlist-badge">0</span>)</a></li>
           <li><a href="cart.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--charcoal);">Shopping Bag (<span id="mobile-cart-badge">0</span>)</a></li>
@@ -378,7 +374,6 @@
     </footer>
 
     <!-- SCRIPTS -->
-    <script src="/src/js/products.js"></script>
-    <script src="/src/js/app.js"></script>
+    <script type="module" src="/src/js/app.js"></script>
   </body>
 </html>

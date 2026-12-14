@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Order Inquiry — Auren Living</title>
-    <meta name="description" content="Ask Auren Living about the furniture in your shopping bag and confirm delivery details." />
-    <meta property="og:title" content="Order Inquiry — Auren Living" />
-    <meta property="og:description" content="Ask about your selected furniture and confirm delivery options with Auren Living." />
+    <title>Place Your Order — Auren Living</title>
+    <meta name="description" content="Review your furniture selection and place a frontend demonstration order with Auren Living." />
+    <meta property="og:title" content="Place Your Order — Auren Living" />
+    <meta property="og:description" content="Review your furniture selection and place a frontend demonstration order with Auren Living." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
@@ -26,9 +26,7 @@
             <li><a href="index.html" class="nav-link">Home</a></li>
             <li><a href="shop.html" class="nav-link">Shop</a></li>
             <li><a href="collections.html" class="nav-link">Collections</a></li>
-            <li><a href="rooms.html" class="nav-link">Rooms</a></li>
             <li><a href="about.html" class="nav-link">About Us</a></li>
-            <li><a href="faq.html" class="nav-link">FAQ</a></li>
             <li><a href="contact.html" class="nav-link">Contact</a></li>
           </ul>
         </nav>
@@ -68,11 +66,9 @@
         </div>
         <ul class="mobile-nav-links">
           <li><a href="index.html" class="mobile-nav-link" onclick="closeMobileNav()">Home</a></li>
-          <li><a href="shop.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop Furniture</a></li>
+          <li><a href="shop.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop</a></li>
           <li><a href="collections.html" class="mobile-nav-link" onclick="closeMobileNav()">Collections</a></li>
-          <li><a href="rooms.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop by Room</a></li>
           <li><a href="about.html" class="mobile-nav-link" onclick="closeMobileNav()">About Us</a></li>
-          <li><a href="faq.html" class="mobile-nav-link" onclick="closeMobileNav()">Frequently Asked Questions</a></li>
           <li><a href="contact.html" class="mobile-nav-link" onclick="closeMobileNav()">Contact</a></li>
           <li><a href="wishlist.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--bronze);">Saved Pieces (<span id="mobile-wishlist-badge">0</span>)</a></li>
           <li><a href="cart.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--charcoal);">Shopping Bag (<span id="mobile-cart-badge">0</span>)</a></li>
@@ -97,10 +93,10 @@
             <span class="current">Checkout</span>
           </div>
           <div class="page-banner-content">
-            <span class="eyebrow">Furniture inquiry</span>
-            <h1 class="page-banner-title">Ask about your order</h1>
+            <span class="eyebrow">Quick checkout</span>
+            <h1 class="page-banner-title">Place your order</h1>
             <p class="page-banner-sub">
-              Share your details and confirm availability, delivery and payment with our team.
+              Review your selected furniture and place your frontend demonstration order.
             </p>
           </div>
         </div>
@@ -109,104 +105,43 @@
       <section style="padding: 2.5rem 0 7rem;">
         <div class="container">
           <div class="demo-badge-banner">
-            <strong>Order inquiry only:</strong> This page does not place orders or take payments. We will confirm the details with you on WhatsApp.
+            <strong>Frontend demonstration:</strong> No account, payment, or backend is needed to place this demo order.
           </div>
 
           <form id="checkout-main-form" onsubmit="handlePlaceOrder(event)">
             <div class="checkout-grid">
-
-              <!-- Left Steps Column -->
-              <div>
-                <!-- Step 1: Client & Shipping Destination -->
-                <div class="checkout-step-card">
-                  <h3>
-                    <span class="checkout-step-num">01.</span>
-                    <span>Client & Delivery Destination</span>
-                  </h3>
-
-                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
-                    <div class="form-group">
-                      <label class="form-label" for="ship-first-name">First Name *</label>
-                      <input type="text" id="ship-first-name" required class="form-input" placeholder="First name" />
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label" for="ship-last-name">Last Name *</label>
-                      <input type="text" id="ship-last-name" required class="form-input" placeholder="Last name" />
-                    </div>
-                  </div>
-
-                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
-                    <div class="form-group">
-                      <label class="form-label" for="ship-email">Email address *</label>
-                      <input type="email" id="ship-email" required class="form-input" placeholder="you@example.com" />
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label" for="ship-phone">Phone number *</label>
-                      <input type="tel" id="ship-phone" required class="form-input" placeholder="+92 300 1234567" />
-                    </div>
-                  </div>
-
-                  <div class="form-group">
-                    <label class="form-label" for="ship-address">Street Address *</label>
-                    <input type="text" id="ship-address" required class="form-input" placeholder="Street address" />
-                  </div>
-
-                  <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1.25rem;">
-                    <div class="form-group">
-                      <label class="form-label" for="ship-city">City *</label>
-                      <input type="text" id="ship-city" required class="form-input" placeholder="Lahore" />
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label" for="ship-state">State / Region</label>
-                      <input type="text" id="ship-state" class="form-input" placeholder="Punjab" />
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label" for="ship-postal">Postal Code *</label>
-                      <input type="text" id="ship-postal" required class="form-input" placeholder="Postal code" />
-                    </div>
-                  </div>
-
-                  <div class="form-group">
-                    <label class="form-label" for="ship-notes">Delivery notes (optional)</label>
-                    <textarea id="ship-notes" rows="2" class="form-textarea" placeholder="Anything we should know about delivery?"></textarea>
-                  </div>
-                </div>
-
-                <!-- Step 2: Confirm details -->
-                <div class="checkout-step-card">
-                  <h3>
-                    <span class="checkout-step-num">02.</span>
-                    <span>Delivery & payment</span>
-                  </h3>
-                  <p style="font-size: 0.85rem; color: rgba(34,33,32,0.72); line-height: 1.6;">
-                    Delivery options, charges and payment methods will be confirmed by our team before you place an order.
-                  </p>
-                </div>
+              <div class="checkout-step-card">
+                <h3>
+                  <span class="checkout-step-num">01.</span>
+                  <span>Ready to place your order?</span>
+                </h3>
+                <p style="font-size: 0.9rem; line-height: 1.7;">
+                  Check the items and total in your order summary, then select <strong>Place Order</strong> to see your confirmation.
+                  This demonstration does not collect personal or payment details.
+                </p>
               </div>
 
-              <!-- Right: Order Summary Sidebar -->
-              <div>
-                <div class="order-summary-card">
-                  <span class="eyebrow" style="margin-bottom: 0.5rem;">Review your items</span>
-                  <h3 class="font-serif">Order Summary</h3>
+              <div class="order-summary-card">
+                <span class="eyebrow" style="margin-bottom: 0.5rem;">Review your items</span>
+                <h3 class="font-serif">Order Summary</h3>
 
-                  <div id="checkout-items-preview" style="display: flex; flex-direction: column; gap: 1rem; max-height: 280px; overflow-y: auto; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 1.25rem;">
-                    <!-- Populated by JS -->
-                  </div>
-
-                  <div class="summary-line-item">
-                    <span>Furniture subtotal</span>
-                    <span id="chk-subtotal">PKR 0</span>
-                  </div>
-
-                  <button type="submit" class="btn-checkout-primary">
-                    Prepare WhatsApp message &rarr;
-                  </button>
-
-                  <p style="font-size: 0.72rem; color: rgba(34,33,32,0.6); text-align: center; margin-top: 1rem; line-height: 1.5;">
-                    No order or payment is placed until you confirm directly with us.
-                  </p>
+                <div id="checkout-items-preview" style="display: flex; flex-direction: column; gap: 1rem; max-height: 360px; overflow-y: auto; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 1.25rem;">
+                  <!-- Populated by JS -->
                 </div>
+
+                <div class="summary-total-line">
+                  <span>Total amount</span>
+                  <span id="chk-subtotal">PKR 0</span>
+                </div>
+
+                <button type="submit" class="btn-checkout-primary">
+                  Place Order
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+
+                <p style="font-size: 0.78rem; color: rgba(34,33,32,0.68); text-align: center; margin-top: 1rem; line-height: 1.5;">
+                  Demo order only. No payment will be taken.
+                </p>
               </div>
             </div>
           </form>
@@ -215,35 +150,34 @@
     </main>
 
     <!-- ORDER CONFIRMATION MODAL -->
-    <div class="modal-backdrop" id="order-success-modal">
+    <div class="modal-backdrop" id="order-success-modal" role="dialog" aria-modal="true" aria-labelledby="order-confirmation-title">
       <div class="modal-sheet" style="max-width: 580px; text-align: center; padding: 3rem 2rem;">
         <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(163, 138, 109, 0.15); color: var(--bronze); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
         </div>
-        <span class="eyebrow" style="color: var(--bronze); margin-bottom: 0.5rem;">WhatsApp inquiry</span>
-        <h2 class="font-serif" style="font-size: 2.2rem; margin-bottom: 0.75rem;">Ready to send, <span id="conf-client-name">there</span></h2>
+        <span class="eyebrow" style="color: var(--bronze); margin-bottom: 0.5rem;">Order Confirmation</span>
+        <h2 class="font-serif" id="order-confirmation-title" style="font-size: 2.2rem; margin-bottom: 0.75rem;">Congratulations! Your order has been placed successfully.</h2>
         <p style="font-size: 0.95rem; color: rgba(34,33,32,0.7); line-height: 1.65; margin-bottom: 1.5rem;">
-          Your message is ready. Send it in WhatsApp to ask about availability and delivery. This does not place an order or process payment.
+          Your frontend demonstration order is confirmed. Here is a summary of your order.
         </p>
 
         <div style="background: var(--ivory); border: 1px solid var(--border-subtle); padding: 1.25rem; text-align: left; font-size: 0.85rem; margin-bottom: 2rem;">
           <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-            <span style="color: rgba(34,33,32,0.6);">Furniture subtotal:</span>
-            <strong id="conf-order-num" style="font-family: var(--font-serif); font-size: 1.05rem;">PKR 0</strong>
+            <span style="color: rgba(34,33,32,0.6);">Order reference:</span>
+            <strong id="conf-order-ref" style="font-family: var(--font-serif); font-size: 1.05rem;"></strong>
           </div>
-          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-            <span style="color: rgba(34,33,32,0.6);">Delivery address:</span>
-            <span id="conf-address" style="text-align: right; max-width: 65%;">Not sent yet</span>
+          <div style="margin: 1rem 0;">
+            <strong style="display: block; margin-bottom: 0.45rem;">Selected products</strong>
+            <ul id="conf-products" style="padding-left: 1.2rem; color: rgba(34,33,32,0.72);"></ul>
           </div>
-          <div style="display: flex; justify-content: space-between;">
-            <span style="color: rgba(34,33,32,0.6);">Status:</span>
-            <span style="color: var(--bronze); font-weight: 500;">Order not yet placed</span>
+          <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border-subtle); padding-top: 0.75rem;">
+            <strong>Total amount:</strong>
+            <strong id="conf-total"></strong>
           </div>
         </div>
 
         <div style="display: flex; gap: 1rem; justify-content: center;">
-          <a id="send-whatsapp-order" href="#" class="btn-dark" target="_blank" rel="noopener noreferrer">Send message on WhatsApp</a>
-          <a href="shop.html" class="btn-outline-dark">Browse More Furniture</a>
+          <a id="continue-shopping-after-order" href="shop.html" class="btn-outline-dark">Continue shopping</a>
         </div>
       </div>
     </div>
@@ -284,8 +218,7 @@
       </div>
     </footer>
 
-    <script src="/src/js/products.js"></script>
-    <script src="/src/js/app.js"></script>
+    <script type="module" src="/src/js/app.js"></script>
     <script>
       (function() {
         function formatMoney(n) {
@@ -297,7 +230,6 @@
           var previewBox = document.getElementById('checkout-items-preview');
 
           if (!cart || cart.length === 0) {
-            alert('Your shopping bag is empty. Redirecting to furniture catalog.');
             window.location.href = 'shop.html';
             return;
           }
@@ -311,7 +243,7 @@
                 <img src="${item.image}" alt="${item.name}" style="width: 50px; height: 42px; object-fit: cover; background: var(--sand);" />
                 <div style="flex: 1; min-width: 0;">
                   <div style="font-weight: 500; font-family: var(--font-serif); font-size: 0.95rem; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">${item.name}</div>
-                  <div style="color: rgba(34,33,32,0.6); font-size: 0.72rem;">Qty: ${item.quantity} · ${item.finish || 'Standard'}</div>
+                  <div style="color: rgba(34,33,32,0.6); font-size: 0.72rem;">${item.finish || 'Standard'} · Qty: ${item.quantity}</div>
                 </div>
                 <div style="font-weight: 500;">${formatMoney(itemTotal)}</div>
               </div>
@@ -321,46 +253,92 @@
           document.getElementById('chk-subtotal').textContent = formatMoney(subtotal);
         }
 
+        function createOrderReference() {
+          var randomPart;
+          if (window.crypto && window.crypto.getRandomValues) {
+            var randomValues = new Uint32Array(1);
+            window.crypto.getRandomValues(randomValues);
+            randomPart = randomValues[0].toString(36).slice(0, 6).toUpperCase();
+          } else {
+            randomPart = Math.random().toString(36).slice(2, 8).toUpperCase();
+          }
+          return 'AL-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + randomPart;
+        }
+
+        function showOrderConfirmation(order) {
+          document.getElementById('conf-order-ref').textContent = order.reference;
+          document.getElementById('conf-total').textContent = formatMoney(order.total);
+          var productList = document.getElementById('conf-products');
+          productList.innerHTML = '';
+          order.items.forEach(function(item) {
+            var listItem = document.createElement('li');
+            listItem.textContent = item.name + ' × ' + item.quantity + ' — ' + formatMoney(item.price * item.quantity);
+            productList.appendChild(listItem);
+          });
+          document.getElementById('order-success-modal').classList.add('active');
+          document.body.style.overflow = 'hidden';
+        }
+
         window.handlePlaceOrder = function(e) {
           e.preventDefault();
-          var firstName = document.getElementById('ship-first-name').value;
-          var lastName = document.getElementById('ship-last-name').value;
-          var email = document.getElementById('ship-email').value;
-          var phone = document.getElementById('ship-phone').value;
-          var address = document.getElementById('ship-address').value;
-          var city = document.getElementById('ship-city').value;
-          var notes = document.getElementById('ship-notes').value;
           var cart = window.getCart();
+          if (!cart.length) {
+            window.showToast('Your cart is empty. Add furniture before ordering.');
+            window.location.href = 'shop.html';
+            return;
+          }
+
           var subtotal = cart.reduce(function(total, item) {
             return total + item.price * (item.quantity || 1);
           }, 0);
-          var itemLines = cart.map(function(item) {
-            return '- ' + item.name + ' x' + (item.quantity || 1) + ' (' + formatMoney(item.price * (item.quantity || 1)) + ')';
-          });
-          var message = [
-            'Hi Auren Living, I would like to ask about these furniture items:',
-            itemLines.join('\n'),
-            '',
-            'Name: ' + firstName + ' ' + lastName,
-            'Email: ' + email,
-            'Phone: ' + phone,
-            'Delivery address: ' + address + ', ' + city,
-            notes ? 'Delivery notes: ' + notes : '',
-            'Furniture subtotal: ' + formatMoney(subtotal),
-            'Please confirm availability, delivery charges and payment options.'
-          ].filter(Boolean).join('\n');
+          var reference = createOrderReference();
+          var order = {
+            reference: reference,
+            total: subtotal,
+            items: cart.map(function(item) {
+              return {
+                name: item.name,
+                quantity: item.quantity || 1,
+                price: item.price
+              };
+            })
+          };
 
-          document.getElementById('conf-client-name').textContent = firstName + ' ' + lastName;
-          document.getElementById('conf-order-num').textContent = formatMoney(subtotal);
-          document.getElementById('conf-address').textContent = address + ', ' + city;
-          document.getElementById('send-whatsapp-order').href = 'https://wa.me/923224284394?text=' + encodeURIComponent(message);
+          try {
+            sessionStorage.setItem('auren_pending_order', JSON.stringify(order));
+          } catch (error) {
+            console.error('Unable to save pending order confirmation', error);
+          }
 
-          var modal = document.getElementById('order-success-modal');
-          modal.classList.add('active');
-          document.body.style.overflow = 'hidden';
+          window.clearCart();
+          showOrderConfirmation(order);
         };
 
         document.addEventListener('DOMContentLoaded', updateCheckoutSummary);
+        var pendingOrder = null;
+        try {
+          pendingOrder = sessionStorage.getItem('auren_pending_order');
+        } catch (error) {
+          console.error('Unable to read pending order confirmation', error);
+        }
+        if (pendingOrder) {
+          try {
+            showOrderConfirmation(JSON.parse(pendingOrder));
+          } catch (error) {
+            console.error('Unable to restore pending order confirmation', error);
+            sessionStorage.removeItem('auren_pending_order');
+          }
+        }
+        var continueShoppingLink = document.getElementById('continue-shopping-after-order');
+        if (continueShoppingLink) {
+          continueShoppingLink.addEventListener('click', function() {
+            try {
+              sessionStorage.removeItem('auren_pending_order');
+            } catch (error) {
+              console.error('Unable to clear pending order confirmation', error);
+            }
+          });
+        }
       })();
     </script>
   </body>

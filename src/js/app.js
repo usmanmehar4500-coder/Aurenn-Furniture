@@ -1,3 +1,7 @@
+import './products.js';
+
+window.AUREN_WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_BUSINESS_NUMBER || '923224284394').replace(/\D/g, '');
+
 /**
  * Auren Living — Shared Core Application State & Interactions
  * Manages localStorage for Cart and Wishlist, Header Badges, Mobile Menu, Toasts, Search Overlay, Account Modal, and Inquiry Modals.
@@ -222,6 +226,41 @@
   // --- Universal Header Scroll & Mobile Nav Setup ---
   function initHeaderAndNav() {
     var header = document.getElementById('site-header');
+    var mainNav = document.querySelector('.home-page nav[aria-label="Main navigation"]');
+    if (mainNav) {
+      var locationNavLinks = document.querySelectorAll(
+        '.home-page nav[aria-label="Main navigation"] a.nav-link, .home-page .home-mobile-links a.mobile-nav-link'
+      );
+      var setCurrentLocation = function(hash) {
+        locationNavLinks.forEach(function(link) {
+          if (link.getAttribute('href') === hash) {
+            link.setAttribute('aria-current', hash === '#hero' ? 'page' : 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      };
+      var updateCurrentLocation = function() {
+        var currentHash = window.location.hash || '#hero';
+        setCurrentLocation(currentHash);
+      };
+      var handleLocationNavClick = function(e) {
+        var link = e.target.closest('a.nav-link, a.mobile-nav-link');
+        var hash = link && link.getAttribute('href');
+        if (hash && hash.charAt(0) === '#') {
+          setCurrentLocation(hash);
+        }
+      };
+
+      mainNav.addEventListener('click', handleLocationNavClick);
+      var mobileNavLinks = document.querySelector('.home-page .home-mobile-links');
+      if (mobileNavLinks) {
+        mobileNavLinks.addEventListener('click', handleLocationNavClick);
+      }
+      window.addEventListener('hashchange', updateCurrentLocation);
+      updateCurrentLocation();
+    }
+
     if (header) {
       var isInnerPage = header.getAttribute('data-header-theme') === 'solid';
       if (isInnerPage) {
@@ -315,6 +354,15 @@
     ensureGlobalModals();
 
     window.updateHeaderBadges();
+
+    window.addEventListener('storage', function(event) {
+      if (event.key === CART_KEY || event.key === null) {
+        window.updateHeaderBadges();
+        window.dispatchEvent(new CustomEvent('auren:cartUpdated', {
+          detail: { cart: window.getCart() }
+        }));
+      }
+    });
   }
 
   // --- Global Search Overlay Component ---
@@ -551,7 +599,7 @@
       '        </div>',
       '        <button type="button" class="quickview-btn-cart" onclick="submitQuickViewCart()">',
       '          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>',
-      '          Add to Shopping Bag',
+      '          Add to Cart',
       '        </button>',
       '      </div>',
       '      <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.5rem;">',

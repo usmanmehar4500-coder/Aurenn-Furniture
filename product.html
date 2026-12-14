@@ -26,9 +26,7 @@
             <li><a href="index.html" class="nav-link">Home</a></li>
             <li><a href="shop.html" class="nav-link">Shop</a></li>
             <li><a href="collections.html" class="nav-link">Collections</a></li>
-            <li><a href="rooms.html" class="nav-link">Rooms</a></li>
             <li><a href="about.html" class="nav-link">About Us</a></li>
-            <li><a href="faq.html" class="nav-link">FAQ</a></li>
             <li><a href="contact.html" class="nav-link">Contact</a></li>
           </ul>
         </nav>
@@ -72,11 +70,9 @@
         </div>
         <ul class="mobile-nav-links">
           <li><a href="index.html" class="mobile-nav-link" onclick="closeMobileNav()">Home</a></li>
-          <li><a href="shop.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop Furniture</a></li>
+          <li><a href="shop.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop</a></li>
           <li><a href="collections.html" class="mobile-nav-link" onclick="closeMobileNav()">Collections</a></li>
-          <li><a href="rooms.html" class="mobile-nav-link" onclick="closeMobileNav()">Shop by Room</a></li>
           <li><a href="about.html" class="mobile-nav-link" onclick="closeMobileNav()">About Us</a></li>
-          <li><a href="faq.html" class="mobile-nav-link" onclick="closeMobileNav()">Frequently Asked Questions</a></li>
           <li><a href="contact.html" class="mobile-nav-link" onclick="closeMobileNav()">Contact</a></li>
           <li><a href="wishlist.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--bronze);">Saved Pieces (<span id="mobile-wishlist-badge">0</span>)</a></li>
           <li><a href="cart.html" class="mobile-nav-link" onclick="closeMobileNav()" style="font-size: 1.25rem; color: var(--charcoal);">Shopping Bag (<span id="mobile-cart-badge">0</span>)</a></li>
@@ -108,7 +104,7 @@
           <!-- Left Column: Gallery Showcase -->
           <div class="pdp-gallery-wrap">
             <div class="pdp-main-image-box" onclick="openLightbox(document.getElementById('pdp-main-image').src)" style="cursor: zoom-in; position: relative;"             title="Click to enlarge product photo">
-              <img src="" alt="" id="pdp-main-image" referrerpolicy="no-referrer" />
+              <img alt="" id="pdp-main-image" referrerpolicy="no-referrer" />
               <div style="position: absolute; bottom: 12px; right: 12px; background: rgba(21,19,18,0.78); color: #F5F2EB; padding: 4px 10px; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 2px; backdrop-filter: blur(6px); display: flex; align-items: center; gap: 6px; pointer-events: none;">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 Enlarge Image
@@ -165,7 +161,7 @@
             <!-- Action Buttons -->
             <div class="pdp-cta-block">
               <button type="button" class="btn-pdp-cart" id="btn-add-cart-pdp">
-                Add to Shopping Bag
+                Add to Cart
               </button>
               <button type="button" class="btn-pdp-wishlist" id="btn-add-wishlist-pdp">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
@@ -353,16 +349,15 @@
     <div class="modal-backdrop" id="image-lightbox-modal" onclick="closeLightbox()">
       <div style="position: relative; max-width: 92vw; max-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center;" onclick="event.stopPropagation()">
         <button type="button" class="modal-close-btn" onclick="closeLightbox()" aria-label="Close image" style="position: absolute; top: -45px; right: 0; color: #FFFFFF; font-size: 2.2rem; background: none; border: none; cursor: pointer; line-height: 1;">&times;</button>
-        <img id="lightbox-full-img" src="" alt="Enlarged Architectural Study" style="max-width: 90vw; max-height: 82vh; object-fit: contain; box-shadow: 0 30px 60px rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.2); background: #1C1A18;" />
+        <img id="lightbox-full-img" alt="Enlarged Architectural Study" style="max-width: 90vw; max-height: 82vh; object-fit: contain; box-shadow: 0 30px 60px rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.2); background: #1C1A18;" />
         <div id="lightbox-caption" style="margin-top: 0.85rem; color: #E8E2D8; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;"></div>
       </div>
     </div>
 
     <!-- SCRIPTS -->
-    <script src="/src/js/products.js"></script>
-    <script src="/src/js/app.js"></script>
+    <script type="module" src="/src/js/app.js"></script>
     <script>
-      (function() {
+      document.addEventListener('DOMContentLoaded', function() {
         var urlParams = new URLSearchParams(window.location.search);
         var productId = urlParams.get('id');
 
@@ -402,6 +397,11 @@
         var mainImg = document.getElementById('pdp-main-image');
         mainImg.src = currentProduct.image;
         mainImg.alt = currentProduct.name;
+        var lightboxImg = document.getElementById('lightbox-full-img');
+        if (lightboxImg) {
+          lightboxImg.src = currentProduct.image;
+          lightboxImg.alt = currentProduct.name + ' — enlarged furniture image';
+        }
 
         var thumbsContainer = document.getElementById('pdp-thumbs-container');
         var images = currentProduct.secondaryImages && currentProduct.secondaryImages.length > 0
@@ -570,13 +570,13 @@
                 </div>
               </div>
               <div class="product-dual-actions">
-                <button type="button" class="btn-card-cart" onclick="addToCart('${item.id}', 1)">Add to Bag</button>
+                <button type="button" class="btn-card-cart" onclick="addToCart('${item.id}', 1)">Add to Cart</button>
                 <a href="product.html?id=${item.id}" class="btn-card-view">View Details</a>
               </div>
             </article>
           `;
         }).join('');
-      })();
+      });
     </script>
   </body>
 </html>
